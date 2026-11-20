@@ -1,0 +1,129 @@
+=== AC Fatura – e-Arşiv Fatura Entegrasyonu for WooCommerce ===
+Contributors: alpercengiz
+Tags: e-arsiv, e-fatura, fatura, invoice, gib
+Requires at least: 6.2
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+WooCommerce siparişlerinizi kendi GİB hesabınızdan e-Arşiv faturaya çevirin, SMS koduyla imzalayın. Entegratör yok, kontör yok.
+
+== Description ==
+
+**Bir WooCommerce siparişini saniyeler içinde faturalayın: alıcı, ürünler, kargo ve KDV siparişten gelir, GİB'in gönderdiği SMS koduyla onaylarsınız, müşteriniz PDF'i e-postayla alır. Her pakette bütün özellikler.**
+
+AC Fatura, WooCommerce siparişlerinizin e-Arşiv faturalarını GİB e-Arşiv Portalı'ndaki kendi hesabınızdan, kendi adınıza keser. Arada özel entegratör yoktur, kontör satın almazsınız. Fatura GİB'de oluşur ve portalınızda da görünür.
+
+= Nasıl çalışır? =
+
+1. GİB e-Arşiv Portalı kullanıcı kodunuzu ve şifrenizi bir kez girersiniz.
+2. Sipariş tamamlanınca (isterseniz ödeme alınınca) faturası imza sırasına girer. Alıcı, ürünler, kargo ve KDV siparişten doldurulur.
+3. Faturayı önizler, GİB'in telefonunuza gönderdiği SMS koduyla imzalarsınız. Birden fazla fatura tek kodla birlikte imzalanabilir.
+4. GİB'in kestiği fatura, PDF ekiyle müşterinize e-postayla gider.
+
+= Özellikler =
+
+* Entegratör sözleşmesi ve kontör yok; kendi GİB hesabınızı kullanırsınız
+* Fatura önizleme; tutar siparişle uyuşmazsa uyarı
+* Tek SMS koduyla toplu imza (bir seferde 20 faturaya kadar)
+* Müşteriye PDF ekli fatura e-postası; logo, renk, tasarım ve metin sizin
+* İptal talebi; GİB'in resmi fatura dosyasını (ZIP) ve PDF'ini indirme
+* İnternet satışı bilgileri (ödeme şekli, kargo firması ve vergi numarası, gönderim tarihi) fatura notuna yazılır
+* Ürün satırı başına KDV oranı; döviz siparişlerinde TCMB kuru
+* WooCommerce sipariş listesinde fatura durumu sütunu
+* WooCommerce Yüksek Performanslı Sipariş Depolama (HPOS) uyumlu
+
+= Kimler için? =
+
+GİB e-Arşiv Portalı'nı kullanan satıcılar için. **Bu eklenti e-Fatura kesmez**; e-Fatura mükellefleri portaldan e-Arşiv fatura kesemez.
+
+Her imza GİB'in SMS kodunu gerektirdiği için faturalar tam otomatik kesilmez. %0 KDV veya "fatura gerekmez" gibi vergi kararları satıcıya aittir.
+
+= Fiyatlar =
+
+Eklenti ücretsizdir ve bütün özellikler her pakette vardır. AC Fatura hizmetinin paketleri yalnızca aylık fatura sayısında ayrılır (fiyatlara KDV dahildir):
+
+* Ücretsiz: ayda 10 faturaya kadar
+* Standart 100: ayda 100 faturaya kadar, aylık 399 TL
+* Standart 1000: ayda 1.000 faturaya kadar, aylık 599 TL
+* Standart 1000+: ayda 2.000 faturaya kadar, aylık 999 TL
+
+Fatura başına ücret yoktur.
+
+= English =
+
+AC Fatura issues the e-Arşiv invoices of your WooCommerce orders through your own account on the GİB e-Arşiv Portal (the Turkish Revenue Administration's free invoicing portal), in your name. No private integrator sits in between and you do not buy credits ("kontör"). Every invoice is signed with the SMS code GİB sends to your phone; several invoices can be signed with one code. The customer receives the invoice PDF by e-mail. The plugin's screens are in Turkish, because it serves sellers who invoice under Turkish tax rules. It does not issue e-Fatura. The plugin is free; the AC Fatura service has a free plan (10 invoices a month) and paid plans that differ only in the number of invoices.
+
+== External services ==
+
+Bu eklenti, GİB'de e-Arşiv fatura kesmek için **AC Fatura hizmetini** (`https://api.faturaservisi.com` adresindeki dış API) kullanır. Hizmeti eklentinin yazarı Alper Cengiz (AC Studio, Berlin, Almanya) sağlar; sunucular Avrupa Birliği'ndedir. Eklenti hizmet olmadan çalışmaz. Eklentiyi kurmak tek başına veri göndermez: veri, bir yönetici eklentinin ilk ekranındaki onay kutusunu işaretleyip "Onayla ve bağlan"a bastıktan sonra gönderilir.
+
+Hizmete ne zaman ne gönderilir:
+
+* **Site bağlanırken:** site adresiniz ve yönetici e-posta adresi. İsteğin gerçekten sitenizden geldiğini doğrulamak için hizmet, sitenizin REST API'sindeki `ac-fatura/v1/verify` yolunu bir kez okur.
+* **GİB hesabı bağlanırken:** GİB e-Arşiv Portalı kullanıcı kodunuz ve şifreniz. Hizmet bunları sizin adınıza GİB'de fatura kesebilmek için şifreli saklar; WordPress veritabanında tutulmaz. Ayarlardaki "Bağlantıyı kaldır" şifreyi hizmetten siler.
+* **Fatura önizlenirken, kesilirken veya e-postayla gönderilirken:** o siparişin numarası ve tarihi, alıcının adı, adresi, telefonu ve e-posta adresi, varsa T.C. kimlik / vergi numarası, ürün satırları, tutarlar, ödeme ve kargo bilgileri. Hizmet bunları GİB'e iletir ve saklamaz; yalnızca sipariş numarasını, fatura numarasını ve durumunu tutar.
+* **Sipariş tamamlanınca veya ödeme alınınca:** yalnızca sipariş numarası (imza sırasına almak için).
+* **Paket satın alınırken:** size keseceğimiz faturanın bilgileri (ad/unvan, vergi numarası, adres, e-posta).
+* **Yardım formu gönderilirken:** mesajınız ve cevap adresiniz.
+
+Faturayı kesmek için hizmet, hesabınızla **GİB e-Arşiv Portalı**na (earsivportal.efatura.gov.tr; T.C. Gelir İdaresi Başkanlığı) bağlanır ve fatura e-postasını **Resend** (resend.com) üzerinden gönderir. Döviz siparişlerinde kur **T.C. Merkez Bankası**ndan (tcmb.gov.tr) okunur.
+
+**English:** This plugin relies on the AC Fatura service, an external API at `https://api.faturaservisi.com`, provided by the plugin's author Alper Cengiz (AC Studio), Berlin, Germany, with servers in the European Union. Nothing is sent until an administrator ticks the consent box and presses "Onayla ve bağlan" (Agree and connect). It sends: the site address and administrator e-mail when connecting (and reads the site's `ac-fatura/v1/verify` REST route once to verify the request); the GİB portal user code and password when connecting the GİB account (stored encrypted by the service, not in WordPress; "Bağlantıyı kaldır" deletes it); the order's number, date, buyer name, address, phone, e-mail, national ID / tax number if present, line items, amounts, payment and shipping details when previewing, issuing or e-mailing an invoice (passed on to GİB, not stored; only the order number, invoice number and status are kept); only the order number when an order is completed or paid; billing details when buying a plan; your message and reply address when using the help form. The service connects to the GİB e-Arşiv Portal (earsivportal.efatura.gov.tr), sends invoice e-mails through Resend (resend.com) and reads exchange rates from the Central Bank of the Republic of Türkiye (tcmb.gov.tr).
+
+* Hizmet / Service: [Kullanım koşulları / Terms of use](https://alpercengiz.com/acfatura/terms/) · [Gizlilik politikası / Privacy policy](https://alpercengiz.com/acfatura/privacy/) · [Veri işleme sözleşmesi / Data processing agreement](https://alpercengiz.com/acfatura/dpa/)
+* GİB: [e-Arşiv Portalı](https://earsivportal.efatura.gov.tr/) · [gib.gov.tr](https://www.gib.gov.tr/)
+* Resend: [Terms](https://resend.com/legal/terms-of-service) · [Privacy](https://resend.com/legal/privacy-policy)
+
+== Installation ==
+
+1. Eklentiyi kurun ve etkinleştirin (WooCommerce gerekir).
+2. WooCommerce → AC Fatura'yı açın, veri aktarımını onaylayın ve "Onayla ve bağlan"a basın.
+3. Ayarlar sekmesinde GİB kullanıcı kodunuzu ve şifrenizi girin, imza telefonunu doğrulayın ve kargo firmanızı tanımlayın.
+4. Siparişlerinizi Faturalar sekmesinden faturalayın.
+
+Sitenizin internetten erişilebilir olması ve REST API'sinin kapatılmamış olması gerekir.
+
+== Frequently Asked Questions ==
+
+= e-Fatura keser mi? =
+
+Hayır. Yalnızca GİB e-Arşiv Portalı üzerinden e-Arşiv fatura keser.
+
+= Kontör veya entegratör sözleşmesi gerekir mi? =
+
+Hayır. Faturalar kendi GİB e-Arşiv Portalı hesabınızdan kesilir.
+
+= Faturalar otomatik kesilir mi? =
+
+Sipariş imza sırasına otomatik girer; imzalamak için GİB'in SMS kodunu girersiniz. Birden fazla fatura tek kodla imzalanabilir.
+
+= Müşteriden T.C. kimlik numarası ister mi? =
+
+Hayır, ödeme sayfanıza alan eklemez. Siparişte bir fatura alanı eklentisinin kaydettiği geçerli bir numara varsa o kullanılır; yoksa nihai tüketici numarası (11111111111) yazılır.
+
+= GİB şifrem nerede tutulur? =
+
+AC Fatura hizmetinde, şifreli olarak. WordPress'te tutulmaz ve hiçbir ekranda gösterilmez.
+
+= Müşteri verisi saklanır mı? =
+
+Hayır. Sipariş bilgileri fatura kesilirken hizmete gönderilir ve saklanmaz; hizmet yalnızca sipariş numarasını, fatura numarasını ve durumunu tutar.
+
+= Nasıl ödeme yaparım? =
+
+Paket sekmesinden bir paket seçin; banka havalesi bilgileri ve size özel bir referans kodu gösterilir. "Ödemeyi yaptım"a bastığınızda paket hemen geçici olarak açılır, ödemeniz kontrol edilince kalıcı olur.
+
+== Screenshots ==
+
+1. Fatura listesi: siparişler, fatura durumları ve toplu imza
+2. Fatura önizleme ve SMS koduyla imza
+3. Ayarlar: GİB bağlantısı, fatura kuralları ve e-posta
+4. Paketler ve havaleyle ödeme
+
+== Changelog ==
+
+= 1.0.0 =
+* İlk sürüm.

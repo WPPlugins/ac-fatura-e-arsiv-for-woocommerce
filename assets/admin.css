@@ -1,0 +1,96 @@
+/* AC Fatura admin screens. Colours follow the AC Studio palette. */
+.acfatura .acfatura-title { display: flex; align-items: center; gap: 10px; }
+.acfatura .acfatura-title img { border-radius: 9px; }
+.acfatura .nav-tab-wrapper { margin-bottom: 16px; }
+.acfatura-card { background: #fff; border: 1px solid #dcdcde; border-radius: 12px; padding: 16px 20px; margin: 0 0 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); max-width: 1100px; }
+.acfatura-card h2 { margin-top: 4px; }
+/* A coloured top edge per card, so the areas of a page read as separate blocks. */
+.acfatura-card { border-top: 4px solid #6d7cff; margin-bottom: 20px; }
+.acfatura-card:nth-of-type(5n+2) { border-top-color: #22c55e; }
+.acfatura-card:nth-of-type(5n+3) { border-top-color: #b26dff; }
+.acfatura-card:nth-of-type(5n+4) { border-top-color: #f59e0b; }
+.acfatura-card:nth-of-type(5n) { border-top-color: #ff6d9e; }
+.acfatura-back .button { margin-right: 6px; }
+.acfatura-hero { background: linear-gradient(120deg, #eef0ff 0%, #f6edff 50%, #ffeef5 100%); border-color: #e2d3ff; }
+.acfatura-sms { border-left: 4px solid #b26dff; }
+.acfatura-list { list-style: disc; padding-left: 20px; }
+.acfatura-list li { margin-bottom: 8px; }
+.acfatura-steps li { margin-bottom: 10px; }
+.acfatura-status-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.acfatura-table { max-width: 1100px; }
+.acfatura-table .acfatura-num { text-align: right; }
+.acfatura-usage { font-weight: 600; }
+.acfatura-note { background: #f6f7f7; border-radius: 8px; padding: 10px 12px; }
+.acfatura-danger, a.acfatura-danger { color: #b32d2e !important; }
+.button.acfatura-danger { border-color: #b32d2e; }
+.acfatura-inline input[type="text"] { vertical-align: middle; }
+.acfatura-preview { width: 100%; max-width: 720px; height: 520px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; }
+.acfatura-carriers { max-width: 640px; }
+.acfatura-bank th { text-align: left; padding: 4px 16px 4px 0; color: #50575e; font-weight: 400; }
+.acfatura-bank td { padding: 4px 0; }
+
+.acfatura-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; line-height: 1.6; text-decoration: none; background: #f0f0f1; color: #3c434a; white-space: nowrap; }
+.acfatura-badge.acfatura-signed { background: #d1fadf; color: #05603a; }
+.acfatura-badge.acfatura-ready, .acfatura-badge.acfatura-not_required { background: #dbeafe; color: #1e40af; }
+.acfatura-badge.acfatura-awaiting_sms, .acfatura-badge.acfatura-returned, .acfatura-badge.acfatura-partially_returned { background: #fef0c7; color: #93370d; }
+.acfatura-badge.acfatura-cancelled { background: #fee4e2; color: #912018; }
+
+.acfatura-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; max-width: 1100px; margin: 22px 0 10px; }
+.acfatura-plan { position: relative; background: #fff; border: 2px solid #e3e3e3; border-radius: 16px; padding: 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, .06); }
+.acfatura-plan.current { border-color: #6d7cff; }
+.acfatura-plan h3 { margin: 0 0 6px; font-size: 17px; }
+.acfatura-plan .price strong { font-size: 26px; }
+.acfatura-plan .price span { color: #646970; font-size: 12px; }
+.acfatura-pill { position: absolute; top: -12px; left: 16px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: #6d7cff; }
+
+.acfatura-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.acfatura-quick div { border-radius: 14px; padding: 14px; background: linear-gradient(180deg, #eef0ff 0%, #fff 80%); border: 1px solid #d5daff; }
+.acfatura-quick span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 13px; color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 8px; background: linear-gradient(100deg, #6d7cff 0%, #b26dff 50%, #ff6d9e 100%); }
+.acfatura-quick strong { display: block; }
+.acfatura-quick small { color: #646970; }
+.acfatura-faq { border-top: 1px solid #f0f0f1; padding: 10px 0; }
+.acfatura-faq summary { cursor: pointer; font-weight: 600; }
+
+/* Phones and narrow tablets. WordPress switches its own admin layout at 782px, so the same width is used here. */
+@media screen and (max-width: 782px) {
+	.acfatura-card { padding: 14px; }
+	.acfatura .nav-tab { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+	.acfatura .button-link { display: inline-block; padding: 10px 2px; white-space: nowrap; }
+	.acfatura-card p > .button { margin: 0 6px 8px 0; }
+	.acfatura-badge { white-space: normal; }
+	.acfatura-preview { height: 420px; }
+	.acfatura-faq summary { padding: 12px 0; }
+
+	/* Invoice preview: each line as label / value pairs, so the whole table fits the screen. */
+	.acfatura-lines, .acfatura-lines tbody { display: block; }
+	.acfatura-lines thead { display: none; }
+	.acfatura-lines tbody tr { display: block; padding: 8px 10px; }
+	.acfatura-lines tbody td { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border: 0; text-align: right; }
+	.acfatura-lines tbody td::before { content: attr(data-label); color: #50575e; text-align: left; flex: 0 0 auto; }
+
+	/* Carriers: two inputs that fit the screen instead of a 25em field that widens the page. */
+	.acfatura-carriers { table-layout: fixed; width: 100%; }
+	.acfatura-carriers th:first-child { width: 58%; }
+	.acfatura-carriers input[type="text"] { width: 100%; min-width: 0; box-sizing: border-box; }
+
+	/* Invoice list: one block per order instead of eight squeezed columns. */
+	.acfatura-invoices, .acfatura-invoices tbody { display: block; }
+	.acfatura-invoices thead { display: none; }
+	.acfatura-invoices tbody tr[data-acfatura-href] { cursor: pointer; }
+	.acfatura-invoices td:nth-child(8) .button { margin: 0 6px 4px 0; }
+	.acfatura-invoices tbody tr { display: grid; grid-template-columns: 44px 1fr auto; column-gap: 8px; row-gap: 4px; align-items: center; padding: 12px 12px 12px 4px; }
+	.acfatura-invoices tbody th, .acfatura-invoices tbody td { display: block; padding: 0; border: 0; width: auto; }
+	.acfatura-invoices tbody th.check-column { grid-column: 1; grid-row: 1 / span 2; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0; width: auto; }
+	.acfatura-invoices tbody th.check-column input { margin: 0; }
+	.acfatura-invoices td:nth-child(2) { grid-column: 2; grid-row: 1; font-size: 16px; }
+	.acfatura-invoices td:nth-child(2) a { display: inline-block; padding: 8px 0; }
+	.acfatura-invoices td:nth-child(5) { grid-column: 3; grid-row: 1; font-size: 16px; font-weight: 600; }
+	.acfatura-invoices td:nth-child(4) { grid-column: 2 / -1; grid-row: 2; }
+	.acfatura-invoices td:nth-child(3), .acfatura-invoices td:nth-child(6) { grid-column: 2 / -1; color: #646970; }
+	.acfatura-invoices td:nth-child(3) { grid-row: 3; }
+	.acfatura-invoices td:nth-child(6) { grid-row: 4; }
+	.acfatura-invoices td:nth-child(7) { grid-column: 2 / -1; grid-row: 5; }
+	.acfatura-invoices td:nth-child(8) { grid-column: 2 / -1; grid-row: 6; padding-top: 6px; }
+	.acfatura-invoices td:nth-child(8) .button { min-height: 40px; line-height: 38px; padding: 0 14px; }
+	.acfatura-invoices td[colspan] { grid-column: 1 / -1; padding: 8px; }
+}
