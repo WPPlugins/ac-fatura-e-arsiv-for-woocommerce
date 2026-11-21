@@ -44,7 +44,7 @@ $acfatura_plan    = $state['plan'];
 ?>
 
 <?php if ( ! $acfatura_ready ) : ?>
-	<div class="acfatura-card">
+	<div class="acfatura-card acfatura-tone-green">
 		<h2><?php esc_html_e( 'Kurulum', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 		<p><?php esc_html_e( 'Fatura kesmek şu an kapalı: aşağıdaki adımlar tamamlanınca açılır.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 		<ol class="acfatura-steps">
@@ -63,7 +63,7 @@ $acfatura_plan    = $state['plan'];
 <?php endif; ?>
 
 <?php if ( $acfatura_pending ) : ?>
-	<div class="acfatura-card acfatura-sms">
+	<div class="acfatura-card acfatura-sms acfatura-tone-violet">
 		<?php ACFatura_Admin::flash_at( 'sign-start' ); ?>
 		<h2>
 			<?php

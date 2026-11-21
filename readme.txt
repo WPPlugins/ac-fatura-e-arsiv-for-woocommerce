@@ -4,7 +4,7 @@ Tags: e-arsiv, e-fatura, fatura, invoice, gib
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,7 +114,7 @@ Hayır. Sipariş bilgileri fatura kesilirken hizmete gönderilir ve saklanmaz; h
 
 = Nasıl ödeme yaparım? =
 
-Paket sekmesinden bir paket seçin; banka havalesi bilgileri ve size özel bir referans kodu gösterilir. "Ödemeyi yaptım"a bastığınızda paket hemen geçici olarak açılır, ödemeniz kontrol edilince kalıcı olur.
+Paketler sekmesinden bir paket seçin; banka havalesi bilgileri ve size özel bir referans kodu gösterilir. "Ödemeyi yaptım"a bastığınızda paket hemen geçici olarak açılır, ödemeniz kontrol edilince kalıcı olur.
 
 == Screenshots ==
 
@@ -124,6 +124,11 @@ Paket sekmesinden bir paket seçin; banka havalesi bilgileri ve size özel bir r
 4. Paketler ve havaleyle ödeme
 
 == Changelog ==
+
+= 1.1.0 =
+* Ekranlar Shopify uygulamasıyla aynı görünüme getirildi: hap sekmeler, renkli bölüm kartları, Polaris düğme, alan ve tablolar.
+* Paketler sayfasında Shopify uygulamasındaki gibi paket kartları ve "Bu paketi seç" düğmesi.
+* Havale ekranındaki paket açılış metni düzeltildi.
 
 = 1.0.0 =
 * İlk sürüm.

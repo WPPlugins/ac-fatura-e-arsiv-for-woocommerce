@@ -29,9 +29,12 @@ $acfatura_faq = array(
 );
 ?>
 
-<div class="acfatura-card acfatura-hero">
-	<h2>AC Fatura – e-Arşiv Fatura Entegrasyonu</h2>
-	<p><?php esc_html_e( 'WooCommerce siparişlerinizi kendi GİB e-Arşiv hesabınızdan faturalandırın. AC Studio tarafından geliştirildi.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+<div class="acfatura-card acfatura-hero acfatura-hero-row">
+	<img src="<?php echo esc_url( plugins_url( 'assets/icon.png', ACFATURA_FILE ) ); ?>" alt="" width="52" height="52">
+	<div>
+		<h2>AC Fatura – e-Arşiv Fatura Entegrasyonu</h2>
+		<p><?php esc_html_e( 'WooCommerce siparişlerinizi kendi GİB e-Arşiv hesabınızdan faturalandırın. AC Studio tarafından geliştirildi.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+	</div>
 </div>
 
 <div class="acfatura-card">
@@ -42,6 +45,10 @@ $acfatura_faq = array(
 			<div><span><?php echo esc_html( ++$acfatura_i ); ?></span><strong><?php echo esc_html( $acfatura_title ); ?></strong><small><?php echo esc_html( $acfatura_hint ); ?></small></div>
 		<?php endforeach; ?>
 	</div>
+	<p class="acfatura-actions">
+		<a class="button button-primary" href="<?php echo esc_url( ACFatura_Admin::url( 'settings' ) ); ?>"><?php esc_html_e( 'Ayarlara git', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+		<a class="button" href="<?php echo esc_url( ACFatura_Admin::url() ); ?>"><?php esc_html_e( 'Faturalara git', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+	</p>
 </div>
 
 <div class="acfatura-card">

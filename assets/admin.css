@@ -1,60 +1,150 @@
-/* AC Fatura admin screens. Colours follow the AC Studio palette. */
-.acfatura .acfatura-title { display: flex; align-items: center; gap: 10px; }
-.acfatura .acfatura-title img { border-radius: 9px; }
-.acfatura .nav-tab-wrapper { margin-bottom: 16px; }
-.acfatura-card { background: #fff; border: 1px solid #dcdcde; border-radius: 12px; padding: 16px 20px; margin: 0 0 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); max-width: 1100px; }
-.acfatura-card h2 { margin-top: 4px; }
-/* A coloured top edge per card, so the areas of a page read as separate blocks. */
-.acfatura-card { border-top: 4px solid #6d7cff; margin-bottom: 20px; }
-.acfatura-card:nth-of-type(5n+2) { border-top-color: #22c55e; }
-.acfatura-card:nth-of-type(5n+3) { border-top-color: #b26dff; }
-.acfatura-card:nth-of-type(5n+4) { border-top-color: #f59e0b; }
-.acfatura-card:nth-of-type(5n) { border-top-color: #ff6d9e; }
-.acfatura-back .button { margin-right: 6px; }
+/*
+ * AC Fatura admin screens, drawn like the Shopify app (Polaris, AC Studio palette). Everything that restyles
+ * WordPress's own markup is under .acfatura-wp, the plugin page's wrapper, so the rest of wp-admin is untouched.
+ * Card tones are the Shopify app's (app/components/brand.tsx, TONES).
+ */
+
+/* Page: the Shopify app's column on the WordPress grey. Faturalar, Paketler and the order page are wide; Ayarlar
+   and Yardım use Polaris's default width, as in the Shopify app. */
+.acfatura-wp { margin: 10px 20px 0 2px; color: #303030; font-family: Inter, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif; font-size: 14px; }
+.acfatura-wp > * { max-width: 1100px; }
+.acfatura-narrow > :not(.acfatura-title):not(.acfatura-tabs) { max-width: 790px; }
+.acfatura-wp .acfatura-title { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; padding: 0; font-size: 20px; font-weight: 700; color: #303030; }
+.acfatura-wp .acfatura-title img { border-radius: 8px; }
+.acfatura-wp p, .acfatura-wp li, .acfatura-wp td, .acfatura-wp th, .acfatura-wp label { font-size: 14px; }
+.acfatura-wp h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: #303030; }
+.acfatura-wp h3 { margin: 16px 0 8px; font-size: 14px; font-weight: 700; color: #303030; }
+.acfatura-wp .description, .acfatura-wp .acfatura-muted { color: #616161; font-size: 13px; font-style: normal; }
+.acfatura-wp a { color: #005bd3; }
+.acfatura-wp code { border-radius: 6px; padding: 2px 6px; background: #f1f1f1; }
+.acfatura-wp a:focus { box-shadow: none; }
+.acfatura-wp a:focus-visible, .acfatura-wp button:focus-visible, .acfatura-wp input:focus-visible, .acfatura-wp select:focus-visible,
+.acfatura-wp textarea:focus-visible, .acfatura-wp summary:focus-visible { outline: 2px solid #005bd3; outline-offset: 2px; box-shadow: none; }
+
+/* Sections: the Shopify app's menu as pill tabs (like its filter tabs, the selected one near-black). */
+.acfatura-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.acfatura-wp a.acfatura-tab { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent; color: #303030; font-weight: 600; text-decoration: none; }
+.acfatura-wp a.acfatura-tab:hover { background: #ebebeb; color: #303030; }
+.acfatura-wp a.acfatura-tab[aria-current="page"] { background: #303030; border-color: #303030; color: #fff; }
+
+/* Cards: Polaris white card; an area of a settings page gets the Shopify app's tinted card with a coloured top edge. */
+.acfatura-card { background: #fff; border: 1px solid #e3e3e3; border-radius: 12px; padding: 16px; margin: 0 0 16px; box-shadow: 0 1px 0 rgba(26, 26, 26, .07); box-sizing: border-box; }
+.acfatura-card > :last-child { margin-bottom: 0; }
+.acfatura-card h2 { margin-top: 0; }
+.acfatura-tone-green { background: linear-gradient(180deg, #ecfdf3 0%, #fff 80%); border-color: #bbf0d0; border-top: 4px solid #22c55e; border-radius: 14px; }
+.acfatura-tone-amber { background: linear-gradient(180deg, #fff7e8 0%, #fff 80%); border-color: #fde3b0; border-top: 4px solid #f59e0b; border-radius: 14px; }
+.acfatura-tone-violet { background: linear-gradient(180deg, #f5efff 0%, #fff 80%); border-color: #e2d3ff; border-top: 4px solid #b26dff; border-radius: 14px; }
+.acfatura-tone-blue { background: linear-gradient(180deg, #eef0ff 0%, #fff 80%); border-color: #d5daff; border-top: 4px solid #6d7cff; border-radius: 14px; }
+.acfatura-tone-pink { background: linear-gradient(180deg, #fff0f5 0%, #fff 80%); border-color: #ffd3e2; border-top: 4px solid #ff6d9e; border-radius: 14px; }
 .acfatura-hero { background: linear-gradient(120deg, #eef0ff 0%, #f6edff 50%, #ffeef5 100%); border-color: #e2d3ff; }
-.acfatura-sms { border-left: 4px solid #b26dff; }
+.acfatura-back { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.acfatura-back .button { margin: 0; }
+
+/* WordPress notices inside the page: Polaris banners. */
+.acfatura-wp .notice { margin: 0 0 16px; padding: 10px 14px; border: 1px solid #e3e3e3; border-left-width: 4px; border-radius: 12px; box-shadow: none; }
+.acfatura-wp .notice p { margin: 2px 0; }
+.acfatura-wp .notice-success { background: #f1fdf4; border-color: #bbf0d0; border-left-color: #22c55e; }
+.acfatura-wp .notice-error { background: #fff4f4; border-color: #fdd; border-left-color: #e51c00; }
+.acfatura-wp .notice-warning { background: #fff8e6; border-color: #ffe4a3; border-left-color: #ffb800; }
+.acfatura-wp .notice-info { background: #f2f7fe; border-color: #d4e4fc; border-left-color: #005bd3; }
+
+/* Buttons: WordPress's .button drawn as Polaris's (near-black primary, white secondary). */
+.acfatura-wp .button, .acfatura-wp .button-secondary { min-height: 32px; line-height: 1.2; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
+	border: 1px solid #d4d4d4; background: #fff; color: #303030; box-shadow: 0 1px 0 rgba(0, 0, 0, .08); display: inline-flex; align-items: center; justify-content: center; gap: 6px; vertical-align: middle; text-decoration: none; }
+.acfatura-wp .button:hover, .acfatura-wp .button:focus { background: #f7f7f7; border-color: #c9c9c9; color: #303030; }
+.acfatura-wp .button-primary { background: #303030; border-color: #303030; color: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .2); }
+.acfatura-wp .button-primary:hover, .acfatura-wp .button-primary:focus { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
+.acfatura-wp .button-hero, .acfatura-wp .button-large { min-height: 40px; padding: 8px 18px; font-size: 14px; }
+.acfatura-wp .button-small { min-height: 28px; padding: 4px 10px; font-size: 12px; }
+.acfatura-wp .button[aria-disabled="true"], .acfatura-wp .button[disabled], .acfatura-wp .button:disabled { background: #f1f1f1; border-color: #e3e3e3; color: #8a8a8a; box-shadow: none; cursor: default; }
+.acfatura-wp .button-link { color: #005bd3; font-weight: 600; text-decoration: none; }
+.acfatura-danger, a.acfatura-danger, .acfatura-wp .button-link.acfatura-danger { color: #8e1f0b !important; }
+.acfatura-wp .button.acfatura-danger { border-color: #e3e3e3; }
+
+/* Fields. */
+.acfatura-wp input[type="text"], .acfatura-wp input[type="number"], .acfatura-wp input[type="email"], .acfatura-wp input[type="password"], .acfatura-wp input[type="tel"],
+.acfatura-wp input[type="url"], .acfatura-wp select, .acfatura-wp textarea { min-height: 32px; border-radius: 8px; border: 1px solid #8a8a8a; font-size: 14px; padding: 4px 10px; box-shadow: none; max-width: 100%; background-color: #fdfdfd; color: #303030; }
+.acfatura-wp select { padding-right: 28px; }
+.acfatura-wp input:focus, .acfatura-wp select:focus, .acfatura-wp textarea:focus { border-color: #005bd3; box-shadow: 0 0 0 1px #005bd3; }
+.acfatura-wp input[type="checkbox"], .acfatura-wp input[type="radio"] { accent-color: #303030; }
+/* Form rows: the label above its field, as Polaris text fields; wide fields fill the card. */
+.acfatura-wp .form-table, .acfatura-wp .form-table tbody, .acfatura-wp .form-table tr { display: block; margin: 0; }
+.acfatura-wp .form-table tr { padding: 0 0 12px; }
+.acfatura-wp .form-table th, .acfatura-wp .form-table td { display: block; width: auto; padding: 0; }
+.acfatura-wp .form-table th { margin: 0 0 4px; font-weight: 500; color: #303030; }
+.acfatura-wp .form-table td .description { margin-top: 4px; }
+.acfatura-wp .form-table .regular-text, .acfatura-wp .form-table .large-text, .acfatura-wp .form-table textarea { width: 100%; }
+.acfatura-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.acfatura-hero-row { display: flex; align-items: center; gap: 14px; }
+.acfatura-hero-row img { flex: 0 0 52px; border-radius: 12px; }
+.acfatura-hero-row h2 { margin-bottom: 4px; }
+.acfatura-hero-row p { margin: 0; }
+
+/* Tables: rounded box with hairlines and a grey head, as the Shopify app's index table. */
+.acfatura-wp .widefat { border: 1px solid #e3e3e3; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; box-shadow: 0 1px 0 rgba(26, 26, 26, .07); }
+.acfatura-wp .widefat thead th, .acfatura-wp .widefat thead td { background: #f7f7f7; color: #616161; font-size: 12px; font-weight: 600; border-bottom: 1px solid #e3e3e3; padding: 8px 12px; }
+.acfatura-wp .widefat td, .acfatura-wp .widefat tbody th { padding: 10px 12px; color: #303030; border-top: 1px solid #ebebeb; vertical-align: middle; }
+.acfatura-wp .widefat tbody tr:first-child td, .acfatura-wp .widefat tbody tr:first-child th { border-top: 0; }
+.acfatura-wp .striped > tbody > :nth-child(odd), .acfatura-wp .widefat tbody tr { background: #fff; }
+.acfatura-wp .widefat tbody tr:hover { background: #f7f7f7; }
+
 .acfatura-list { list-style: disc; padding-left: 20px; }
 .acfatura-list li { margin-bottom: 8px; }
 .acfatura-steps li { margin-bottom: 10px; }
 .acfatura-status-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.acfatura-table { max-width: 1100px; }
 .acfatura-table .acfatura-num { text-align: right; }
 .acfatura-usage { font-weight: 600; }
-.acfatura-note { background: #f6f7f7; border-radius: 8px; padding: 10px 12px; }
-.acfatura-danger, a.acfatura-danger { color: #b32d2e !important; }
-.button.acfatura-danger { border-color: #b32d2e; }
+.acfatura-note { background: #f7f7f7; border-radius: 10px; padding: 10px 12px; }
 .acfatura-inline input[type="text"] { vertical-align: middle; }
-.acfatura-preview { width: 100%; max-width: 720px; height: 520px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; }
+.acfatura-preview { width: 100%; max-width: 720px; height: 520px; border: 1px solid #e3e3e3; border-radius: 8px; background: #fff; }
 .acfatura-carriers { max-width: 640px; }
-.acfatura-bank th { text-align: left; padding: 4px 16px 4px 0; color: #50575e; font-weight: 400; }
+.acfatura-bank th { text-align: left; padding: 4px 16px 4px 0; color: #616161; font-weight: 400; }
 .acfatura-bank td { padding: 4px 0; }
 
-.acfatura-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; line-height: 1.6; text-decoration: none; background: #f0f0f1; color: #3c434a; white-space: nowrap; }
-.acfatura-badge.acfatura-signed { background: #d1fadf; color: #05603a; }
-.acfatura-badge.acfatura-ready, .acfatura-badge.acfatura-not_required { background: #dbeafe; color: #1e40af; }
-.acfatura-badge.acfatura-awaiting_sms, .acfatura-badge.acfatura-returned, .acfatura-badge.acfatura-partially_returned { background: #fef0c7; color: #93370d; }
-.acfatura-badge.acfatura-cancelled { background: #fee4e2; color: #912018; }
+/* Badges: Polaris tones. */
+.acfatura-badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 550; line-height: 1.5; text-decoration: none; background: #ebebeb; color: #616161; white-space: nowrap; }
+.acfatura-badge.acfatura-signed { background: #affebf; color: #014b40; }
+.acfatura-badge.acfatura-ready, .acfatura-badge.acfatura-not_required { background: #e0f0ff; color: #00527c; }
+.acfatura-badge.acfatura-awaiting_sms, .acfatura-badge.acfatura-returned, .acfatura-badge.acfatura-partially_returned { background: #ffd6a4; color: #5e4200; }
+.acfatura-badge.acfatura-cancelled { background: #fedad9; color: #8e1f0b; }
 
-.acfatura-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; max-width: 1100px; margin: 22px 0 10px; }
-.acfatura-plan { position: relative; background: #fff; border: 2px solid #e3e3e3; border-radius: 16px; padding: 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, .06); }
+/* Plan cards: the Shopify app's Paketler page. */
+.acfatura-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; align-items: stretch; margin: 20px 0 10px; padding-top: 6px; }
+.acfatura-plan { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #fff; border: 2px solid #e3e3e3; border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .07), 0 1px 3px rgba(0, 0, 0, .05); }
+.acfatura-plan.popular { border-color: #b26dff; box-shadow: 0 18px 40px rgba(109, 124, 255, .22), 0 2px 6px rgba(0, 0, 0, .06); transform: translateY(-6px); }
 .acfatura-plan.current { border-color: #6d7cff; }
-.acfatura-plan h3 { margin: 0 0 6px; font-size: 17px; }
-.acfatura-plan .price strong { font-size: 26px; }
-.acfatura-plan .price span { color: #646970; font-size: 12px; }
-.acfatura-pill { position: absolute; top: -12px; left: 16px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: #6d7cff; }
+.acfatura-plan h3 { margin: 0; font-size: 18px; }
+.acfatura-plan p { margin: 0; }
+.acfatura-plan .acfatura-plan-tag { margin-top: 2px; font-size: 13px; color: #616161; }
+.acfatura-plan .price { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+.acfatura-plan .price strong { font-size: 30px; font-weight: 800; line-height: 1.1; color: #303030; }
+.acfatura-plan .price span { color: #616161; font-size: 13px; }
+.acfatura-plan .acfatura-plan-limit { font-weight: 700; }
+.acfatura-plan ul { flex: 1; margin: 0; padding-left: 18px; list-style: disc; }
+.acfatura-plan li { margin: 0 0 6px; font-size: 13px; }
+.acfatura-plan > .button { align-self: flex-start; }
+.acfatura-pill { position: absolute; top: -12px; left: 20px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: #6d7cff; }
+.acfatura-pill-grad { background: linear-gradient(100deg, #6d7cff 0%, #b26dff 50%, #ff6d9e 100%); }
 
-.acfatura-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.acfatura-quick div { border-radius: 14px; padding: 14px; background: linear-gradient(180deg, #eef0ff 0%, #fff 80%); border: 1px solid #d5daff; }
-.acfatura-quick span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 13px; color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 8px; background: linear-gradient(100deg, #6d7cff 0%, #b26dff 50%, #ff6d9e 100%); }
-.acfatura-quick strong { display: block; }
-.acfatura-quick small { color: #646970; }
-.acfatura-faq { border-top: 1px solid #f0f0f1; padding: 10px 0; }
+/* Help: quick start steps and questions, as the Shopify app's Yardım page. */
+.acfatura-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.acfatura-quick div { border-radius: 12px; padding: 12px; background: linear-gradient(180deg, #eef0ff 0%, #fff 80%); border: 1px solid #d5daff; }
+.acfatura-quick div:nth-child(3n+2) { background: linear-gradient(180deg, #f5efff 0%, #fff 80%); border-color: #e2d3ff; }
+.acfatura-quick div:nth-child(3n) { background: linear-gradient(180deg, #fff0f5 0%, #fff 80%); border-color: #ffd3e2; }
+.acfatura-quick span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; color: #fff; font-weight: 700; font-size: 12px; margin-bottom: 8px; background: linear-gradient(100deg, #6d7cff 0%, #b26dff 50%, #ff6d9e 100%); }
+.acfatura-quick strong { display: block; margin-bottom: 2px; }
+.acfatura-quick small { color: #616161; font-size: 12px; }
+.acfatura-faq { border-top: 1px solid #ebebeb; padding: 10px 0; }
 .acfatura-faq summary { cursor: pointer; font-weight: 600; }
 
 /* Phones and narrow tablets. WordPress switches its own admin layout at 782px, so the same width is used here. */
 @media screen and (max-width: 782px) {
+	.acfatura-wp { margin: 10px 10px 0 0; }
+	.acfatura-tabs { display: grid; grid-template-columns: repeat(4, 1fr); }
+	.acfatura-wp a.acfatura-tab { justify-content: center; min-height: 44px; padding: 0 4px; border-color: #e3e3e3; background: #fff; }
+	.acfatura-plan.popular { transform: none; }
 	.acfatura-card { padding: 14px; }
-	.acfatura .nav-tab { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+	
 	.acfatura .button-link { display: inline-block; padding: 10px 2px; white-space: nowrap; }
 	.acfatura-card p > .button { margin: 0 6px 8px 0; }
 	.acfatura-badge { white-space: normal; }

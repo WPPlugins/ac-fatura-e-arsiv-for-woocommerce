@@ -56,11 +56,15 @@ class ACFatura_Admin {
 	public static function assets( $hook ) {
 		$on_page   = 'woocommerce_page_' . self::SLUG === $hook;
 		$on_orders = in_array( $hook, array( 'edit.php', 'woocommerce_page_wc-orders' ), true );
+		// The file's change time joins the version, so a cache in front of the site never serves an old copy after an update.
+		$ver = static function ( $file ) {
+			return ACFATURA_VERSION . '.' . (int) filemtime( ACFATURA_DIR . $file );
+		};
 		if ( $on_page || $on_orders ) {
-			wp_enqueue_style( 'acfatura-admin', plugins_url( 'assets/admin.css', ACFATURA_FILE ), array(), ACFATURA_VERSION );
+			wp_enqueue_style( 'acfatura-admin', plugins_url( 'assets/admin.css', ACFATURA_FILE ), array(), $ver( 'assets/admin.css' ) );
 		}
 		if ( $on_page ) {
-			wp_enqueue_script( 'acfatura-admin', plugins_url( 'assets/admin.js', ACFATURA_FILE ), array(), ACFATURA_VERSION, true );
+			wp_enqueue_script( 'acfatura-admin', plugins_url( 'assets/admin.js', ACFATURA_FILE ), array(), $ver( 'assets/admin.js' ), true );
 		}
 	}
 
@@ -208,8 +212,9 @@ class ACFatura_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only navigation.
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'invoices';
 
-		echo '<div class="wrap acfatura">';
-		echo '<h1 class="acfatura-title"><img src="' . esc_url( plugins_url( 'assets/icon.png', ACFATURA_FILE ) ) . '" alt="" width="36" height="36"> AC Fatura</h1>';
+		$wide = in_array( $tab, array( 'invoices', 'plan', 'order' ), true );
+		echo '<div class="wrap acfatura acfatura-wp ' . ( $wide ? 'acfatura-wide' : 'acfatura-narrow' ) . '">';
+		echo '<h1 class="acfatura-title"><img src="' . esc_url( plugins_url( 'assets/icon.png', ACFATURA_FILE ) ) . '" alt="" width="32" height="32"> AC Fatura</h1>';
 
 		$flash = get_transient( 'acfatura_flash_' . get_current_user_id() );
 		if ( is_array( $flash ) ) {
@@ -250,13 +255,14 @@ class ACFatura_Admin {
 		$tabs = array(
 			'invoices' => __( 'Faturalar', 'ac-fatura-e-arsiv-for-woocommerce' ),
 			'settings' => __( 'Ayarlar', 'ac-fatura-e-arsiv-for-woocommerce' ),
-			'plan'     => __( 'Paket', 'ac-fatura-e-arsiv-for-woocommerce' ),
+			'plan'     => __( 'Paketler', 'ac-fatura-e-arsiv-for-woocommerce' ),
 			'help'     => __( 'Yardım', 'ac-fatura-e-arsiv-for-woocommerce' ),
 		);
-		echo '<nav class="nav-tab-wrapper">';
+		// The same four sections as the Shopify app's menu, drawn as its pill tabs.
+		echo '<nav class="acfatura-tabs" aria-label="' . esc_attr__( 'AC Fatura bölümleri', 'ac-fatura-e-arsiv-for-woocommerce' ) . '">';
 		foreach ( $tabs as $key => $label ) {
 			$active = $key === $tab || ( 'order' === $tab && 'invoices' === $key );
-			echo '<a class="nav-tab' . ( $active ? ' nav-tab-active' : '' ) . '" href="' . esc_url( self::url( $key ) ) . '">' . esc_html( $label ) . '</a>';
+			echo '<a class="acfatura-tab" href="' . esc_url( self::url( $key ) ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
 		}
 		echo '</nav>';
 

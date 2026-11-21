@@ -27,6 +27,8 @@ $acfatura_tl   = static function ( $n ) {
 $acfatura_date = static function ( $iso ) {
 	return wp_date( get_option( 'date_format' ), strtotime( $iso ) );
 };
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only preselects a plan in the form.
+$acfatura_pick = isset( $_GET['buy'] ) ? sanitize_key( wp_unslash( $_GET['buy'] ) ) : $acfatura_current['key'];
 ?>
 
 <div class="acfatura-card">
@@ -56,28 +58,69 @@ $acfatura_date = static function ( $iso ) {
 	<p class="description"><?php esc_html_e( 'Sayaç her ayın başında sıfırlanır; iptal edilen fatura da sayılır. Bütün özellikler Ücretsiz paket dahil her pakette açıktır; paketler yalnızca aylık fatura adediyle ayrılır.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 </div>
 
+<?php
+// The Shopify app's plan cards: name, who it is for, price, monthly limit, what it includes.
+$acfatura_tagline = array(
+	'free'  => __( 'Denemek için', 'ac-fatura-e-arsiv-for-woocommerce' ),
+	's100'  => __( 'Düzenli satış yapan mağazalar', 'ac-fatura-e-arsiv-for-woocommerce' ),
+	's1000' => __( 'Yoğun mağazalar', 'ac-fatura-e-arsiv-for-woocommerce' ),
+	's2000' => __( 'Çok yoğun mağazalar', 'ac-fatura-e-arsiv-for-woocommerce' ),
+);
+$acfatura_points  = array(
+	__( 'Fatura kesme, SMS ile imza, iptal', 'ac-fatura-e-arsiv-for-woocommerce' ),
+	__( 'İmzalanınca müşteriye otomatik e-posta (PDF ekli)', 'ac-fatura-e-arsiv-for-woocommerce' ),
+	__( 'Logolu, tasarımlı e-posta; metni düzenleyebilirsiniz', 'ac-fatura-e-arsiv-for-woocommerce' ),
+	__( 'Tek SMS koduyla toplu imza', 'ac-fatura-e-arsiv-for-woocommerce' ),
+);
+$acfatura_popular = 's100';
+$acfatura_can_buy = $acfatura_bank && ! $acfatura_payment;
+?>
 <div class="acfatura-plans">
 	<?php foreach ( $acfatura_b['plans'] as $acfatura_item ) : ?>
-		<div class="acfatura-plan <?php echo $acfatura_item['key'] === $acfatura_current['key'] ? 'current' : ''; ?>">
-			<?php if ( $acfatura_item['key'] === $acfatura_current['key'] ) : ?>
+		<?php
+		$acfatura_is_current = $acfatura_item['key'] === $acfatura_current['key'];
+		$acfatura_is_popular = $acfatura_popular === $acfatura_item['key'] && ! $acfatura_is_current;
+		$acfatura_paid       = (int) $acfatura_item['price'] > 0;
+		?>
+		<div class="acfatura-plan<?php echo $acfatura_is_current ? ' current' : ''; ?><?php echo $acfatura_is_popular ? ' popular' : ''; ?>">
+			<?php if ( $acfatura_is_current ) : ?>
 				<span class="acfatura-pill"><?php esc_html_e( 'Paketiniz', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
+			<?php elseif ( $acfatura_is_popular ) : ?>
+				<span class="acfatura-pill acfatura-pill-grad"><?php esc_html_e( 'En çok tercih edilen', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
 			<?php endif; ?>
-			<h3><?php echo esc_html( $acfatura_item['label'] ); ?></h3>
+			<div>
+				<h3><?php echo esc_html( $acfatura_item['label'] ); ?></h3>
+				<p class="acfatura-plan-tag"><?php echo esc_html( isset( $acfatura_tagline[ $acfatura_item['key'] ] ) ? $acfatura_tagline[ $acfatura_item['key'] ] : '' ); ?></p>
+			</div>
 			<p class="price">
-				<?php if ( (int) $acfatura_item['price'] > 0 ) : ?>
+				<?php if ( $acfatura_paid ) : ?>
 					<strong><?php echo esc_html( $acfatura_tl( $acfatura_item['price'] ) ); ?></strong> <span><?php esc_html_e( '/ ay, KDV dahil', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
 				<?php else : ?>
-					<strong>0 TL</strong>
+					<strong>0 TL</strong> <span><?php esc_html_e( 'ücretsiz', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
 				<?php endif; ?>
 			</p>
-			<p><?php echo esc_html( $acfatura_item['text'] ); ?></p>
+			<p class="acfatura-plan-limit"><?php echo esc_html( $acfatura_item['text'] ); ?></p>
+			<ul>
+				<?php if ( $acfatura_paid ) : ?>
+					<li><?php esc_html_e( 'Ücretsiz paketteki her şey', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+				<?php else : ?>
+					<?php foreach ( $acfatura_points as $acfatura_point ) : ?>
+						<li><?php echo esc_html( $acfatura_point ); ?></li>
+					<?php endforeach; ?>
+				<?php endif; ?>
+			</ul>
+			<?php if ( ! $acfatura_paid || $acfatura_is_current ) : ?>
+				<span class="button" aria-disabled="true"><?php echo $acfatura_is_current ? esc_html__( 'Paketiniz', 'ac-fatura-e-arsiv-for-woocommerce' ) : esc_html__( 'Ücretsiz paket', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
+			<?php elseif ( $acfatura_can_buy ) : ?>
+				<a class="button<?php echo $acfatura_is_popular ? ' button-primary' : ''; ?>" href="<?php echo esc_url( ACFatura_Admin::url( 'plan', array( 'buy' => $acfatura_item['key'] ) ) . '#acfatura-buy' ); ?>"><?php esc_html_e( 'Bu paketi seç', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+			<?php endif; ?>
 		</div>
 	<?php endforeach; ?>
 </div>
 <p class="description"><?php esc_html_e( 'Ayda 2.000 faturadan fazlası için bizimle iletişime geçin (Yardım sekmesi).', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 
 <?php if ( $acfatura_payment && $acfatura_bank ) : ?>
-	<div class="acfatura-card acfatura-sms">
+	<div class="acfatura-card acfatura-sms acfatura-tone-violet">
 		<?php ACFatura_Admin::flash_at( 'billing' ); ?>
 		<?php ACFatura_Admin::flash_at( 'billing-request' ); ?>
 		<h2><?php echo 'claimed' === $acfatura_payment['status'] ? esc_html__( 'Ödemeniz kontrol ediliyor', 'ac-fatura-e-arsiv-for-woocommerce' ) : esc_html__( 'Havale / EFT bilgileri', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
@@ -92,7 +135,7 @@ $acfatura_date = static function ( $iso ) {
 			<p>
 				<?php
 				/* translators: %d: hours */
-				echo esc_html( sprintf( __( 'Havaleyi yaptıktan sonra aşağıdaki düğmeye basın: paketiniz %d saatliğine hemen açılır, ödemeniz kontrol edilince kalıcı olur ve faturanız e-postayla gönderilir.', 'ac-fatura-e-arsiv-for-woocommerce' ), (int) $acfatura_b['provisionalHours'] ) );
+				echo esc_html( sprintf( __( 'Havaleyi yaptıktan sonra aşağıdaki düğmeye basın: paketiniz en geç %d saat içinde açılır ve faturanız e-postayla gönderilir.', 'ac-fatura-e-arsiv-for-woocommerce' ), (int) $acfatura_b['provisionalHours'] ) );
 				?>
 			</p>
 			<p>
@@ -104,12 +147,12 @@ $acfatura_date = static function ( $iso ) {
 		<?php endif; ?>
 	</div>
 <?php elseif ( ! $acfatura_bank ) : ?>
-	<div class="acfatura-card">
+	<div class="acfatura-card acfatura-tone-blue">
 		<h2><?php esc_html_e( 'Paket satın alma', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 		<p><?php esc_html_e( 'Ücretli paketler çok yakında açılıyor. O zamana kadar Ücretsiz paketi bütün özellikleriyle kullanabilirsiniz; daha fazla fatura hakkına ihtiyacınız varsa Yardım sekmesinden bize yazın.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	</div>
 <?php else : ?>
-	<div class="acfatura-card">
+	<div class="acfatura-card acfatura-tone-blue" id="acfatura-buy">
 		<h2><?php esc_html_e( 'Paket satın al ya da yenile (havale / EFT)', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 		<?php ACFatura_Admin::form_open( 'billing-request', 'plan' ); ?>
 			<table class="form-table" role="presentation">
@@ -119,7 +162,7 @@ $acfatura_date = static function ( $iso ) {
 						<select id="acfatura-plan" name="plan">
 							<?php foreach ( $acfatura_b['plans'] as $acfatura_item ) : ?>
 								<?php if ( (int) $acfatura_item['price'] > 0 ) : ?>
-									<option value="<?php echo esc_attr( $acfatura_item['key'] ); ?>" <?php selected( $acfatura_current['key'], $acfatura_item['key'] ); ?>><?php echo esc_html( $acfatura_item['label'] . ' · ' . $acfatura_tl( $acfatura_item['price'] ) . ' / ' . __( 'ay', 'ac-fatura-e-arsiv-for-woocommerce' ) ); ?></option>
+									<option value="<?php echo esc_attr( $acfatura_item['key'] ); ?>" <?php selected( $acfatura_pick, $acfatura_item['key'] ); ?>><?php echo esc_html( $acfatura_item['label'] . ' · ' . $acfatura_tl( $acfatura_item['price'] ) . ' / ' . __( 'ay', 'ac-fatura-e-arsiv-for-woocommerce' ) ); ?></option>
 								<?php endif; ?>
 							<?php endforeach; ?>
 						</select>

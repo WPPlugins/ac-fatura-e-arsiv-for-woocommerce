@@ -24,7 +24,7 @@ $acfatura_carriers = (array) $acfatura_s['carriers'];
 $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 - count( $acfatura_carriers ) ), array( 'name' => '', 'taxId' => '' ) ) );
 ?>
 
-<div class="acfatura-card">
+<div class="acfatura-card acfatura-tone-green">
 	<h2><?php echo ! empty( $state['setupComplete'] ) ? esc_html__( 'Kurulum tamam', 'ac-fatura-e-arsiv-for-woocommerce' ) : esc_html__( 'Kurulum durumu', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 	<ul class="acfatura-status-list">
 		<?php foreach ( $state['setup'] as $acfatura_step ) : ?>
@@ -42,7 +42,7 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 	</ul>
 </div>
 
-<div class="acfatura-card">
+<div class="acfatura-card acfatura-tone-blue">
 	<h2><?php esc_html_e( 'GİB e-Arşiv Portal bağlantısı', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 	<p><?php esc_html_e( 'Faturalar sizin GİB hesabınızdan, sizin adınıza kesilir. Kullanıcı kodu ve şifre, e-Arşiv Portal\'a (Dijital Vergi Dairesi) girerken kullandıklarınızla aynıdır. Şifreniz AC Fatura servisine gönderilir ve orada şifrelenerek saklanır; WordPress\'te saklanmaz.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	<?php ACFatura_Admin::form_open( 'connect', 'settings' ); ?>
@@ -80,7 +80,7 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 </div>
 
 <?php if ( ! empty( $state['userCode'] ) ) : ?>
-	<div class="acfatura-card">
+	<div class="acfatura-card acfatura-tone-violet">
 		<h2><?php esc_html_e( 'İmza telefonu', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 		<?php ACFatura_Admin::flash_at( 'phone' ); ?>
 		<p>
@@ -105,7 +105,7 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 	</div>
 <?php endif; ?>
 
-<div class="acfatura-card">
+<div class="acfatura-card acfatura-tone-pink">
 	<h2><?php esc_html_e( 'Fatura kuralları', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 	<p><?php esc_html_e( 'Seçtiğiniz anda sipariş "İmzaya hazır" olarak sıraya alınır. İmza SMS kodu gerektirdiği için fatura kendiliğinden kesilmez; Faturalar sayfasında sıradakileri seçip tek SMS koduyla birlikte imzalarsınız.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	<?php ACFatura_Admin::form_open( 'rules', 'settings' ); ?>
@@ -145,7 +145,7 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 	<p class="description"><?php esc_html_e( 'Müşterinin TC kimlik numarası: eklenti ödeme sayfanıza karışmaz ve müşteriden numara istemez. Siparişte geçerli bir TC kimlik ya da vergi numarası varsa faturaya o yazılır; yoksa nihai tüketici numarası olan 11111111111 yazılır.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 </div>
 
-<div class="acfatura-card">
+<div class="acfatura-card acfatura-tone-green">
 	<h2><?php esc_html_e( 'Kargo firmaları', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 	<p><?php esc_html_e( 'İnternet satışı faturasında gönderiyi taşıyan firmanın adı ve vergi numarası yer almalıdır. Siparişte kargo firması yazmıyorsa listedeki ilk firma kullanılır; en çok çalıştığınız firmayı en üste yazın.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	<?php ACFatura_Admin::form_open( 'carriers', 'settings' ); ?>
@@ -165,7 +165,7 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 	</form>
 </div>
 
-<div class="acfatura-card">
+<div class="acfatura-card acfatura-tone-blue">
 	<h2><?php esc_html_e( 'Müşteriye giden fatura e-postası', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 	<p><?php esc_html_e( 'E-posta mağazanızın adıyla gönderilir; müşteri yanıtlarsa yanıt mağazanızın WooCommerce e-posta adresine gelir. GİB\'in düzenlediği fatura e-postaya PDF olarak eklenir.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	<?php ACFatura_Admin::form_open( 'templates', 'settings' ); ?>
@@ -229,7 +229,7 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 	</form>
 </div>
 
-<div class="acfatura-card">
+<div class="acfatura-card acfatura-tone-amber">
 	<h2><?php esc_html_e( 'Site bağlantısı', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 	<p>
 		<?php

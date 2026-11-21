@@ -82,7 +82,7 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 <?php endif; ?>
 
 <?php if ( 'awaiting_sms' === $acfatura_status ) : ?>
-	<div class="acfatura-card acfatura-sms">
+	<div class="acfatura-card acfatura-sms acfatura-tone-violet">
 		<?php ACFatura_Admin::flash_at( 'sign-start' ); ?>
 		<h2><?php esc_html_e( 'SMS kodu bekleniyor', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 		<p>
