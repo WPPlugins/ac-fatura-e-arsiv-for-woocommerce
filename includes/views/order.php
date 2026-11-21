@@ -203,6 +203,25 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 	<p class="acfatura-note"><strong><?php esc_html_e( 'Not:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php echo esc_html( $acfatura_p['note'] ); ?></p>
 </div>
 
+<?php if ( ! empty( $acfatura_answer['sheet'] ) ) : ?>
+	<div class="acfatura-card" id="acfatura-sheet-card">
+		<h2><?php esc_html_e( 'Fatura görünümü', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
+		<p>
+			<?php
+			esc_html_e( 'Faturanın, Ayarlar\'daki şablonunuzla hazırlanmış görünümü. Yazdırabilir ya da yazdırma penceresinden PDF olarak kaydedebilirsiniz.', 'ac-fatura-e-arsiv-for-woocommerce' );
+			if ( 'signed' !== $acfatura_status ) {
+				echo ' ' . esc_html__( 'Fatura henüz imzalanmadığı için numarası yok; bu bir önizlemedir.', 'ac-fatura-e-arsiv-for-woocommerce' );
+			}
+			?>
+		</p>
+		<p class="acfatura-actions">
+			<button type="button" class="button" id="acfatura-sheet-print"><?php esc_html_e( 'Yazdır / PDF olarak kaydet', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+			<a class="button-link" href="<?php echo esc_url( ACFatura_Admin::url( 'settings' ) . '#acfatura-template' ); ?>"><?php esc_html_e( 'Şablonu düzenle', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+		</p>
+		<iframe id="acfatura-sheet" class="acfatura-sheet" title="<?php esc_attr_e( 'Fatura görünümü', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" sandbox="allow-same-origin allow-modals" srcdoc="<?php echo esc_attr( $acfatura_answer['sheet'] ); ?>"></iframe>
+	</div>
+<?php endif; ?>
+
 <?php if ( $acfatura_can_issue ) : ?>
 	<div class="acfatura-card">
 		<h2><?php esc_html_e( 'İşlem', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>

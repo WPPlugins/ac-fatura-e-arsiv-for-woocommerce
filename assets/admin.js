@@ -34,4 +34,101 @@
 			window.location.href = row.getAttribute( 'data-acfatura-href' );
 		} );
 	} );
+
+	// Invoice view on the order page: print the sheet shown in the frame.
+	var sheet = document.getElementById( 'acfatura-sheet' );
+	var print = document.getElementById( 'acfatura-sheet-print' );
+	if ( sheet ) {
+		var fit = function () {
+			try {
+				sheet.style.height = ( sheet.contentDocument.documentElement.scrollHeight + 4 ) + 'px';
+			} catch ( e ) {}
+		};
+		sheet.addEventListener( 'load', fit );
+		fit();
+	}
+	if ( sheet && print ) {
+		print.addEventListener( 'click', function () {
+			try {
+				sheet.contentWindow.focus();
+				sheet.contentWindow.print();
+			} catch ( e ) {}
+		} );
+	}
+
+	// Invoice view template in Ayarlar: logo from the media library, palette, reset.
+	var logo = document.getElementById( 'acfatura-logo' );
+	var logoImg = document.getElementById( 'acfatura-logo-img' );
+	var logoNone = document.getElementById( 'acfatura-logo-none' );
+	var logoClear = document.getElementById( 'acfatura-logo-clear' );
+	var logoHint = document.getElementById( 'acfatura-logo-hint' );
+	var setLogo = function ( url ) {
+		logo.value = url;
+		logoImg.src = url;
+		logoImg.hidden = ! url;
+		logoNone.hidden = !! url;
+		logoClear.hidden = ! url;
+	};
+	var pick = document.getElementById( 'acfatura-logo-pick' );
+	if ( pick && logo ) {
+		var frame = null;
+		pick.addEventListener( 'click', function () {
+			if ( ! window.wp || ! window.wp.media ) {
+				return;
+			}
+			if ( ! frame ) {
+				frame = window.wp.media( { title: pick.textContent, library: { type: [ 'image/png', 'image/jpeg', 'image/webp' ] }, multiple: false } );
+				frame.on( 'select', function () {
+					var file = frame.state().get( 'selection' ).first().toJSON();
+					var url = String( file.url || '' );
+					if ( 0 !== url.indexOf( 'https://' ) ) {
+						logoHint.classList.add( 'acfatura-danger' );
+						return;
+					}
+					logoHint.classList.remove( 'acfatura-danger' );
+					setLogo( url );
+				} );
+			}
+			frame.open();
+		} );
+		logoClear.addEventListener( 'click', function () {
+			setLogo( '' );
+		} );
+	}
+	var color = document.getElementById( 'acfatura-color' );
+	var colorPick = document.getElementById( 'acfatura-color-pick' );
+	var swatches = Array.prototype.slice.call( document.querySelectorAll( '.acfatura-swatch' ) );
+	var setColor = function ( value ) {
+		color.value = value;
+		if ( /^#[0-9a-fA-F]{6}$/.test( value ) ) {
+			colorPick.value = value;
+		}
+		swatches.forEach( function ( s ) {
+			s.setAttribute( 'aria-pressed', s.getAttribute( 'data-color' ) === value.toLowerCase() ? 'true' : 'false' );
+		} );
+	};
+	if ( color && colorPick ) {
+		swatches.forEach( function ( s ) {
+			s.addEventListener( 'click', function () {
+				setColor( s.getAttribute( 'data-color' ) );
+			} );
+		} );
+		colorPick.addEventListener( 'input', function () {
+			setColor( colorPick.value );
+		} );
+		color.addEventListener( 'input', function () {
+			setColor( color.value );
+		} );
+	}
+	var reset = document.getElementById( 'acfatura-template-reset' );
+	if ( reset ) {
+		reset.addEventListener( 'click', function () {
+			var form = reset.closest( 'form' );
+			form.querySelector( '[name="pdf_theme"]' ).value = 'klasik';
+			setColor( '#1f2937' );
+			form.querySelector( '[name="pdf_footer"]' ).value = reset.getAttribute( 'data-footer' ) || '';
+			form.querySelector( '[name="show_return"]' ).checked = true;
+			form.querySelector( '[name="show_note"]' ).checked = true;
+		} );
+	}
 } )();

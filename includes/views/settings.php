@@ -20,6 +20,46 @@ $acfatura_preview  = ACFatura_Api::call(
 	),
 	20
 );
+if ( ! function_exists( 'acfatura_keep_pdf_fields' ) ) {
+	/**
+	 * The invoice view settings as hidden fields, so that saving the e-mail form keeps them.
+	 *
+	 * @param array $pdf Invoice view template.
+	 */
+	function acfatura_keep_pdf_fields( $pdf ) {
+		$fields = array(
+			'pdf_theme'    => $pdf['theme'],
+			'logo_url'     => $pdf['logoUrl'],
+			'accent_color' => $pdf['accentColor'],
+			'show_return'  => ! empty( $pdf['showReturnSection'] ) ? '1' : '',
+			'show_note'    => ! empty( $pdf['showNote'] ) ? '1' : '',
+		);
+		foreach ( $fields as $name => $value ) {
+			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+		}
+		echo '<textarea name="pdf_footer" hidden>' . esc_textarea( $pdf['footer'] ) . '</textarea>';
+	}
+
+	/**
+	 * The e-mail settings as hidden fields, so that saving the invoice view form keeps them.
+	 *
+	 * @param array $settings Settings from the service.
+	 * @param array $email    E-mail template.
+	 */
+	function acfatura_keep_email_fields( $settings, $email ) {
+		$fields = array(
+			'auto_email'    => ! empty( $settings['autoEmail'] ) ? '1' : '',
+			'email_theme'   => $email['theme'],
+			'email_subject' => $email['subject'],
+			'show_branding' => ! empty( $email['showBranding'] ) ? '1' : '',
+		);
+		foreach ( $fields as $name => $value ) {
+			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+		}
+		echo '<textarea name="email_body" hidden>' . esc_textarea( $email['body'] ) . '</textarea>';
+	}
+}
+
 $acfatura_carriers = (array) $acfatura_s['carriers'];
 $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 - count( $acfatura_carriers ) ), array( 'name' => '', 'taxId' => '' ) ) );
 ?>
@@ -210,22 +250,80 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><label for="acfatura-logo"><?php esc_html_e( 'Logo adresi', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></th>
-				<td>
-					<input type="url" id="acfatura-logo" name="logo_url" value="<?php echo esc_attr( $acfatura_tpl['pdf']['logoUrl'] ); ?>" class="large-text" placeholder="https://">
-					<p class="description"><?php esc_html_e( 'Ortam kütüphanenizdeki logonun https:// ile başlayan adresi. Boş bırakırsanız e-postada mağaza adınız yazar.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="acfatura-color"><?php esc_html_e( 'Vurgu rengi', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></th>
-				<td><input type="color" id="acfatura-color" name="accent_color" value="<?php echo esc_attr( $acfatura_tpl['pdf']['accentColor'] ); ?>"></td>
-			</tr>
-			<tr>
 				<th scope="row"><?php esc_html_e( 'Alt satır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
 				<td><label><input type="checkbox" name="show_branding" value="1" <?php checked( ! empty( $acfatura_tpl['email']['showBranding'] ) ); ?>> <?php esc_html_e( 'E-postanın altında "AC Fatura Servisi ile gönderildi" satırını göster', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></td>
 			</tr>
 		</table>
+		<?php acfatura_keep_pdf_fields( $acfatura_tpl['pdf'] ); ?>
+		<p class="description"><?php esc_html_e( 'Logo ve vurgu rengi aşağıdaki "Fatura görünümü şablonu" bölümünden gelir.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 		<p><button type="submit" class="button button-primary"><?php esc_html_e( 'E-posta ayarlarını kaydet', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button></p>
+	</form>
+</div>
+
+<div class="acfatura-card acfatura-tone-violet" id="acfatura-template">
+	<h2><?php esc_html_e( 'Fatura görünümü şablonu', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
+	<p><?php esc_html_e( 'Yazdırılan ve PDF olarak kaydedilen fatura görünümünün ayarları. Sonucu herhangi bir siparişin sayfasındaki "Fatura görünümü" bölümünde görürsünüz. Satıcı bilgileri GİB kaydınızdan gelir.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+	<?php ACFatura_Admin::form_open( 'pdf-template', 'settings' ); ?>
+		<?php acfatura_keep_email_fields( $acfatura_s, $acfatura_tpl['email'] ); ?>
+		<div class="acfatura-field">
+			<span class="acfatura-label"><?php esc_html_e( 'Logo', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
+			<div class="acfatura-logo-row">
+				<img id="acfatura-logo-img" src="<?php echo esc_url( $acfatura_tpl['pdf']['logoUrl'] ); ?>" alt="<?php esc_attr_e( 'Logonuz', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" <?php echo '' === $acfatura_tpl['pdf']['logoUrl'] ? 'hidden' : ''; ?>>
+				<span id="acfatura-logo-none" class="description" <?php echo '' !== $acfatura_tpl['pdf']['logoUrl'] ? 'hidden' : ''; ?>><?php esc_html_e( 'Henüz logo yok; e-postada ve faturada mağaza adınız yazar.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
+				<button type="button" class="button" id="acfatura-logo-pick"><?php esc_html_e( 'Ortam kütüphanesinden seç', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+				<button type="button" class="button-link acfatura-danger" id="acfatura-logo-clear" <?php echo '' === $acfatura_tpl['pdf']['logoUrl'] ? 'hidden' : ''; ?>><?php esc_html_e( 'Logoyu kaldır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+			</div>
+			<input type="hidden" id="acfatura-logo" name="logo_url" value="<?php echo esc_attr( $acfatura_tpl['pdf']['logoUrl'] ); ?>">
+			<p class="description" id="acfatura-logo-hint"><?php esc_html_e( 'PNG, JPG ya da WebP. Logo sitenizin ortam kütüphanesinden gelir; adresi https:// ile başlamalıdır. Seçtikten sonra "Şablonları kaydet"e basın.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+		</div>
+		<div class="acfatura-field">
+			<label class="acfatura-label" for="acfatura-pdf-theme"><?php esc_html_e( 'Şablon', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label>
+			<select id="acfatura-pdf-theme" name="pdf_theme">
+				<?php foreach ( (array) ( isset( $state['options']['pdfThemes'] ) ? $state['options']['pdfThemes'] : $state['options']['themes'] ) as $acfatura_key => $acfatura_label ) : ?>
+					<option value="<?php echo esc_attr( $acfatura_key ); ?>" <?php selected( $acfatura_tpl['pdf']['theme'], $acfatura_key ); ?>><?php echo esc_html( $acfatura_label ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+		<div class="acfatura-field">
+			<span class="acfatura-label" id="acfatura-palette-label"><?php esc_html_e( 'Renk paleti', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
+			<div class="acfatura-palette" role="group" aria-labelledby="acfatura-palette-label">
+				<?php
+				$acfatura_palette = array(
+					'#1f2937' => __( 'Antrasit', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#111827' => __( 'Siyah', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#1e3a8a' => __( 'Lacivert', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#2563eb' => __( 'Mavi', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#0d9488' => __( 'Turkuaz', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#15803d' => __( 'Yeşil', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#e8913a' => __( 'Turuncu', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#dc2626' => __( 'Kırmızı', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#9f1239' => __( 'Bordo', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#7c3aed' => __( 'Mor', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#db2777' => __( 'Pembe', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'#92400e' => __( 'Kahve', 'ac-fatura-e-arsiv-for-woocommerce' ),
+				);
+				foreach ( $acfatura_palette as $acfatura_hex => $acfatura_name ) :
+					?>
+					<button type="button" class="acfatura-swatch" data-color="<?php echo esc_attr( $acfatura_hex ); ?>" title="<?php echo esc_attr( $acfatura_name ); ?>" aria-label="<?php echo esc_attr( $acfatura_name ); ?>" aria-pressed="<?php echo strtolower( $acfatura_tpl['pdf']['accentColor'] ) === $acfatura_hex ? 'true' : 'false'; ?>" style="background:<?php echo esc_attr( $acfatura_hex ); ?>"></button>
+				<?php endforeach; ?>
+				<label class="acfatura-custom-color"><?php esc_html_e( 'Özel renk', 'ac-fatura-e-arsiv-for-woocommerce' ); ?> <input type="color" id="acfatura-color-pick" value="<?php echo esc_attr( $acfatura_tpl['pdf']['accentColor'] ); ?>"></label>
+			</div>
+		</div>
+		<div class="acfatura-field">
+			<label class="acfatura-label" for="acfatura-color"><?php esc_html_e( 'Vurgu rengi', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label>
+			<input type="text" id="acfatura-color" name="accent_color" value="<?php echo esc_attr( $acfatura_tpl['pdf']['accentColor'] ); ?>" maxlength="7" pattern="#[0-9a-fA-F]{6}">
+			<p class="description"><?php esc_html_e( 'Paletten seçin, özel renk belirleyin ya da kodunu yazın (#1f2937 biçiminde). E-postada ve fatura görünümünde kullanılır.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+		</div>
+		<div class="acfatura-field">
+			<label class="acfatura-label" for="acfatura-pdf-footer"><?php esc_html_e( 'Alt not', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label>
+			<textarea id="acfatura-pdf-footer" name="pdf_footer" rows="2" maxlength="500" class="large-text"><?php echo esc_textarea( $acfatura_tpl['pdf']['footer'] ); ?></textarea>
+		</div>
+		<p><label><input type="checkbox" name="show_return" value="1" <?php checked( ! empty( $acfatura_tpl['pdf']['showReturnSection'] ) ); ?>> <?php esc_html_e( 'İade bölümünü yazdır (müşteri iadede doldurup imzalar)', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></p>
+		<p><label><input type="checkbox" name="show_note" value="1" <?php checked( ! empty( $acfatura_tpl['pdf']['showNote'] ) ); ?>> <?php esc_html_e( 'Fatura notunu yazdır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></p>
+		<p class="acfatura-actions">
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Şablonları kaydet', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+			<button type="button" class="button-link" id="acfatura-template-reset" data-footer="<?php echo esc_attr( isset( $state['options']['defaultPdfFooter'] ) ? $state['options']['defaultPdfFooter'] : '' ); ?>"><?php esc_html_e( 'Varsayılan görünüme dön', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+		</p>
 	</form>
 </div>
 

@@ -4,7 +4,7 @@ Tags: e-arsiv, e-fatura, fatura, invoice, gib
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,11 @@ Paketler sekmesinden bir paket seçin; banka havalesi bilgileri ve size özel bi
 4. Paketler ve havaleyle ödeme
 
 == Changelog ==
+
+= 1.2.0 =
+* Ayarlar'a "Fatura görünümü şablonu" bölümü: logo (ortam kütüphanesinden), 4 şablon, renk paleti, alt not, iade bölümü ve fatura notu seçenekleri.
+* Sipariş sayfasında logolu, şablonlu "Fatura görünümü": yazdırma ve PDF olarak kaydetme.
+* Paketler: ilk 10 firmaya özel kurucu teklifi (Standart 1000+, yıllık) ve "entegratör yok, kontör yok" satırı.
 
 = 1.1.0 =
 * Ekranlar Shopify uygulamasıyla aynı görünüme getirildi: hap sekmeler, renkli bölüm kartları, Polaris düğme, alan ve tablolar.

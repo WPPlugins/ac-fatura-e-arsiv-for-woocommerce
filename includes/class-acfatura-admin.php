@@ -64,6 +64,10 @@ class ACFatura_Admin {
 			wp_enqueue_style( 'acfatura-admin', plugins_url( 'assets/admin.css', ACFATURA_FILE ), array(), $ver( 'assets/admin.css' ) );
 		}
 		if ( $on_page ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only navigation.
+			if ( isset( $_GET['tab'] ) && 'settings' === sanitize_key( wp_unslash( $_GET['tab'] ) ) ) {
+				wp_enqueue_media(); // The logo is picked from the media library.
+			}
 			wp_enqueue_script( 'acfatura-admin', plugins_url( 'assets/admin.js', ACFATURA_FILE ), array(), $ver( 'assets/admin.js' ), true );
 		}
 	}
@@ -384,6 +388,7 @@ class ACFatura_Admin {
 				self::flash_answer( ACFatura_Api::call( array( 'action' => 'carriers', 'carriers' => $carriers ) ) );
 				break;
 
+			case 'pdf-template':
 			case 'templates':
 				self::flash_answer(
 					ACFatura_Api::call(
@@ -398,8 +403,12 @@ class ACFatura_Admin {
 									'showBranding' => '1' === self::field( 'show_branding' ),
 								),
 								'pdf'   => array(
-									'logoUrl'     => esc_url_raw( self::field( 'logo_url' ) ),
-									'accentColor' => self::field( 'accent_color' ),
+									'theme'             => sanitize_key( self::field( 'pdf_theme' ) ),
+									'logoUrl'           => esc_url_raw( self::field( 'logo_url' ), array( 'https' ) ),
+									'accentColor'       => self::field( 'accent_color' ),
+									'footer'            => self::textarea( 'pdf_footer' ),
+									'showReturnSection' => '1' === self::field( 'show_return' ),
+									'showNote'          => '1' === self::field( 'show_note' ),
 								),
 							),
 						)
@@ -468,6 +477,7 @@ class ACFatura_Admin {
 							'action'  => 'billing-request',
 							'plan'    => sanitize_key( self::field( 'plan' ) ),
 							'months'  => (int) self::field( 'months' ),
+							'founder' => '1' === self::field( 'founder' ) ? '1' : '',
 							'billing' => array(
 								'name'      => self::field( 'billing_name' ),
 								'taxId'     => self::field( 'billing_tax_id' ),
@@ -518,7 +528,16 @@ class ACFatura_Admin {
 	 * @param string $format   html | pdf | zip.
 	 */
 	private static function document( $order_id, $format ) {
-		$answer = ACFatura_Api::call( array( 'action' => 'document', 'orderId' => (string) $order_id, 'format' => $format ), 120 );
+		self::send_file( ACFatura_Api::call( array( 'action' => 'document', 'orderId' => (string) $order_id, 'format' => $format ), 120 ), $format );
+	}
+
+	/**
+	 * Sends a file the service returned as base64, or leaves its error message for the page.
+	 *
+	 * @param array  $answer Service answer.
+	 * @param string $format html | pdf | zip.
+	 */
+	private static function send_file( $answer, $format ) {
 		if ( empty( $answer['ok'] ) || empty( $answer['base64'] ) ) {
 			self::flash( false, isset( $answer['message'] ) ? $answer['message'] : __( 'Belge alınamadı.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 			return;
