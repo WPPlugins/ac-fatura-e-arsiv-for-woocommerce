@@ -309,7 +309,7 @@ class ACFatura_Admin {
 	 *
 	 * @param array $ids Order ids.
 	 */
-	private static function payloads( array $ids ) {
+	public static function payloads( array $ids ) {
 		$out = array();
 		foreach ( $ids as $id ) {
 			$order = wc_get_order( absint( $id ) );
@@ -444,6 +444,10 @@ class ACFatura_Admin {
 
 			case 'sign-abort':
 				self::flash_answer( ACFatura_Api::call( array( 'action' => 'sign-abort' ), 60 ) );
+				break;
+
+			case 'kankai-pref':
+				self::flash_answer( ACFatura_Api::call( array( 'action' => 'kankai-pref', 'on' => '1' === self::field( 'kankai_on' ) ) ) );
 				break;
 
 			case 'cancel':

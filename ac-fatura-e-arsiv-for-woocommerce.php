@@ -3,7 +3,7 @@
  * Plugin Name:       AC Fatura – e-Arşiv Fatura Entegrasyonu for WooCommerce
  * Plugin URI:        https://alpercengiz.com/acfatura/
  * Description:       WooCommerce siparişlerinizi kendi GİB e-Arşiv hesabınızdan SMS doğrulamasıyla faturalayın. Entegratör ve kontör yok. Ayda 10 fatura ücretsiz.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ACFATURA_VERSION', '1.2.0' );
+define( 'ACFATURA_VERSION', '1.3.0' );
 define( 'ACFATURA_FILE', __FILE__ );
 define( 'ACFATURA_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -62,8 +62,10 @@ add_action(
 		require_once ACFATURA_DIR . 'includes/class-acfatura-api.php';
 		require_once ACFATURA_DIR . 'includes/class-acfatura-orders.php';
 		require_once ACFATURA_DIR . 'includes/class-acfatura-admin.php';
+		require_once ACFATURA_DIR . 'includes/class-acfatura-kankai.php';
 		ACFatura_Orders::init();
 		ACFatura_Admin::init();
+		ACFatura_Kankai::init();
 	}
 );
 

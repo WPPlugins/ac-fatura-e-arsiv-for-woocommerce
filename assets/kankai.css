@@ -1,0 +1,61 @@
+/* KankAI panel: the same styles as the Shopify app (app/components/kankai.tsx KANKAI_CSS). Scoped to .kk-*. */
+.kk-root{position:fixed;right:16px;bottom:16px;z-index:9995;display:grid;justify-items:end;gap:8px;pointer-events:none;font-family:Inter,-apple-system,BlinkMacSystemFont,'San Francisco','Segoe UI',Roboto,'Helvetica Neue',sans-serif}
+.kk-root>*{pointer-events:auto}
+.kk-root,.kk-root *,.kk-root *::before,.kk-root *::after{box-sizing:border-box}
+.kk-bot{position:relative;width:80px;height:80px;border:none;padding:0;cursor:pointer;background:none;filter:drop-shadow(0 4px 10px rgba(60,40,120,.30));-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
+.kk-bot:focus-visible{outline:2px solid #005bd3;outline-offset:2px;border-radius:12px}
+.kk-media{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.kk-still{display:none}
+@media (prefers-reduced-motion:reduce){.kk-anim{display:none}.kk-still{display:block}}
+.kk-panel{width:min(380px,calc(100vw - 32px));max-height:min(calc(100vh - 40px),640px);max-height:min(calc(100dvh - 40px),640px);overflow:auto;background:#fff;border:1px solid #e3e3e3;border-radius:18px;padding:14px;box-shadow:0 12px 36px rgba(0,0,0,.18);color:#202223}
+.kk-panel-head{display:flex;align-items:center;gap:10px;position:sticky;top:-14px;z-index:1;background:#fff;margin:-14px -14px 0;padding:14px;border-radius:18px 18px 0 0;border-bottom:1px solid #f0f0f0}
+.kk-panel-head img{object-fit:contain}
+.kk-panel-head b{display:block;font-size:16px;background:linear-gradient(100deg,#6d7cff 0%,#b26dff 50%,#ff6d9e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kk-panel-head small{color:#616161;font-size:12px}
+.kk-x{margin-left:auto;width:44px;height:44px;border:none;background:#f6f6f7;border-radius:50%;font-size:22px;cursor:pointer}
+.kk-x:focus-visible,.kk-examples button:focus-visible,.kk-form button:focus-visible,.kk-clear:focus-visible{outline:2px solid #005bd3;outline-offset:2px}
+.kk-hello{margin:12px 0 8px;font-size:14px;line-height:1.45}
+.kk-examples{display:flex;flex-wrap:wrap;gap:6px}
+.kk-examples button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #e2d3ff;background:#f5efff;color:#202223;font-size:13px;cursor:pointer}
+.kk-examples button:disabled{opacity:.5;cursor:default}
+.kk-lines{display:grid;gap:8px;margin:10px 0}
+.kk-line{max-width:92%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.kk-line p{margin:0;white-space:pre-wrap}
+.kk-line>a{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;font-weight:600;color:#005bd3;text-decoration:none}
+.kk-user{justify-self:end;background:#303030;color:#fff;border-bottom-right-radius:4px}
+.kk-assistant{justify-self:start;background:#f6f6f7;border-bottom-left-radius:4px}
+.kk-failed{background:#fff4e5}
+.kk-typing{color:#616161;font-style:italic}
+.kk-form{display:flex;gap:8px;align-items:flex-end}
+.kk-form textarea{flex:1;min-height:44px;resize:none;padding:10px 12px;border:1px solid #d4d4d4;border-radius:12px;font:inherit;font-size:16px}
+.kk-form button{min-height:44px;padding:0 16px;border:none;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;background:#303030}
+.kk-form button:disabled{opacity:.45;cursor:default}
+.kk-note{margin:10px 0 0;font-size:12px;line-height:1.45;color:#616161}
+.kk-clear{min-height:32px;padding:0 4px;border:0;background:none;color:#616161;font-size:12px;text-decoration:underline;cursor:pointer}
+.kk-card{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:8px 0 2px;padding:12px;border:1px solid #e2d3ff;border-top:3px solid #b26dff;border-radius:12px;background:linear-gradient(180deg,#f5efff 0%,#ffffff 70%);color:#202223;max-width:100%}
+.kk-panel>.kk-card{margin:12px 0 0}
+.kk-card-kind{color:#6b45c9;font-size:12px;font-weight:700}
+.kk-card b{font-size:15px;line-height:1.3}
+.kk-orders{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.kk-orders li{display:flex;justify-content:space-between;gap:12px;font-size:14px;min-height:28px;align-items:center}
+.kk-orders a{color:#005bd3;text-decoration:none;font-weight:600}
+.kk-orders span{font-variant-numeric:tabular-nums;color:#303030}
+.kk-card-note{margin:0;padding:8px 10px;border-radius:8px;background:#fff5ea;font-size:13px;line-height:1.4}
+.kk-card-result{margin:0;padding:8px 10px;border-radius:8px;background:#eaf4ea;font-size:13px;line-height:1.4}
+.kk-card-bad{background:#fdecec}
+.kk-skipped{margin:0;padding-left:18px;font-size:13px;line-height:1.4;color:#5c3b00}
+.kk-card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.kk-card-actions button{flex:1 1 0;min-height:44px;padding:0 12px;border:1px solid #c9cccf;border-radius:10px;background:#fff;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.kk-card-actions .kk-apply{border-color:#303030;background:#303030;color:#fff}
+.kk-card-actions button[disabled]{opacity:.6;cursor:default}
+.kk-card-actions button:focus-visible{outline:2px solid #005bd3;outline-offset:2px}
+.kk-card-foot{color:#616161;font-size:12px;line-height:1.4}
+.kk-code{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.kk-code label{font-size:13px;font-weight:600}
+.kk-code input{width:100%;min-height:44px;padding:0 12px;border:1px solid #8a8a8a;border-radius:10px;font-size:18px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
+.kk-code input:focus-visible{outline:2px solid #005bd3;outline-offset:1px}
+body:has(:is(input,textarea,select):focus) .kk-root:not(:has(.kk-panel)){opacity:0;transition:opacity .15s}
+body:has(:is(input,textarea,select):focus) .kk-root:not(:has(.kk-panel))>*{pointer-events:none}
+@media (max-width:720px){.kk-root{bottom:16px;right:8px}.kk-root:has(.kk-panel){left:8px}.kk-bot{width:60px;height:60px}.kk-panel{width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}}
+/* WordPress keeps its 46px admin bar on top below 782px: the panel stays under it. */
+@media (max-width:782px){.kk-panel{max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px)}}

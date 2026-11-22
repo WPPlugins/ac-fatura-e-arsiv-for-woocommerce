@@ -327,6 +327,18 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 	</form>
 </div>
 
+<?php if ( ! empty( $state['kankai'] ) ) : ?>
+<div class="acfatura-card acfatura-tone-violet" id="acfatura-kankai">
+	<h2><?php esc_html_e( 'KankAI asistanı', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
+	<p><?php esc_html_e( 'KankAI, sağ alttaki fatura yardımcınızdır: faturalarınızı sorabilir, imzaya hazır faturalar için imza kartı isteyebilirsiniz. Faturayı kendisi imzalamaz; SMS\'i karttan siz istersiniz, kodu karttaki alana siz girersiniz. Kod KankAI\'ye gitmez. Her pakette ücretsizdir, günde 30 mesaj.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+	<p class="description"><?php esc_html_e( 'Yanıtlar Google Cloud Vertex AI (AB) ile üretilir. Her mesajla son 30 siparişinizin numarası, tarihi, durumu ve tutarı gider; müşteri bilgisi gitmez, sohbet kaydedilmez.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+	<?php ACFatura_Admin::form_open( 'kankai-pref', 'settings' ); ?>
+		<p><label><input type="checkbox" name="kankai_on" value="1" <?php checked( ! empty( $state['settings']['kankaiOn'] ) ); ?>> <?php esc_html_e( 'KankAI\'yi göster', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></p>
+		<p class="acfatura-actions"><button type="submit" class="button"><?php esc_html_e( 'Kaydet', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button></p>
+	</form>
+</div>
+<?php endif; ?>
+
 <div class="acfatura-card acfatura-tone-amber">
 	<h2><?php esc_html_e( 'Site bağlantısı', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 	<p>
