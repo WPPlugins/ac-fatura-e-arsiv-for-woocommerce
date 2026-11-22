@@ -494,6 +494,10 @@ class ACFatura_Admin {
 				);
 				break;
 
+			case 'promo-redeem':
+				self::flash_answer( ACFatura_Api::call( array( 'action' => 'promo-redeem', 'code' => self::field( 'promo_code' ) ) ) );
+				break;
+
 			case 'billing-claim':
 			case 'billing-cancel':
 				self::flash_answer( ACFatura_Api::call( array( 'action' => $do, 'id' => self::field( 'payment_id' ) ) ) );

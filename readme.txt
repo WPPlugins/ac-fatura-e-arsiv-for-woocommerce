@@ -4,7 +4,7 @@ Tags: e-arsiv, e-fatura, fatura, invoice, gib
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,10 @@ KankAI, eklentinin içindeki fatura yardımcısıdır. Faturalarınızı sorabil
 
 Paketler sekmesinden bir paket seçin; banka havalesi bilgileri ve size özel bir referans kodu gösterilir. "Ödemeyi yaptım"a bastığınızda paket hemen geçici olarak açılır, ödemeniz kontrol edilince kalıcı olur.
 
+= Promosyon kodum var, nasıl kullanırım? =
+
+Ücretli paketi olmayan sitede Paketler sekmesindeki "Promosyon kodunuz var mı?" kutusuna kodu yazıp "Kodu uygula"ya basın. Standart 1000 paketi 30 gün ücretsiz açılır. Kart ya da ödeme bilgisi istenmez, süre bitince ücret çekilmez; devam etmek isterseniz paketi havaleyle alırsınız. Her kod bir kez, her site tek kod kullanabilir.
+
 == Screenshots ==
 
 1. Fatura listesi: siparişler, fatura durumları ve toplu imza
@@ -132,6 +136,10 @@ Paketler sekmesinden bir paket seçin; banka havalesi bilgileri ve size özel bi
 5. KankAI: imza kartı, SMS kodu karttaki alana girilir
 
 == Changelog ==
+
+= 1.3.1 =
+* Paketler: promosyon kodu kutusu. AC Studio'nun verdiği kodla Standart 1000 paketi 30 gün ücretsiz açılır; süre bitince kendiliğinden ücret çekilmez.
+* Paket süresi dolunca "Paketiniz doldu; ... tarihine kadar yenilemeniz gerekli" bilgisi.
 
 = 1.3.0 =
 * KankAI fatura yardımcısı: sağ alttaki robotla sohbet; aylık özet, imzaya hazır siparişler, faturası kesilmeyen siparişler ve tek siparişin durumu.

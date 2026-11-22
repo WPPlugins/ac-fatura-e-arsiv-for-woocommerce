@@ -96,6 +96,13 @@
 .acfatura-usage { font-weight: 600; }
 .acfatura-note { background: #f7f7f7; border-radius: 10px; padding: 10px 12px; }
 .acfatura-inline input[type="text"] { vertical-align: middle; }
+.acfatura-promo-form { margin: 12px 0; }
+.acfatura-promo-form label { display: block; margin-bottom: 4px; }
+.acfatura-promo-form .acfatura-inline { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.acfatura-promo-form input[type="text"] { width: 100%; text-transform: uppercase; letter-spacing: .04em; }
+.acfatura-promo { margin: 12px 0; padding: 10px 12px 10px 36px; border-radius: 8px; background: #cdfee1; color: #0c5132; position: relative; }
+.acfatura-promo::before { content: "\2713"; position: absolute; left: 14px; top: 10px; font-weight: 700; }
+.acfatura-promo p { margin: 2px 0; color: inherit; }
 .acfatura-preview { width: 100%; max-width: 720px; height: 520px; border: 1px solid #e3e3e3; border-radius: 8px; background: #fff; }
 .acfatura-carriers { max-width: 640px; }
 .acfatura-bank th { text-align: left; padding: 4px 16px 4px 0; color: #616161; font-weight: 400; }

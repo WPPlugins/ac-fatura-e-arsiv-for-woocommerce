@@ -29,6 +29,9 @@ $acfatura_date = static function ( $iso ) {
 };
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only preselects a plan in the form.
 $acfatura_pick = isset( $_GET['buy'] ) ? sanitize_key( wp_unslash( $_GET['buy'] ) ) : $acfatura_current['key'];
+// Promotion code (same pool as the Shopify app): opens Standart 1000 free for the code's days.
+$acfatura_promo = ! empty( $acfatura_b['promo'] ) && is_array( $acfatura_b['promo'] ) ? $acfatura_b['promo'] : null;
+$acfatura_free  = 'free' === $acfatura_current['key'];
 ?>
 
 <div class="acfatura-card">
@@ -49,12 +52,41 @@ $acfatura_pick = isset( $_GET['buy'] ) ? sanitize_key( wp_unslash( $_GET['buy'] 
 		<?php elseif ( ! empty( $acfatura_current['until'] ) ) : ?>
 			<span class="acfatura-badge <?php echo ! empty( $acfatura_current['inGrace'] ) ? 'acfatura-cancelled' : 'acfatura-signed'; ?>">
 				<?php
-				/* translators: %s: date */
-				echo esc_html( sprintf( ! empty( $acfatura_current['inGrace'] ) ? __( 'Süresi %s tarihinde doldu; ek süre içindesiniz', 'ac-fatura-e-arsiv-for-woocommerce' ) : __( '%s tarihine kadar', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_date( $acfatura_current['until'] ) ) );
+				if ( ! empty( $acfatura_current['inGrace'] ) ) {
+					// The plan stays open for the grace days after its end; the merchant renews within them.
+					$acfatura_grace_end = strtotime( $acfatura_current['until'] ) + (int) $acfatura_b['graceDays'] * DAY_IN_SECONDS;
+					/* translators: %s: date */
+					echo esc_html( sprintf( __( 'Paketiniz doldu; %s tarihine kadar yenilemeniz gerekli', 'ac-fatura-e-arsiv-for-woocommerce' ), wp_date( get_option( 'date_format' ), $acfatura_grace_end ) ) );
+				} else {
+					/* translators: %s: date */
+					echo esc_html( sprintf( __( '%s tarihine kadar', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_date( $acfatura_current['until'] ) ) );
+				}
 				?>
 			</span>
 		<?php endif; ?>
 	</p>
+	<?php if ( $acfatura_promo && empty( $acfatura_current['inGrace'] ) ) : ?>
+		<?php ACFatura_Admin::flash_at( 'promo-redeem' ); ?>
+		<div class="acfatura-promo" role="status">
+			<p><strong>
+				<?php
+				/* translators: %s: date */
+				echo esc_html( sprintf( __( 'Promosyon kodunuz tanımlı: Standart 1000 paketi %s tarihine kadar ücretsiz', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_date( $acfatura_promo['until'] ) ) );
+				?>
+			</strong></p>
+			<p><?php esc_html_e( 'Bu süre için sizden ücret alınmaz ve sonra kendiliğinden ücret çekilmez. Devam etmek isterseniz süre bitmeden aşağıdan paketinizi havale / EFT ile alabilirsiniz; almazsanız siteniz kısa bir ek sürenin ardından Ücretsiz pakete döner.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+		</div>
+	<?php elseif ( $acfatura_free && ! $acfatura_payment ) : ?>
+		<div class="acfatura-promo-form">
+			<?php ACFatura_Admin::form_open( 'promo-redeem', 'plan' ); ?>
+				<label for="acfatura-promo"><?php esc_html_e( 'Promosyon kodunuz var mı?', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label>
+				<span class="acfatura-inline">
+					<input type="text" id="acfatura-promo" name="promo_code" placeholder="ACF-XXXX-XXXX" maxlength="20" autocomplete="off" required>
+					<button type="submit" class="button"><?php esc_html_e( 'Kodu uygula', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+				</span>
+			</form>
+		</div>
+	<?php endif; ?>
 	<?php if ( ! empty( $acfatura_b['perks'] ) ) : ?>
 		<p class="acfatura-perks"><?php echo esc_html( $acfatura_b['perks'] ); ?></p>
 	<?php endif; ?>
