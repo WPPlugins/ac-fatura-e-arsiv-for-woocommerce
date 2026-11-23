@@ -17,6 +17,7 @@ class ACFatura_Orders {
 		add_action( 'woocommerce_order_status_completed', array( __CLASS__, 'on_completed' ) );
 		add_action( 'woocommerce_payment_complete', array( __CLASS__, 'on_paid' ) );
 		add_action( 'woocommerce_order_status_processing', array( __CLASS__, 'on_paid' ) );
+		add_action( self::EVENT_HOOK, array( __CLASS__, 'send_event' ), 10, 2 );
 
 		// Invoice status in WooCommerce's own order list (both the classic and the HPOS screen).
 		add_filter( 'manage_edit-shop_order_columns', array( __CLASS__, 'column' ), 20 );
@@ -33,14 +34,41 @@ class ACFatura_Orders {
 		self::event( $order_id, 'paid' );
 	}
 
+	/** Background action that tells the service about a shipped or paid order. */
+	const EVENT_HOOK = 'acfatura_order_event';
+
 	/**
-	 * Tells the service that an order was shipped or paid. Only the order number is sent.
+	 * Queues the notice for the service instead of sending it here: these hooks run while the
+	 * customer is checking out, and waiting for the service (normally 0.4 s, after an idle spell
+	 * a few seconds) would slow the checkout. WooCommerce's Action Scheduler runs it right after
+	 * the request. Without Action Scheduler the notice is sent at once, as before.
 	 *
 	 * @param int    $order_id Order id.
 	 * @param string $event    "fulfilled" or "paid".
 	 */
 	private static function event( $order_id, $event ) {
 		if ( ! ACFatura_Api::registered() ) {
+			return;
+		}
+		$args = array( (int) $order_id, (string) $event );
+		if ( function_exists( 'as_enqueue_async_action' ) ) {
+			// payment_complete and status_processing both fire for one payment: queue it once.
+			if ( ! function_exists( 'as_has_scheduled_action' ) || ! as_has_scheduled_action( self::EVENT_HOOK, $args, 'ac-fatura' ) ) {
+				as_enqueue_async_action( self::EVENT_HOOK, $args, 'ac-fatura' );
+			}
+			return;
+		}
+		self::send_event( $order_id, $event );
+	}
+
+	/**
+	 * Tells the service that an order was shipped or paid. Only the order number is sent.
+	 *
+	 * @param int    $order_id Order id.
+	 * @param string $event    "fulfilled" or "paid".
+	 */
+	public static function send_event( $order_id, $event ) {
+		if ( ! ACFatura_Api::registered() || ! in_array( $event, array( 'fulfilled', 'paid' ), true ) ) {
 			return;
 		}
 		$order = wc_get_order( $order_id );

@@ -1,16 +1,18 @@
-=== AC Fatura – e-Arşiv Fatura Entegrasyonu for WooCommerce ===
+=== AC Fatura – Yapay Zekâ Destekli WooCommerce e-Arşiv Fatura ===
 Contributors: alpercengiz
-Tags: e-arsiv, e-fatura, fatura, invoice, gib
+Tags: e-arsiv, e-fatura, fatura, gib, yapay zeka
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WooCommerce siparişlerinizi kendi GİB hesabınızdan e-Arşiv faturaya çevirin, SMS koduyla imzalayın. Entegratör yok, kontör yok.
+Yapay zekâ destekli WooCommerce e-Arşiv fatura: KankAI'ye "faturaları imzalat" deyin, siparişleriniz kendi GİB hesabınızdan faturalansın. Kontör yok.
 
 == Description ==
+
+**Sağ alttaki KankAI'ye yazın, imzaya hazır faturaları dizsin; siz yalnızca SMS kodunu girin.** KankAI, WooCommerce fatura eklentisi AC Fatura'nın yapay zekâ yardımcısıdır: "faturaları imzalat" dediğinizde imza kartını hazırlar, aylık özetinizi ve faturası kesilmeyen siparişleri gösterir. Faturayı kendisi imzalamaz; kod sizde kalır.
 
 **Bir WooCommerce siparişini saniyeler içinde faturalayın: alıcı, ürünler, kargo ve KDV siparişten gelir, GİB'in gönderdiği SMS koduyla onaylarsınız, müşteriniz PDF'i e-postayla alır. Her pakette bütün özellikler.**
 
@@ -55,7 +57,7 @@ Fatura başına ücret yoktur.
 
 = English =
 
-AC Fatura issues the e-Arşiv invoices of your WooCommerce orders through your own account on the GİB e-Arşiv Portal (the Turkish Revenue Administration's free invoicing portal), in your name. No private integrator sits in between and you do not buy credits ("kontör"). Every invoice is signed with the SMS code GİB sends to your phone; several invoices can be signed with one code. The customer receives the invoice PDF by e-mail. KankAI, the built-in invoice assistant, answers questions about your invoices and lines up the ready ones on a signing card; you request the SMS code and type it in yourself. The plugin's screens are in Turkish, because it serves sellers who invoice under Turkish tax rules. It does not issue e-Fatura. The plugin is free; the AC Fatura service has a free plan (10 invoices a month) and paid plans that differ only in the number of invoices.
+AC Fatura is an AI-assisted WooCommerce invoice plugin for Türkiye: it issues the e-Arşiv invoices of your WooCommerce orders through your own account on the GİB e-Arşiv Portal (the Turkish Revenue Administration's free invoicing portal), in your name. No private integrator sits in between and you do not buy credits ("kontör"). Every invoice is signed with the SMS code GİB sends to your phone; several invoices can be signed with one code. The customer receives the invoice PDF by e-mail. KankAI, the built-in invoice assistant, answers questions about your invoices and lines up the ready ones on a signing card; you request the SMS code and type it in yourself. The plugin's screens are in Turkish, because it serves sellers who invoice under Turkish tax rules. It does not issue e-Fatura. The plugin is free; the AC Fatura service has a free plan (10 invoices a month) and paid plans that differ only in the number of invoices.
 
 == External services ==
 
@@ -129,13 +131,16 @@ Paketler sekmesinden bir paket seçin; banka havalesi bilgileri ve size özel bi
 
 == Screenshots ==
 
-1. Fatura listesi: siparişler, fatura durumları ve toplu imza
-2. Fatura önizlemesi: alıcı, satırlar, KDV ve internet satışı notu siparişten gelir
-3. Ayarlar: GİB bağlantısı, fatura kuralları ve e-posta
-4. Paketler ve havaleyle ödeme
-5. KankAI: imza kartı, SMS kodu karttaki alana girilir
+1. KankAI yapay zekâ fatura yardımcısı: "faturaları imzalat" deyin, imza kartı hazır; SMS kodu karttaki alana girilir
+2. Fatura listesi: siparişler, fatura durumları ve toplu imza
+3. Fatura önizlemesi: alıcı, satırlar, KDV ve internet satışı notu siparişten gelir
+4. Ayarlar: GİB bağlantısı, fatura kuralları ve e-posta
+5. Paketler ve ödeme
 
 == Changelog ==
+
+= 1.3.2 =
+* Ödeme ve tamamlanma anında AC Fatura'ya giden bildirim artık WooCommerce'in arka plan işleriyle (Action Scheduler) gönderiliyor: müşterinin ödeme sayfası AC Fatura'yı beklemez.
 
 = 1.3.1 =
 * Paketler: promosyon kodu kutusu. AC Studio'nun verdiği kodla Standart 1000 paketi 30 gün ücretsiz açılır; süre bitince kendiliğinden ücret çekilmez.
