@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       AC Fatura – e-Arşiv Fatura Entegrasyonu for WooCommerce
+ * Plugin Name:       AC Fatura – Yapay Zekâ Destekli e-Arşiv Fatura for WooCommerce
  * Plugin URI:        https://alpercengiz.com/acfatura/
- * Description:       WooCommerce siparişlerinizi kendi GİB e-Arşiv hesabınızdan SMS doğrulamasıyla faturalayın. Entegratör ve kontör yok. Ayda 10 fatura ücretsiz.
- * Version:           1.3.2
+ * Description:       Yapay zekâ destekli WooCommerce e-Arşiv fatura: siparişlerinizi kendi GİB e-Arşiv hesabınızdan SMS doğrulamasıyla faturalayın; KankAI imzaya hazır faturaları dizer. Entegratör ve kontör yok. Ayda 10 fatura ücretsiz.
+ * Version:           1.4.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -13,14 +13,14 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ac-fatura-e-arsiv-for-woocommerce
  * WC requires at least: 7.1
- * WC tested up to:   11.2
+ * WC tested up to:   11.3
  *
  * @package ACFatura
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ACFATURA_VERSION', '1.3.2' );
+define( 'ACFATURA_VERSION', '1.4.0' );
 define( 'ACFATURA_FILE', __FILE__ );
 define( 'ACFATURA_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -113,7 +113,7 @@ add_action(
 		if ( class_exists( 'ACFatura_Api' ) && ACFatura_Api::registered() ) {
 			$state = ACFatura_Api::call( array( 'action' => 'state' ) );
 			if ( ! empty( $state['ok'] ) && isset( $state['plan'] ) ) {
-				update_option( 'acfatura_plan', $state['plan'], false );
+				update_option( 'acfatura_plan', ACFatura_Admin::clean_plan( $state['plan'] ), false );
 			}
 		}
 	}

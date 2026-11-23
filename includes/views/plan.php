@@ -108,7 +108,9 @@ $acfatura_points  = array(
 	__( 'Tek SMS koduyla toplu imza', 'ac-fatura-e-arsiv-for-woocommerce' ),
 );
 $acfatura_popular = 's100';
-$acfatura_can_buy = $acfatura_bank && ! $acfatura_payment;
+// Card payment (PayTR) is offered when the service has it set up; bank transfer stays as the other way.
+$acfatura_card    = ! empty( $acfatura_b['card'] );
+$acfatura_can_buy = ( $acfatura_bank || $acfatura_card ) && ! $acfatura_payment;
 // Founder offer: price, texts and remaining places all come from the service.
 $acfatura_founder = ! empty( $acfatura_b['founder'] ) && is_array( $acfatura_b['founder'] ) ? $acfatura_b['founder'] : null;
 ?>
@@ -170,7 +172,25 @@ $acfatura_founder = ! empty( $acfatura_b['founder'] ) && is_array( $acfatura_b['
 </div>
 <p class="description"><?php esc_html_e( 'Ayda 2.000 faturadan fazlası için bizimle iletişime geçin (Yardım sekmesi).', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 
-<?php if ( $acfatura_payment && $acfatura_bank ) : ?>
+<?php if ( $acfatura_payment && 'card' === ( isset( $acfatura_payment['method'] ) ? $acfatura_payment['method'] : '' ) ) : ?>
+	<div class="acfatura-card acfatura-sms acfatura-tone-violet" id="acfatura-buy">
+		<?php ACFatura_Admin::flash_at( 'billing' ); ?>
+		<?php ACFatura_Admin::flash_at( 'billing-request' ); ?>
+		<h2><?php esc_html_e( 'Kartla ödeme', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
+		<table class="acfatura-bank">
+			<tr><th><?php esc_html_e( 'Paket', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th><td><?php echo esc_html( ( isset( $acfatura_labels[ $acfatura_payment['plan'] ] ) ? $acfatura_labels[ $acfatura_payment['plan'] ] : $acfatura_payment['plan'] ) . ' · ' . (int) $acfatura_payment['months'] . ' ' . __( 'ay', 'ac-fatura-e-arsiv-for-woocommerce' ) ); ?></td></tr>
+			<tr><th><?php esc_html_e( 'Tutar', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th><td><strong><?php echo esc_html( $acfatura_tl( $acfatura_payment['amount'] ) ); ?></strong> (<?php esc_html_e( 'KDV dahil', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>)</td></tr>
+		</table>
+		<?php if ( ! empty( $acfatura_payment['failed'] ) ) : ?>
+			<div class="notice notice-error inline"><p><?php esc_html_e( 'Son deneme tamamlanmadı; kartınızdan para çekilmedi. Yeniden deneyebilir ya da talebi iptal edip havaleyle ödeyebilirsiniz.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p></div>
+		<?php endif; ?>
+		<p><?php esc_html_e( 'Ödeme sayfası yeni sekmede açılır. Kart bilgileriniz PayTR güvenli ödeme sayfasına girilir, bize ulaşmaz. Taksit seçeneklerinde bankanın vade farkı alıcıya aittir. Ödeme onaylanınca paketiniz hemen açılır; bu sayfayı yenileyin.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+		<p>
+			<a class="button button-primary" href="<?php echo esc_url( $acfatura_payment['payUrl'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Ödeme sayfasını aç', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+			<a class="button-link acfatura-danger" href="<?php echo esc_url( ACFatura_Admin::action_url( 'billing-cancel', array( 'payment_id' => $acfatura_payment['id'], 'back' => 'plan' ) ) ); ?>"><?php esc_html_e( 'Talebi iptal et', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+		</p>
+	</div>
+<?php elseif ( $acfatura_payment && $acfatura_bank ) : ?>
 	<div class="acfatura-card acfatura-sms acfatura-tone-violet">
 		<?php ACFatura_Admin::flash_at( 'billing' ); ?>
 		<?php ACFatura_Admin::flash_at( 'billing-request' ); ?>
@@ -197,14 +217,14 @@ $acfatura_founder = ! empty( $acfatura_b['founder'] ) && is_array( $acfatura_b['
 			<p><?php esc_html_e( 'Bildiriminiz bize ulaştı. Ödemeniz genellikle 1 iş günü içinde kontrol edilir; sonucu e-postayla bildiririz.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 		<?php endif; ?>
 	</div>
-<?php elseif ( ! $acfatura_bank ) : ?>
+<?php elseif ( ! $acfatura_bank && ! $acfatura_card ) : ?>
 	<div class="acfatura-card acfatura-tone-blue">
 		<h2><?php esc_html_e( 'Paket satın alma', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
 		<p><?php esc_html_e( 'Ücretli paketler çok yakında açılıyor. O zamana kadar Ücretsiz paketi bütün özellikleriyle kullanabilirsiniz; daha fazla fatura hakkına ihtiyacınız varsa Yardım sekmesinden bize yazın.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	</div>
 <?php else : ?>
 	<div class="acfatura-card acfatura-tone-blue" id="acfatura-buy">
-		<h2><?php esc_html_e( 'Paket satın al ya da yenile (havale / EFT)', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
+		<h2><?php echo $acfatura_card && $acfatura_bank ? esc_html__( 'Paket satın al ya da yenile (kart ya da havale)', 'ac-fatura-e-arsiv-for-woocommerce' ) : ( $acfatura_card ? esc_html__( 'Paket satın al ya da yenile (kart)', 'ac-fatura-e-arsiv-for-woocommerce' ) : esc_html__( 'Paket satın al ya da yenile (havale / EFT)', 'ac-fatura-e-arsiv-for-woocommerce' ) ); ?></h2>
 		<?php ACFatura_Admin::form_open( 'billing-request', 'plan', 'founder' === $acfatura_pick && $acfatura_founder ? array( 'founder' => '1' ) : array() ); ?>
 		<?php if ( 'founder' === $acfatura_pick && $acfatura_founder ) : ?>
 			<div class="acfatura-founder acfatura-founder-pick">
@@ -266,8 +286,21 @@ $acfatura_founder = ! empty( $acfatura_b['founder'] ) && is_array( $acfatura_b['
 					<th scope="row"><label for="acfatura-bmail"><?php esc_html_e( 'E-posta', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></th>
 					<td><input type="email" id="acfatura-bmail" name="billing_email" class="regular-text" required value="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>"></td>
 				</tr>
+				<?php if ( $acfatura_card ) : ?>
+					<tr>
+						<th scope="row"><label for="acfatura-bphone"><?php esc_html_e( 'Telefon', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></th>
+						<td><input type="tel" id="acfatura-bphone" name="billing_phone" maxlength="20" inputmode="tel" value="<?php echo esc_attr( get_option( 'woocommerce_store_phone', '' ) ); ?>"><p class="description"><?php esc_html_e( 'Kartla ödemede gerekir (PayTR).', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p></td>
+					</tr>
+				<?php endif; ?>
 			</table>
-			<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Havale bilgilerini göster', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button></p>
+			<p>
+				<?php if ( $acfatura_card ) : ?>
+					<button type="submit" name="method" value="card" class="button button-primary"><?php esc_html_e( 'Kartla öde', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+				<?php endif; ?>
+				<?php if ( $acfatura_bank ) : ?>
+					<button type="submit" name="method" value="transfer" class="button<?php echo $acfatura_card ? '' : ' button-primary'; ?>"><?php esc_html_e( 'Havale bilgilerini göster', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+				<?php endif; ?>
+			</p>
 			<p class="description">
 				<?php
 				/* translators: %d: days */

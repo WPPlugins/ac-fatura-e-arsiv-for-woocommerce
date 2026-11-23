@@ -111,11 +111,27 @@ class ACFatura_Admin {
 		}
 	}
 
+	/**
+	 * The plan as kept in the options table: only the fields the notice and screens read, cleaned.
+	 *
+	 * @param mixed $plan The service's answer.
+	 */
+	public static function clean_plan( $plan ) {
+		$plan = is_array( $plan ) ? $plan : array();
+		return array(
+			'label'       => isset( $plan['label'] ) ? sanitize_text_field( (string) $plan['label'] ) : '',
+			'until'       => isset( $plan['until'] ) ? sanitize_text_field( (string) $plan['until'] ) : '',
+			'provisional' => ! empty( $plan['provisional'] ),
+			'used'        => isset( $plan['used'] ) ? absint( $plan['used'] ) : 0,
+			'limit'       => isset( $plan['limit'] ) ? absint( $plan['limit'] ) : 0,
+		);
+	}
+
 	public static function state() {
 		if ( null === self::$state ) {
 			self::$state = ACFatura_Api::call( array( 'action' => 'state' ), 30 );
 			if ( ! empty( self::$state['ok'] ) && isset( self::$state['plan'] ) ) {
-				update_option( 'acfatura_plan', self::$state['plan'], false );
+				update_option( 'acfatura_plan', self::clean_plan( self::$state['plan'] ), false );
 			}
 		}
 		return self::$state;
@@ -189,7 +205,8 @@ class ACFatura_Admin {
 			return;
 		}
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		$ours   = array( 'woocommerce_page_' . self::SLUG, 'woocommerce_page_wc-orders', 'edit-shop_order' );
+		// Only on the plugin's own page (WordPress.org guideline 11: notices stay where they belong).
+		$ours   = array( 'woocommerce_page_' . self::SLUG );
 		if ( ! $screen || ! in_array( $screen->id, $ours, true ) ) {
 			return;
 		}
@@ -482,12 +499,14 @@ class ACFatura_Admin {
 							'plan'    => sanitize_key( self::field( 'plan' ) ),
 							'months'  => (int) self::field( 'months' ),
 							'founder' => '1' === self::field( 'founder' ) ? '1' : '',
+							'method'  => 'card' === self::field( 'method' ) ? 'card' : 'transfer',
 							'billing' => array(
 								'name'      => self::field( 'billing_name' ),
 								'taxId'     => self::field( 'billing_tax_id' ),
 								'taxOffice' => self::field( 'billing_tax_office' ),
 								'address'   => self::field( 'billing_address' ),
 								'email'     => sanitize_email( self::field( 'billing_email' ) ),
+								'phone'     => self::field( 'billing_phone' ),
 							),
 						)
 					)
