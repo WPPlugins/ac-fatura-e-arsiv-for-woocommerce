@@ -26,7 +26,7 @@
 .kk-assistant{justify-self:start;background:#f6f6f7;border-bottom-left-radius:4px}
 .kk-failed{background:#fff4e5}
 .kk-typing{color:#616161;font-style:italic}
-.kk-form{display:flex;gap:8px;align-items:flex-end}
+.kk-form{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:-14px;z-index:1;background:#fff;margin:8px -14px -14px;padding:10px 14px 14px;border-top:1px solid #f0f0f0;border-radius:0 0 18px 18px}
 .kk-form textarea{flex:1;min-height:44px;resize:none;padding:10px 12px;border:1px solid #d4d4d4;border-radius:12px;font:inherit;font-size:16px}
 .kk-form button{min-height:44px;padding:0 16px;border:none;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;background:#303030}
 .kk-form button:disabled{opacity:.45;cursor:default}

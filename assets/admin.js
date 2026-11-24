@@ -132,3 +132,33 @@
 		} );
 	}
 } )();
+
+// Help: search the questions (same as the Shopify app's Yardım page).
+( function () {
+	var box = document.getElementById( 'acfatura-faq-search' );
+	if ( ! box ) {
+		return;
+	}
+	var fold = function ( s ) {
+		return s.toLocaleLowerCase( 'tr' ).normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).replace( /ı/g, 'i' );
+	};
+	var items = Array.prototype.slice.call( document.querySelectorAll( '.acfatura-faq-list .acfatura-faq' ) );
+	var empty = document.querySelector( '.acfatura-faq-empty' );
+	box.addEventListener( 'input', function () {
+		var q = fold( box.value.trim() );
+		var shown = 0;
+		items.forEach( function ( d ) {
+			var hit = ! q || fold( d.textContent ).indexOf( q ) !== -1;
+			d.hidden = ! hit;
+			if ( hit ) {
+				shown++;
+			}
+		} );
+		items.forEach( function ( d ) {
+			d.open = !! q && ! d.hidden && shown <= 3;
+		} );
+		if ( empty ) {
+			empty.hidden = shown > 0;
+		}
+	} );
+}() );

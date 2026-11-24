@@ -4,7 +4,7 @@ Tags: e-arsiv, e-fatura, fatura, gib, yapay zeka
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,10 @@ Paketler sekmesinden bir paket seçin. **Kartla öde** derseniz PayTR güvenli �
 5. Paketler ve ödeme
 
 == Changelog ==
+
+= 1.4.1 =
+* Yardım: arama kutusu ve tek açılır soru listesi; paketler ve aylık sınır, promosyon kodu, toplu imza, KankAI, sık karşılaşılan sorunlar ve "müşterim faturanın gelmediğini söylüyor" konuları eklendi.
+* KankAI: yazı kutusu sohbet uzayınca da panelin altında kalır; soru cümlesi ("kesebilir miyim?") imza kartı açmaz.
 
 = 1.4.0 =
 * Paketler: **Kartla öde** (PayTR güvenli ödeme sayfası, tek çekim ya da taksit). Paket ödeme onaylanınca hemen açılır. Havale seçeneği aynen duruyor.

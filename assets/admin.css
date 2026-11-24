@@ -134,15 +134,21 @@
 .acfatura-pill-grad { background: linear-gradient(100deg, #6d7cff 0%, #b26dff 50%, #ff6d9e 100%); }
 
 /* Help: quick start steps and questions, as the Shopify app's Yardım page. */
-.acfatura-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-.acfatura-quick div { border-radius: 12px; padding: 12px; background: linear-gradient(180deg, #eef0ff 0%, #fff 80%); border: 1px solid #d5daff; }
-.acfatura-quick div:nth-child(3n+2) { background: linear-gradient(180deg, #f5efff 0%, #fff 80%); border-color: #e2d3ff; }
-.acfatura-quick div:nth-child(3n) { background: linear-gradient(180deg, #fff0f5 0%, #fff 80%); border-color: #ffd3e2; }
+.acfatura-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.acfatura-quick div { border-radius: 12px; padding: 12px; background: #f6f6f7; border: 1px solid #e3e3e3; }
 .acfatura-quick span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; color: #fff; font-weight: 700; font-size: 12px; margin-bottom: 8px; background: linear-gradient(100deg, #6d7cff 0%, #b26dff 50%, #ff6d9e 100%); }
 .acfatura-quick strong { display: block; margin-bottom: 2px; }
 .acfatura-quick small { color: #616161; font-size: 12px; }
-.acfatura-faq { border-top: 1px solid #ebebeb; padding: 10px 0; }
-.acfatura-faq summary { cursor: pointer; font-weight: 600; }
+.acfatura-faq-search { width: 100%; min-height: 36px; }
+.acfatura-faq-list { border: 1px solid #e3e3e3; border-radius: 12px; overflow: hidden; }
+.acfatura-faq { border-top: 1px solid #ebebeb; padding: 0; }
+.acfatura-faq:first-child { border-top: none; }
+.acfatura-faq summary { cursor: pointer; font-weight: 600; padding: 12px 14px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.acfatura-faq summary::-webkit-details-marker { display: none; }
+.acfatura-faq summary::after { content: "+"; color: #616161; font-weight: 400; }
+.acfatura-faq[open] summary::after { content: "–"; }
+.acfatura-faq-a { padding: 0 14px 4px; }
+.acfatura-faq-empty { color: #616161; }
 
 /* Phones and narrow tablets. WordPress switches its own admin layout at 782px, so the same width is used here. */
 @media screen and (max-width: 782px) {
@@ -156,7 +162,7 @@
 	.acfatura-card p > .button { margin: 0 6px 8px 0; }
 	.acfatura-badge { white-space: normal; }
 	.acfatura-preview { height: 420px; }
-	.acfatura-faq summary { padding: 12px 0; }
+	.acfatura-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 	/* Invoice preview: each line as label / value pairs, so the whole table fits the screen. */
 	.acfatura-lines, .acfatura-lines tbody { display: block; }
