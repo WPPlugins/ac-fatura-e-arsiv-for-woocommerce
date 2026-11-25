@@ -180,23 +180,31 @@ class ACFatura_Kankai {
 				$waiting = ! empty( $state['pending']['orderIds'] ) ? (array) $state['pending']['orderIds'] : array();
 				$answer  = ACFatura_Api::call(
 					array(
-						'action' => 'sign-finish',
-						'code'   => isset( $in['code'] ) ? sanitize_text_field( (string) $in['code'] ) : '',
-						'orders' => ACFatura_Admin::payloads( $waiting ),
+						'action'     => 'sign-finish',
+						'code'       => isset( $in['code'] ) ? sanitize_text_field( (string) $in['code'] ) : '',
+						'orders'     => ACFatura_Admin::payloads( $waiting ),
+						'deferEmail' => ACFatura_Orders::can_queue(),
 					),
 					180
 				);
+				ACFatura_Orders::queue_emails( $answer );
 				self::keep( $answer );
 				$answer['done'] = ! empty( $answer['ok'] );
 				wp_send_json( $answer );
 				break;
 
 			case 'resend':
-				wp_send_json( ACFatura_Api::call( array( 'action' => 'sign-resend' ), 60 ) );
+				$answer = ACFatura_Api::call( array( 'action' => 'sign-resend' ), 90 );
+				ACFatura_Orders::queue_emails( $answer );
+				wp_send_json( $answer );
 				break;
 
 			case 'abort':
-				$answer = ACFatura_Api::call( array( 'action' => 'sign-abort' ), 60 );
+				$answer = ACFatura_Api::call( array( 'action' => 'sign-abort' ), 90 );
+				ACFatura_Orders::queue_emails( $answer );
+				if ( ! empty( $answer['missing'] ) ) {
+					$answer['message'] .= ' ' . __( 'Onay kutusu Faturalar sayfasında, "Vazgeç, taslakları sil"e basınca çıkar.', 'ac-fatura-e-arsiv-for-woocommerce' );
+				}
 				self::keep( $answer );
 				$answer['done'] = ! empty( $answer['ok'] );
 				wp_send_json( $answer );

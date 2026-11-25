@@ -112,6 +112,11 @@
 	function close() {
 		document.removeEventListener( 'keydown', onKey );
 		robot();
+		// The keyboard stays where the panel was opened.
+		var bot = root.querySelector( '.kk-bot' );
+		if ( bot ) {
+			bot.focus();
+		}
 	}
 	function onKey( e ) {
 		if ( 'Escape' === e.key ) {
@@ -123,7 +128,9 @@
 		root.innerHTML = '';
 		parts.head = el( 'img', { src: cfg.img.idleStill, width: '44', height: '44', alt: '' } );
 		parts.top = el( 'div' );
-		parts.lines = el( 'div', { class: 'kk-lines', 'aria-live': 'polite' } );
+		parts.lines = el( 'div', { class: 'kk-lines' } );
+		// Only a new answer is read out, not the whole chat each time it is drawn.
+		parts.live = el( 'p', { class: 'screen-reader-text', 'aria-live': 'polite' } );
 		parts.box = el( 'textarea', { rows: '2', maxlength: String( MAX ), placeholder: 'Faturalarınız hakkında yazın', 'aria-label': 'KankAI\'ye mesaj' } );
 		parts.send = el( 'button', { type: 'submit', text: 'Gönder' } );
 		parts.note = el( 'p', { class: 'kk-note' } );
@@ -142,6 +149,7 @@
 			] ),
 			parts.top,
 			parts.lines,
+			parts.live,
 			el( 'form', { class: 'kk-form', onsubmit: function ( e ) {
 				e.preventDefault();
 				ask( parts.box.value );
@@ -255,6 +263,9 @@
 			lines.push( line );
 			save();
 			paint();
+			if ( panel ) {
+				parts.live.textContent = line.text;
+			}
 		} );
 	}
 
@@ -320,11 +331,11 @@
 				node.appendChild( el( 'p', { class: 'kk-card-note', text: cc.left + ' hazır sipariş daha var; bir seferde en fazla bu kadar imzalanır.' } ) );
 			}
 			if ( state.done ) {
-				node.appendChild( el( 'p', { class: 'kk-card-result', text: state.done } ) );
+				node.appendChild( el( 'p', { class: 'kk-card-result', role: 'status', text: state.done } ) );
 				return;
 			}
 			if ( state.msg ) {
-				node.appendChild( el( 'p', { class: 'kk-card-result' + ( state.bad ? ' kk-card-bad' : '' ), text: state.msg } ) );
+				node.appendChild( el( 'p', { class: 'kk-card-result' + ( state.bad ? ' kk-card-bad' : '' ), role: state.bad ? 'alert' : 'status', text: state.msg } ) );
 			}
 			if ( state.skipped.length ) {
 				node.appendChild( el( 'ul', { class: 'kk-skipped' }, state.skipped.map( function ( s ) {

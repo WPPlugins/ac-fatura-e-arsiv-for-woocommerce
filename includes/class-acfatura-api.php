@@ -39,10 +39,13 @@ class ACFatura_Api {
 		$response = wp_remote_post(
 			untrailingslashit( ACFATURA_API_URL ) . $path,
 			array(
-				'timeout'    => $timeout,
-				'headers'    => $headers,
-				'body'       => wp_json_encode( $body ),
-				'user-agent' => 'AC-Fatura-WooCommerce/' . ACFATURA_VERSION,
+				'timeout'             => $timeout,
+				// The service never redirects; the key and the data go to its own address only.
+				'redirection'         => 0,
+				'limit_response_size' => 20 * MB_IN_BYTES,
+				'headers'             => $headers,
+				'body'                => wp_json_encode( $body ),
+				'user-agent'          => 'AC-Fatura-WooCommerce/' . ACFATURA_VERSION,
 			)
 		);
 		if ( is_wp_error( $response ) ) {
@@ -96,6 +99,8 @@ class ACFatura_Api {
 				'challenge' => $challenge,
 				'email'     => get_option( 'admin_email' ),
 				'consent'   => true,
+				// Proves that this is still the same site; without it the stored GİB connection is not handed over.
+				'oldKey'    => (string) get_option( 'acfatura_api_key', '' ),
 			),
 			'',
 			45

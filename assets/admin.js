@@ -6,6 +6,33 @@
 	if ( flash && flash.scrollIntoView ) {
 		flash.scrollIntoView( { block: 'center' } );
 	}
+	// Actions that cannot be undone are asked about first, and a form is sent once.
+	document.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest ? event.target.closest( '[data-acfatura-confirm]' ) : null;
+		// eslint-disable-next-line no-alert
+		if ( button && ! window.confirm( button.getAttribute( 'data-acfatura-confirm' ) ) ) {
+			event.preventDefault();
+		}
+	} );
+	document.addEventListener( 'submit', function ( event ) {
+		var form = event.target;
+		if ( event.defaultPrevented || ! form.querySelector || ! form.querySelector( 'input[name="action"][value="acfatura"]' ) ) {
+			return;
+		}
+		if ( form.getAttribute( 'data-acfatura-sent' ) ) {
+			event.preventDefault();
+			return;
+		}
+		form.setAttribute( 'data-acfatura-sent', '1' );
+		form.setAttribute( 'aria-busy', 'true' );
+	} );
+	// Back to the page with the browser's own button: the forms work again.
+	window.addEventListener( 'pageshow', function () {
+		Array.prototype.slice.call( document.querySelectorAll( 'form[data-acfatura-sent]' ) ).forEach( function ( form ) {
+			form.removeAttribute( 'data-acfatura-sent' );
+			form.removeAttribute( 'aria-busy' );
+		} );
+	} );
 	var boxes = function () {
 		return Array.prototype.slice.call( document.querySelectorAll( '.acfatura input[name="order_ids[]"]' ) );
 	};

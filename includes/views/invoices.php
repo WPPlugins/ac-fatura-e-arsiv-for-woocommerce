@@ -10,17 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- paging only.
 $acfatura_paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
-$acfatura_result = wc_get_orders(
-	array(
-		'type'     => 'shop_order',
-		'limit'    => 30,
-		'paged'    => $acfatura_paged,
-		'orderby'  => 'date',
-		'order'    => 'DESC',
-		'paginate' => true,
-		'status'   => array_diff( array_keys( wc_get_order_statuses() ), array( 'wc-checkout-draft' ) ),
-	)
-);
+$acfatura_result = ACFatura_Admin::list_orders();
 $acfatura_orders = $acfatura_result->orders;
 
 // The service is the source of truth for invoice status; the orders' meta is brought in line with it.
@@ -31,7 +21,8 @@ if ( $acfatura_orders ) {
 		},
 		$acfatura_orders
 	);
-	$acfatura_answer = ACFatura_Api::call( array( 'action' => 'statuses', 'orderIds' => $acfatura_ids ), 20 );
+	// The statuses came with the state; they are asked for on their own only when they did not.
+	$acfatura_answer = isset( $state['invoices'] ) ? $state : ACFatura_Api::call( array( 'action' => 'statuses', 'orderIds' => $acfatura_ids ), 10 );
 	if ( ! empty( $acfatura_answer['invoices'] ) ) {
 		ACFatura_Orders::store_statuses( $acfatura_answer['invoices'] );
 		$acfatura_orders = array_map( 'wc_get_order', $acfatura_ids );
@@ -84,8 +75,10 @@ $acfatura_plan    = $state['plan'];
 			</p>
 			<p>
 				<button type="submit" class="button button-primary"><?php esc_html_e( 'İmzala', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
-				<a class="button" href="<?php echo esc_url( ACFatura_Admin::action_url( 'sign-resend' ) ); ?>"><?php esc_html_e( 'Kodu yeniden gönder', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
-				<a class="button-link acfatura-danger" href="<?php echo esc_url( ACFatura_Admin::action_url( 'sign-abort' ) ); ?>"><?php esc_html_e( 'Vazgeç, taslakları sil', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+				<?php
+				ACFatura_Admin::action_button( 'sign-resend', __( 'Kodu yeniden gönder', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+				ACFatura_Admin::action_button( 'sign-abort', __( 'Vazgeç, taslakları sil', 'ac-fatura-e-arsiv-for-woocommerce' ), array(), 'button-link acfatura-danger', __( 'İmzalamaktan vazgeçilsin mi? GİB\'deki taslaklar silinir.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+				?>
 			</p>
 		</form>
 	</div>
@@ -145,7 +138,7 @@ $acfatura_plan    = $state['plan'];
 				<tr data-acfatura-href="<?php echo esc_url( $acfatura_view ); ?>">
 					<th class="check-column">
 						<?php if ( $acfatura_selectable ) : ?>
-							<input type="checkbox" name="order_ids[]" value="<?php echo esc_attr( $acfatura_order->get_id() ); ?>" data-status="<?php echo esc_attr( $acfatura_status ); ?>">
+							<input type="checkbox" name="order_ids[]" value="<?php echo esc_attr( $acfatura_order->get_id() ); ?>" aria-label="<?php /* translators: %s: order number */ echo esc_attr( sprintf( __( '#%s siparişini seç', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_order->get_order_number() ) ); ?>" data-status="<?php echo esc_attr( $acfatura_status ); ?>">
 						<?php endif; ?>
 					</th>
 					<td><a href="<?php echo esc_url( $acfatura_view ); ?>"><strong>#<?php echo esc_html( $acfatura_order->get_order_number() ); ?></strong></a></td>

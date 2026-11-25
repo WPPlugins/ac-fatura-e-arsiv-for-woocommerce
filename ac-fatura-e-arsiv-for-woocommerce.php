@@ -3,7 +3,7 @@
  * Plugin Name:       AC Fatura – Yapay Zekâ Destekli e-Arşiv Fatura for WooCommerce
  * Plugin URI:        https://alpercengiz.com/acfatura/
  * Description:       Yapay zekâ destekli WooCommerce e-Arşiv fatura: siparişlerinizi kendi GİB e-Arşiv hesabınızdan SMS doğrulamasıyla faturalayın; KankAI imzaya hazır faturaları dizer. Entegratör ve kontör yok. Ayda 10 fatura ücretsiz.
- * Version:           1.4.1
+ * Version:           1.4.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ACFATURA_VERSION', '1.4.1' );
+define( 'ACFATURA_VERSION', '1.4.2' );
 define( 'ACFATURA_FILE', __FILE__ );
 define( 'ACFATURA_DIR', plugin_dir_path( __FILE__ ) );
 

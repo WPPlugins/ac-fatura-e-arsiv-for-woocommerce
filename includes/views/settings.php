@@ -12,13 +12,14 @@ $acfatura_s   = $state['settings'];
 $acfatura_tpl = $acfatura_s['templates'];
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only.
 $acfatura_sms_sent = isset( $_GET['sms'] );
-$acfatura_preview  = ACFatura_Api::call(
+// The preview came with the state; it is asked for on its own only when it did not.
+$acfatura_preview = isset( $state['emailPreview'] ) ? $state['emailPreview'] : ACFatura_Api::call(
 	array(
 		'action'    => 'email-preview',
 		'templates' => $acfatura_tpl,
 		'store'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 	),
-	20
+	10
 );
 if ( ! function_exists( 'acfatura_keep_pdf_fields' ) ) {
 	/**
@@ -104,7 +105,7 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 		<p>
 			<button type="submit" class="button button-primary"><?php echo ! empty( $state['userCode'] ) ? esc_html__( 'Yeniden bağla', 'ac-fatura-e-arsiv-for-woocommerce' ) : esc_html__( 'Bağla ve doğrula', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
 			<?php if ( ! empty( $state['userCode'] ) ) : ?>
-				<a class="button-link acfatura-danger" href="<?php echo esc_url( ACFatura_Admin::action_url( 'disconnect', array( 'back' => 'settings' ) ) ); ?>"><?php esc_html_e( 'Bağlantıyı kaldır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+				<?php ACFatura_Admin::action_button( 'disconnect', __( 'Bağlantıyı kaldır', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'settings' ), 'button-link acfatura-danger', __( 'GİB bağlantısı kaldırılsın mı? Kayıtlı şifreniz servisten silinir; fatura kesmek için yeniden bağlamanız gerekir.', 'ac-fatura-e-arsiv-for-woocommerce' ) ); ?>
 			<?php endif; ?>
 		</p>
 	</form>
@@ -137,10 +138,10 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 		<?php if ( $acfatura_sms_sent ) : ?>
 			<div class="notice notice-info inline">
 				<p><strong><?php esc_html_e( 'SMS gönderildi. Telefonunuza ulaştı mı?', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Bu yalnızca bir ulaşma denemesidir: gelen kodu buraya girmeniz gerekmez ve kod hiçbir şeyi imzalamaz.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
-				<p><a class="button button-primary" href="<?php echo esc_url( ACFatura_Admin::action_url( 'phone-confirmed', array( 'back' => 'settings' ) ) ); ?>"><?php esc_html_e( 'Evet, SMS geldi', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a></p>
+				<p><?php ACFatura_Admin::action_button( 'phone-confirmed', __( 'Evet, SMS geldi', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'settings' ), 'button button-primary' ); ?></p>
 			</div>
 		<?php endif; ?>
-		<p><a class="button" href="<?php echo esc_url( ACFatura_Admin::action_url( 'sms-test', array( 'back' => 'settings' ) ) ); ?>"><?php esc_html_e( 'Deneme SMS\'i gönder', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a></p>
+		<p><?php ACFatura_Admin::action_button( 'sms-test', __( 'Deneme SMS\'i gönder', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'settings' ) ); ?></p>
 		<p class="description"><?php esc_html_e( 'Numara mali müşavirinize aitse kodu her imzada ondan almanız gerekir; kendi numaranızı tanımlatmak için Dijital Vergi Dairesi\'nde iletişim bilgilerinizi güncelleyin.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	</div>
 <?php endif; ?>
@@ -194,8 +195,8 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 			<tbody>
 				<?php foreach ( $acfatura_carriers as $acfatura_carrier ) : ?>
 					<tr>
-						<td><input type="text" name="carrier_name[]" value="<?php echo esc_attr( $acfatura_carrier['name'] ); ?>" class="regular-text" maxlength="100" placeholder="<?php esc_attr_e( 'Örn. Yurtiçi Kargo', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"></td>
-						<td><input type="text" name="carrier_tax_id[]" value="<?php echo esc_attr( $acfatura_carrier['taxId'] ); ?>" maxlength="11" inputmode="numeric"></td>
+						<td><input type="text" name="carrier_name[]" aria-label="<?php esc_attr_e( 'Firma adı', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" value="<?php echo esc_attr( $acfatura_carrier['name'] ); ?>" class="regular-text" maxlength="100" placeholder="<?php esc_attr_e( 'Örn. Yurtiçi Kargo', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"></td>
+						<td><input type="text" name="carrier_tax_id[]" aria-label="<?php esc_attr_e( 'Vergi numarası', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" value="<?php echo esc_attr( $acfatura_carrier['taxId'] ); ?>" maxlength="11" inputmode="numeric"></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
@@ -347,6 +348,6 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 		echo esc_html( sprintf( __( 'Bu site AC Fatura\'ya %s olarak bağlı.', 'ac-fatura-e-arsiv-for-woocommerce' ), (string) $state['site'] ) );
 		?>
 	</p>
-	<p><a class="button-link acfatura-danger" href="<?php echo esc_url( ACFatura_Admin::action_url( 'forget', array( 'back' => 'invoices' ) ) ); ?>"><?php esc_html_e( 'Bu sitenin bağlantısını kaldır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a></p>
-	<p class="description"><?php esc_html_e( 'Bağlantıyı kaldırmak eklentinin servisle konuşmasını durdurur. Servisteki GİB şifrenizi silmek için önce yukarıdan "Bağlantıyı kaldır"a basın.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+	<p><?php ACFatura_Admin::action_button( 'forget', __( 'Bu sitenin bağlantısını kaldır ve verileri sil', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'invoices' ), 'button-link acfatura-danger', __( 'Sitenin bağlantısı kaldırılsın mı? GİB şifreniz, ayarlarınız, şablonlarınız, imza sırası ve ödenmemiş talepler servisten silinir. Kesilmiş faturalarınız GİB\'de durur. Bu işlem geri alınamaz.', 'ac-fatura-e-arsiv-for-woocommerce' ) ); ?></p>
+	<p class="description"><?php esc_html_e( 'Servisteki GİB kullanıcı kodunuz ve şifreniz, firma bilgileriniz, ayarlarınız ve ödenmemiş paket talepleriniz silinir. Siteyi yeniden bağlarsanız aynı siparişe ikinci kez fatura kesilmesin diye yalnızca faturası kesilmiş ya da "gerekmiyor" işaretli siparişlerin numarası, fatura numarası, ETTN\'si, tutarı ve durumu; ödediğiniz paketlerin kaydı da size kestiğimiz fatura için tutulur. Müşteri bilgisi tutulmaz. Ödenmiş paket süreniz, yeniden bağlandığınızda kaldığı yerden sürer.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 </div>

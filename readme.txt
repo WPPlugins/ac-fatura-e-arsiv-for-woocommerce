@@ -4,7 +4,7 @@ Tags: e-arsiv, e-fatura, fatura, gib, yapay zeka
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,15 +67,17 @@ Hizmete ne zaman ne gönderilir:
 
 * **Site bağlanırken:** site adresiniz ve yönetici e-posta adresi. İsteğin gerçekten sitenizden geldiğini doğrulamak için hizmet, sitenizin REST API'sindeki `ac-fatura/v1/verify` yolunu bir kez okur.
 * **GİB hesabı bağlanırken:** GİB e-Arşiv Portalı kullanıcı kodunuz ve şifreniz. Hizmet bunları sizin adınıza GİB'de fatura kesebilmek için şifreli saklar; WordPress veritabanında tutulmaz. Ayarlardaki "Bağlantıyı kaldır" şifreyi hizmetten siler.
-* **Fatura önizlenirken, kesilirken veya e-postayla gönderilirken:** o siparişin numarası ve tarihi, alıcının adı, adresi, telefonu ve e-posta adresi, varsa T.C. kimlik / vergi numarası, ürün satırları, tutarlar, ödeme ve kargo bilgileri. Hizmet bunları GİB'e iletir ve saklamaz; yalnızca sipariş numarasını, fatura numarasını ve durumunu tutar.
+* **Eklenti ekranları açılınca ve günde bir kez:** sitenin bağlantı, paket ve fatura durumları sorulur; listede görünen siparişlerin yalnızca kayıt numarası gider. Sipariş bilgisi gitmez.
+* **Fatura önizlenirken, kesilirken veya e-postayla gönderilirken:** o siparişin numarası ve tarihi, alıcının adı, adresi, telefonu ve e-posta adresi, varsa T.C. kimlik / vergi numarası, ürün satırları, tutarlar, ödeme ve kargo bilgileri. Hizmet bunları GİB'e iletir ve saklamaz; sipariş numarasını, fatura numarasını, ETTN'yi, tutarı, imza tarihini, durumu ve imzalayan GİB hesabının kodunu tutar.
 * **Sipariş tamamlanınca veya ödeme alınınca:** yalnızca sipariş numarası (imza sırasına almak için).
 * **Paket satın alınırken:** size keseceğimiz faturanın bilgileri (ad/unvan, vergi numarası, adres, e-posta; kartla ödemede telefon).
 * **Yardım formu gönderilirken:** mesajınız ve cevap adresiniz.
+* **Site bağlantısı kaldırılınca ya da eklenti silinince:** hizmetten verilerin silinmesi istenir. GİB kullanıcı kodu ve şifresi, firma bilgileri, ayarlar, şablonlar, imza sırası, KankAI sayaçları ve ödenmemiş paket talepleri silinir. Yeniden bağlanınca aynı siparişe ikinci fatura kesilmesin diye faturası kesilmiş ya da "gerekmiyor" işaretli siparişlerin numarası, fatura numarası, ETTN'si, tutarı ve durumu; ödenen paketlerin kaydı da kestiğimiz fatura için tutulur. Müşteri bilgisi tutulmaz. Eklenti silinirken hizmete ulaşılamazsa istek gitmez; bu yüzden önce Ayarlar'dan kaldırın.
 * **KankAI'ye mesaj yazıldığında:** mesajınız, son birkaç mesaj ve son 30 siparişinizin numarası, tarihi, durumu ve tutarı. Alıcının adı, adresi, e-postası, telefonu ve kimlik / vergi numarası gönderilmez. SMS kodu KankAI'ye hiç gönderilmez; yalnızca imza adımına gider. Sohbet saklanmaz. KankAI Ayarlar'dan kapatılabilir.
 
-Faturayı kesmek için hizmet, hesabınızla **GİB e-Arşiv Portalı**na (earsivportal.efatura.gov.tr; T.C. Gelir İdaresi Başkanlığı) bağlanır ve fatura e-postasını **Resend** (resend.com) üzerinden gönderir. Döviz siparişlerinde kur **T.C. Merkez Bankası**ndan (tcmb.gov.tr) okunur. KankAI'nin yanıtları **Google Cloud Vertex AI** (Gemini, Avrupa Birliği uç noktası; cloud.google.com/vertex-ai) ile üretilir; Google bu veriyi model eğitmek için kullanmaz. Paket kartla alınırsa ödeme, hizmetin ödeme sayfasında **PayTR**'ın (paytr.com; PayTR Ödeme ve Elektronik Para Kuruluşu A.Ş.) güvenli ödeme formunda yapılır; kart bilgileri ne eklentiye ne hizmete ulaşır. PayTR'a paketin adı, tutarı ve fatura bilgilerinizden ad, adres, e-posta ve telefon iletilir.
+Faturayı kesmek için hizmet, hesabınızla **GİB e-Arşiv Portalı**na (earsivportal.efatura.gov.tr; T.C. Gelir İdaresi Başkanlığı) bağlanır ve fatura e-postasını **Resend** (resend.com) üzerinden gönderir. Döviz siparişlerinde kur **T.C. Merkez Bankası**ndan (tcmb.gov.tr) okunur. KankAI'nin yanıtları **Google Cloud Vertex AI** (Gemini, Avrupa Birliği uç noktası; cloud.google.com/vertex-ai) ile üretilir; Google bu veriyi model eğitmek için kullanmaz. Paket kartla alınırsa ödeme, hizmetin ödeme sayfasında **PayTR**'ın (paytr.com; PayTR Ödeme ve Elektronik Para Kuruluşu A.Ş.) güvenli ödeme formunda yapılır; kart bilgileri ne eklentiye ne hizmete ulaşır. PayTR'a paketin adı, tutarı, fatura bilgilerinizden ad, adres, e-posta ve telefon ile ödeme yapılan IP adresi iletilir.
 
-**English:** This plugin relies on the AC Fatura service, an external API at `https://api.faturaservisi.com`, provided by the plugin's author Alper Cengiz (AC Studio), Berlin, Germany, with servers in the European Union. Nothing is sent until an administrator ticks the consent box and presses "Onayla ve bağlan" (Agree and connect). It sends: the site address and administrator e-mail when connecting (and reads the site's `ac-fatura/v1/verify` REST route once to verify the request); the GİB portal user code and password when connecting the GİB account (stored encrypted by the service, not in WordPress; "Bağlantıyı kaldır" deletes it); the order's number, date, buyer name, address, phone, e-mail, national ID / tax number if present, line items, amounts, payment and shipping details when previewing, issuing or e-mailing an invoice (passed on to GİB, not stored; only the order number, invoice number and status are kept); only the order number when an order is completed or paid; billing details (and, for a card payment, a phone number) when buying a plan; your message and reply address when using the help form; when you write to KankAI, your message, the last few messages and the number, date, status and total of your 30 most recent orders (no buyer name, address, e-mail, phone or ID number; the SMS code is never sent to KankAI; the chat is not stored). The service connects to the GİB e-Arşiv Portal (earsivportal.efatura.gov.tr), sends invoice e-mails through Resend (resend.com) and reads exchange rates from the Central Bank of the Republic of Türkiye (tcmb.gov.tr). KankAI's answers are generated with Google Cloud Vertex AI (Gemini, European Union endpoint). A plan paid by card is paid on the service's payment page in the secure form of PayTR (paytr.com); card details reach neither the plugin nor the service, and PayTR receives the plan name, the amount and your name, address, e-mail and phone.
+**English:** This plugin relies on the AC Fatura service, an external API at `https://api.faturaservisi.com`, provided by the plugin's author Alper Cengiz (AC Studio), Berlin, Germany, with servers in the European Union. Nothing is sent until an administrator ticks the consent box and presses "Onayla ve bağlan" (Agree and connect). It sends: the site address and administrator e-mail when connecting (and reads the site's `ac-fatura/v1/verify` REST route once to verify the request); the GİB portal user code and password when connecting the GİB account (stored encrypted by the service, not in WordPress; "Bağlantıyı kaldır" deletes it); the order's number, date, buyer name, address, phone, e-mail, national ID / tax number if present, line items, amounts, payment and shipping details when previewing, issuing or e-mailing an invoice (passed on to GİB, not stored; the order number, invoice number, ETTN, total, signing date, status and the code of the signing GİB account are kept); only the order number when an order is completed or paid; when the plugin's screens are opened and once a day, a request for the site's connection, plan and invoice statuses (with the ids of the listed orders only); when the site is disconnected or the plugin is deleted, a request to delete the site's data (the GİB user code and password, company data, settings, templates, queue, KankAI counters and unpaid purchases are deleted; which orders already have an invoice, and paid purchases, are kept, without buyer data); billing details (and, for a card payment, a phone number) when buying a plan; your message and reply address when using the help form; when you write to KankAI, your message, the last few messages and the number, date, status and total of your 30 most recent orders (no buyer name, address, e-mail, phone or ID number; the SMS code is never sent to KankAI; the chat is not stored). The service connects to the GİB e-Arşiv Portal (earsivportal.efatura.gov.tr), sends invoice e-mails through Resend (resend.com) and reads exchange rates from the Central Bank of the Republic of Türkiye (tcmb.gov.tr). KankAI's answers are generated with Google Cloud Vertex AI (Gemini, European Union endpoint). A plan paid by card is paid on the service's payment page in the secure form of PayTR (paytr.com); card details reach neither the plugin nor the service, and PayTR receives the plan name, the amount, your name, address, e-mail and phone, and the IP address the payment is made from.
 
 * Hizmet / Service: [Kullanım koşulları / Terms of use](https://alpercengiz.com/acfatura/terms/) · [Gizlilik politikası / Privacy policy](https://alpercengiz.com/acfatura/privacy/) · [Veri işleme sözleşmesi / Data processing agreement](https://alpercengiz.com/acfatura/dpa/)
 * GİB: [e-Arşiv Portalı](https://earsivportal.efatura.gov.tr/) · [gib.gov.tr](https://www.gib.gov.tr/)
@@ -116,7 +118,7 @@ AC Fatura hizmetinde, şifreli olarak. WordPress'te tutulmaz ve hiçbir ekranda 
 
 = Müşteri verisi saklanır mı? =
 
-Hayır. Sipariş bilgileri fatura kesilirken hizmete gönderilir ve saklanmaz; hizmet yalnızca sipariş numarasını, fatura numarasını ve durumunu tutar.
+Hayır. Sipariş bilgileri fatura kesilirken hizmete gönderilir ve saklanmaz; hizmet sipariş numarasını, fatura numarasını, ETTN'yi, tutarı, imza tarihini ve durumu tutar. Müşterinin adı, adresi, e-postası ve kimlik / vergi numarası tutulmaz.
 
 = KankAI nedir, faturayı kendisi imzalar mı? =
 
@@ -124,11 +126,15 @@ KankAI, eklentinin içindeki fatura yardımcısıdır. Faturalarınızı sorabil
 
 = Nasıl ödeme yaparım? =
 
-Paketler sekmesinden bir paket seçin. **Kartla öde** derseniz PayTR güvenli ödeme sayfası yeni sekmede açılır; tek çekim ya da taksit seçebilirsiniz (taksitte bankanın vade farkı alıcıya aittir) ve paket ödeme onaylanınca hemen açılır. **Havale** ile öderseniz banka bilgileri ve size özel bir referans kodu gösterilir; "Ödemeyi yaptım"a bastığınızda paket hemen geçici olarak açılır, ödemeniz kontrol edilince kalıcı olur.
+Paketler sekmesinden bir paket seçin. **Kartla öde** derseniz PayTR güvenli ödeme sayfası yeni sekmede açılır; tek çekim ya da taksit seçebilirsiniz (taksitte bankanın vade farkı alıcıya aittir) ve paket ödeme onaylanınca hemen açılır. **Havale** ile öderseniz banka bilgileri ve size özel bir referans kodu gösterilir; "Ödemeyi yaptım"a bastığınızda GİB hesabınızın ilk bildirimiyse paket hemen geçici olarak açılır ve ödemeniz kontrol edilince kalıcı olur; diğer bildirimlerde kontrol edilince açılır (genellikle 1 iş günü).
+
+= Paketim sürerken başka bir pakete geçersem ne olur? =
+
+Aynı paketi alırsanız yeni süre, bitiş tarihinin sonuna eklenir. Daha büyük bir paket hemen başlar; önceki ödemenizin kullanmadığınız süresinin karşılığı yeni pakete gün olarak eklenir. Daha küçük bir paket, şimdiki paketiniz bitince kendiliğinden başlar; başladığı ay fatura sayacı o günden sıfırdan sayılır, sonraki aylarda her ayın başında sıfırlanır. Promosyon koduyla ücretsiz açılan sürenin yeni pakete aktarılacak bir karşılığı yoktur.
 
 = Promosyon kodum var, nasıl kullanırım? =
 
-Ücretli paketi olmayan sitede Paketler sekmesindeki "Promosyon kodunuz var mı?" kutusuna kodu yazıp "Kodu uygula"ya basın. Standart 1000 paketi 30 gün ücretsiz açılır. Kart ya da ödeme bilgisi istenmez, süre bitince ücret çekilmez; devam etmek isterseniz paketi havaleyle alırsınız. Her kod bir kez, her site tek kod kullanabilir.
+Ücretli paketi olmayan sitede Paketler sekmesindeki "Promosyon kodunuz var mı?" kutusuna kodu yazıp "Kodu uygula"ya basın. Standart 1000 paketi 30 gün ücretsiz açılır. Kart ya da ödeme bilgisi istenmez, süre bitince ücret çekilmez; devam etmek isterseniz paketi kartla ya da havaleyle alırsınız. Her kod bir kez, her site tek kod kullanabilir.
 
 == Screenshots ==
 
@@ -139,6 +145,14 @@ Paketler sekmesinden bir paket seçin. **Kartla öde** derseniz PayTR güvenli �
 5. Paketler ve ödeme
 
 == Changelog ==
+
+= 1.4.2 =
+* Tutar farkı: fatura toplamı sipariş toplamından farklıysa uyarı gösterilir; tutar doğruysa onay kutusunu işaretleyip imzalayabilirsiniz. Eksi ücret satırları (puan, indirim) iskonto olarak yazılır.
+* Toplu imza daha hızlı: müşteri e-postaları imzadan sonra arka planda, sipariş başına ayrı gönderilir; ulaşılamayan hizmet yeniden denenir.
+* "Bu sitenin bağlantısını kaldır ve verileri sil" ve eklentiyi silmek, hizmetteki GİB şifresini ve ayarları da siler. Yeniden bağlanan sitede GİB hesabı, önceki bağlantı kanıtlanamazsa yeniden girilir.
+* Paketler: paketiniz sürerken başka bir paket almanın ne yapacağı satın almadan önce yazılır. Büyük pakete geçince ödediğiniz sürenin kalanı gün olarak eklenir; küçük paket, şimdiki paketiniz bitince başlar.
+* İmza: GİB listesinde görünmeyen bir taslaktan vazgeçmek için e-Arşiv Portal'da baktığınızı onaylamanız istenir; aynı siparişe ikinci fatura kesilmez.
+* Güvenlik ve kullanım: işlemler yalnızca düğmeyle ve ayrı doğrulamayla çalışır, geri alınamaz işlemlerde onay sorulur; ekran okuyucu etiketleri eklendi; ekranlar hizmete tek istekle açılır.
 
 = 1.4.1 =
 * Yardım: arama kutusu ve tek açılır soru listesi; paketler ve aylık sınır, promosyon kodu, toplu imza, KankAI, sık karşılaşılan sorunlar ve "müşterim faturanın gelmediğini söylüyor" konuları eklendi.

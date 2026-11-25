@@ -30,6 +30,13 @@ class ACFatura_Admin {
 	private static $flash = null;
 
 	/**
+	 * Forms of the buttons on the page (see action_button), printed after the screen: a form cannot stand inside another.
+	 *
+	 * @var string
+	 */
+	private static $forms = '';
+
+	/**
 	 * Action being handled; kept with its message so that the page can show it in place.
 	 *
 	 * @var string
@@ -83,13 +90,35 @@ class ACFatura_Admin {
 	}
 
 	/**
-	 * Address that runs an action. Used for links; forms carry the same fields as hidden inputs.
+	 * Address of an invoice document. The only action behind a link: it changes nothing. Everything
+	 * else is posted (action_button, form_open).
 	 *
-	 * @param string $do   Action name.
-	 * @param array  $args Extra arguments.
+	 * @param array $args Order id, format, tab to return to.
 	 */
-	public static function action_url( $do, array $args = array() ) {
-		return wp_nonce_url( add_query_arg( array_merge( array( 'action' => 'acfatura', 'do' => $do ), $args ), admin_url( 'admin-post.php' ) ), 'acfatura' );
+	public static function document_url( array $args ) {
+		return wp_nonce_url( add_query_arg( array_merge( array( 'action' => 'acfatura', 'do' => 'document' ), $args ), admin_url( 'admin-post.php' ) ), 'acfatura_document' );
+	}
+
+	/**
+	 * A button that posts an action.
+	 *
+	 * @param string $do      Action name.
+	 * @param string $label   Button text.
+	 * @param array  $args    'back' (tab to return to) and extra hidden fields.
+	 * @param string $class   CSS classes.
+	 * @param string $confirm Question asked before an action that cannot be undone, or ''.
+	 */
+	public static function action_button( $do, $label, array $args = array(), $class = 'button', $confirm = '' ) {
+		static $n = 0;
+		++$n;
+		$id   = 'acfatura-do-' . $n;
+		$args = array_merge( array( 'back' => 'invoices' ), $args, array( 'action' => 'acfatura', 'do' => $do ) );
+		$form = '<form id="' . esc_attr( $id ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . wp_nonce_field( 'acfatura_' . $do, '_wpnonce', false, false );
+		foreach ( $args as $name => $value ) {
+			$form .= '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+		}
+		self::$forms .= $form . '</form>';
+		echo '<button type="submit" form="' . esc_attr( $id ) . '" class="' . esc_attr( $class ) . '"' . ( '' !== $confirm ? ' data-acfatura-confirm="' . esc_attr( $confirm ) . '"' : '' ) . '>' . esc_html( $label ) . '</button> ';
 	}
 
 	/**
@@ -102,7 +131,7 @@ class ACFatura_Admin {
 	public static function form_open( $do, $back = 'invoices', array $hidden = array() ) {
 		self::flash_at( $do );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-		wp_nonce_field( 'acfatura' );
+		wp_nonce_field( 'acfatura_' . $do, '_wpnonce', false );
 		echo '<input type="hidden" name="action" value="acfatura">';
 		echo '<input type="hidden" name="do" value="' . esc_attr( $do ) . '">';
 		echo '<input type="hidden" name="back" value="' . esc_attr( $back ) . '">';
@@ -127,9 +156,63 @@ class ACFatura_Admin {
 		);
 	}
 
+	/**
+	 * The orders of the invoice list's current page, read once per request.
+	 *
+	 * @return object WooCommerce's paginated result.
+	 */
+	public static function list_orders() {
+		static $result = null;
+		if ( null === $result ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- paging only.
+			$paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+			$result = wc_get_orders(
+				array(
+					'type'     => 'shop_order',
+					'limit'    => 30,
+					'paged'    => $paged,
+					'orderby'  => 'date',
+					'order'    => 'DESC',
+					'paginate' => true,
+					'status'   => array_diff( array_keys( wc_get_order_statuses() ), array( 'wc-checkout-draft' ) ),
+				)
+			);
+		}
+		return $result;
+	}
+
+	/**
+	 * What the current screen needs besides the state itself, so that a screen is one call to the service.
+	 */
+	private static function state_extras() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only navigation.
+		if ( ! isset( $_GET['page'] ) || self::SLUG !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+			return array();
+		}
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'invoices';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		if ( 'plan' === $tab ) {
+			return array( 'with' => array( 'billing' ) );
+		}
+		if ( 'settings' === $tab ) {
+			return array(
+				'with'  => array( 'email-preview' ),
+				'store' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			);
+		}
+		if ( 'invoices' === $tab ) {
+			$ids = array();
+			foreach ( self::list_orders()->orders as $order ) {
+				$ids[] = (string) $order->get_id();
+			}
+			return $ids ? array( 'with' => array( 'invoices' ), 'orderIds' => $ids ) : array();
+		}
+		return array();
+	}
+
 	public static function state() {
 		if ( null === self::$state ) {
-			self::$state = ACFatura_Api::call( array( 'action' => 'state' ), 30 );
+			self::$state = ACFatura_Api::call( array_merge( array( 'action' => 'state' ), self::state_extras() ), 15 );
 			if ( ! empty( self::$state['ok'] ) && isset( self::$state['plan'] ) ) {
 				update_option( 'acfatura_plan', self::clean_plan( self::$state['plan'] ), false );
 			}
@@ -177,6 +260,16 @@ class ACFatura_Admin {
 			}
 		}
 		echo '</div>';
+		if ( ! empty( $flash['consent'] ) ) {
+			// GİB's list does not show a draft: given up only on the merchant's word (warn, then let them confirm).
+			$order_id = isset( $_GET['order_id'] ) ? absint( $_GET['order_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only navigation.
+			$id       = 'acfatura-missing';
+			self::$forms .= '<form id="' . $id . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . wp_nonce_field( 'acfatura_sign-abort', '_wpnonce', false, false )
+				. '<input type="hidden" name="action" value="acfatura"><input type="hidden" name="do" value="sign-abort">'
+				. '<input type="hidden" name="back" value="' . ( $order_id ? 'order' : 'invoices' ) . '">' . ( $order_id ? '<input type="hidden" name="order_id" value="' . esc_attr( $order_id ) . '">' : '' ) . '</form>';
+			echo '<p><label><input type="checkbox" name="missing" value="1" form="' . esc_attr( $id ) . '" required> ' . esc_html( $flash['consent'] ) . '</label></p>';
+			echo '<p><button type="submit" class="button" form="' . esc_attr( $id ) . '">' . esc_html__( 'Yine de vazgeç', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</button></p>';
+		}
 	}
 
 	/**
@@ -192,7 +285,10 @@ class ACFatura_Admin {
 		self::flash(
 			! empty( $answer['ok'] ),
 			isset( $answer['message'] ) ? $answer['message'] : '',
-			array( 'skipped' => isset( $answer['skipped'] ) && is_array( $answer['skipped'] ) ? $answer['skipped'] : array() )
+			array(
+				'skipped' => isset( $answer['skipped'] ) && is_array( $answer['skipped'] ) ? $answer['skipped'] : array(),
+				'consent' => ! empty( $answer['missing'] ) && ! empty( $answer['consent'] ) ? sanitize_text_field( $answer['consent'] ) : '',
+			)
 		);
 	}
 
@@ -250,6 +346,8 @@ class ACFatura_Admin {
 		$body = ob_get_clean();
 		self::flash_at();
 		echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built.
+		// Last, because a message shown on top can bring a form of its own (flash_at).
+		echo self::$forms; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in action_button() and flash_at().
 		echo '</div>';
 	}
 
@@ -341,9 +439,13 @@ class ACFatura_Admin {
 		if ( ! current_user_can( self::CAP ) ) {
 			wp_die( esc_html__( 'Bu işlem için yetkiniz yok.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 		}
-		check_admin_referer( 'acfatura' );
-
-		$do       = sanitize_key( self::field( 'do' ) );
+		$do = sanitize_key( self::field( 'do' ) );
+		// Each action has its own nonce and is posted; only showing an invoice document is a plain link.
+		check_admin_referer( 'acfatura_' . $do );
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+		if ( 'document' !== $do && 'post' !== $method ) {
+			wp_die( esc_html__( 'Bu işlem bağlantıyla yapılamaz; sayfadaki düğmeyi kullanın.', 'ac-fatura-e-arsiv-for-woocommerce' ), '', array( 'response' => 405 ) );
+		}
 		self::$doing = $do;
 		$back     = sanitize_key( self::field( 'back' ) );
 		$order_id = absint( self::field( 'order_id' ) );
@@ -356,7 +458,8 @@ class ACFatura_Admin {
 					break;
 				}
 				$answer = ACFatura_Api::register();
-				self::flash( ! empty( $answer['ok'] ), ! empty( $answer['ok'] ) ? __( 'Siteniz AC Fatura\'ya bağlandı. Şimdi GİB hesabınızı bağlayın.', 'ac-fatura-e-arsiv-for-woocommerce' ) : ( isset( $answer['message'] ) ? $answer['message'] : '' ) );
+				$note   = ! empty( $answer['notice'] ) ? sanitize_text_field( $answer['notice'] ) : __( 'Siteniz AC Fatura\'ya bağlandı. Şimdi GİB hesabınızı bağlayın.', 'ac-fatura-e-arsiv-for-woocommerce' );
+				self::flash( ! empty( $answer['ok'] ), ! empty( $answer['ok'] ) ? $note : ( isset( $answer['message'] ) ? $answer['message'] : '' ) );
 				$redirect = self::url( ! empty( $answer['ok'] ) ? 'settings' : 'invoices' );
 				break;
 
@@ -371,7 +474,9 @@ class ACFatura_Admin {
 			case 'sms-test':
 			case 'phone-confirmed':
 			case 'sign-resend':
-				self::flash_answer( ACFatura_Api::call( array( 'action' => $do ) ) );
+				$answer = ACFatura_Api::call( array( 'action' => $do, 'siteUrl' => (string) get_option( 'home' ) ), 90 );
+				ACFatura_Orders::queue_emails( $answer );
+				self::flash_answer( $answer );
 				if ( 'sms-test' === $do ) {
 					$redirect = add_query_arg( 'sms', '1', $redirect );
 				}
@@ -443,6 +548,8 @@ class ACFatura_Admin {
 						'order'   => $payload,
 						'typedId' => $order_id ? self::field( 'typed_id' ) : '',
 						'rate'    => $order_id ? self::field( 'rate' ) : '',
+						// Ticked on the order page: the difference between invoice and order total is intended.
+						'manual'  => $order_id && '1' === self::field( 'manual' ),
 					);
 				}
 				if ( empty( $items ) ) {
@@ -456,11 +563,24 @@ class ACFatura_Admin {
 				// The orders waiting for the code go along so that the invoice e-mail can be sent to their buyers.
 				$state   = self::state();
 				$waiting = ! empty( $state['pending']['orderIds'] ) ? (array) $state['pending']['orderIds'] : array();
-				self::flash_answer( ACFatura_Api::call( array( 'action' => 'sign-finish', 'code' => self::field( 'code' ), 'orders' => self::payloads( $waiting ) ), 180 ) );
+				$answer  = ACFatura_Api::call(
+					array(
+						'action'     => 'sign-finish',
+						'code'       => self::field( 'code' ),
+						'orders'     => self::payloads( $waiting ),
+						'deferEmail' => ACFatura_Orders::can_queue(),
+					),
+					180
+				);
+				ACFatura_Orders::queue_emails( $answer );
+				self::flash_answer( $answer );
 				break;
 
 			case 'sign-abort':
-				self::flash_answer( ACFatura_Api::call( array( 'action' => 'sign-abort' ), 60 ) );
+				// 'missing': the merchant looked in the portal and confirms that the draft is not signed there.
+				$answer = ACFatura_Api::call( array( 'action' => 'sign-abort', 'missing' => '1' === self::field( 'missing' ) ), 90 );
+				ACFatura_Orders::queue_emails( $answer );
+				self::flash_answer( $answer );
 				break;
 
 			case 'kankai-pref':
@@ -538,8 +658,16 @@ class ACFatura_Admin {
 				break;
 
 			case 'forget':
-				delete_option( 'acfatura_api_key' );
-				self::flash( true, __( 'Bu sitenin AC Fatura bağlantısı kaldırıldı.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+				// The service deletes the site's data first; the key is only dropped once that is done.
+				// A copy of the site (staging) is refused there and only forgets the key.
+				$answer = ACFatura_Api::call( array( 'action' => 'delete-data', 'siteUrl' => (string) get_option( 'home' ) ), 60 );
+				if ( ! empty( $answer['ok'] ) || ! empty( $answer['otherSite'] ) || ! ACFatura_Api::registered() ) {
+					delete_option( 'acfatura_api_key' );
+					delete_option( 'acfatura_plan' );
+					self::flash( true, ! empty( $answer['ok'] ) || ! empty( $answer['otherSite'] ) ? $answer['message'] : __( 'Bu sitenin AC Fatura bağlantısı kaldırıldı.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+				} else {
+					self::flash( false, __( 'Servise ulaşılamadığı için veriler silinemedi ve bağlantı kaldırılmadı. Biraz sonra yeniden deneyin.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+				}
 				break;
 		}
 

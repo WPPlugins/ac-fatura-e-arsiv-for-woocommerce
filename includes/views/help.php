@@ -28,7 +28,7 @@ $acfatura_faq = array(
 	),
 	__( 'GİB kullanıcı kodu ve şifresini nereden alırım?', 'ac-fatura-e-arsiv-for-woocommerce' ) => array(
 		__( 'e-Arşiv Portal\'a girişte kullandığınız kullanıcı kodu ve şifredir (Dijital Vergi Dairesi / İnteraktif Vergi Dairesi bilgileriniz). Elinizde yoksa vergi dairenizden ya da mali müşavirinizden isteyebilirsiniz.', 'ac-fatura-e-arsiv-for-woocommerce' ),
-		__( 'Şifreniz şifrelenerek saklanır, hiçbir ekranda gösterilmez ve eklentiyi kaldırdığınızda silinir.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+		__( 'Şifreniz AC Fatura servisinde şifrelenerek saklanır ve hiçbir ekranda gösterilmez. Ayarlar\'daki "Bağlantıyı kaldır" ya da "Bu sitenin bağlantısını kaldır ve verileri sil" ile hemen silinir. Eklentiyi WordPress\'ten sildiğinizde de servise silme isteği gider; site o sırada servise ulaşamazsa silinmez, bu yüzden önce Ayarlar\'dan kaldırmanızı öneririz.', 'ac-fatura-e-arsiv-for-woocommerce' ),
 	),
 	__( 'SMS kodu neden gerekiyor, hangi telefona geliyor?', 'ac-fatura-e-arsiv-for-woocommerce' ) => array(
 		__( 'GİB, portaldan kesilen her faturanın SMS koduyla imzalanmasını ister. Kod, GİB\'de kayıtlı cep telefonuna gelir; eklenti bu numarayı değiştiremez.', 'ac-fatura-e-arsiv-for-woocommerce' ),

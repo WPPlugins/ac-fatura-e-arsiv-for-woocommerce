@@ -17,7 +17,8 @@ class ACFatura_Orders {
 		add_action( 'woocommerce_order_status_completed', array( __CLASS__, 'on_completed' ) );
 		add_action( 'woocommerce_payment_complete', array( __CLASS__, 'on_paid' ) );
 		add_action( 'woocommerce_order_status_processing', array( __CLASS__, 'on_paid' ) );
-		add_action( self::EVENT_HOOK, array( __CLASS__, 'send_event' ), 10, 2 );
+		add_action( self::EVENT_HOOK, array( __CLASS__, 'send_event' ), 10, 3 );
+		add_action( self::EMAIL_HOOK, array( __CLASS__, 'send_email' ), 10, 3 );
 
 		// Invoice status in WooCommerce's own order list (both the classic and the HPOS screen).
 		add_filter( 'manage_edit-shop_order_columns', array( __CLASS__, 'column' ), 20 );
@@ -36,6 +37,72 @@ class ACFatura_Orders {
 
 	/** Background action that tells the service about a shipped or paid order. */
 	const EVENT_HOOK = 'acfatura_order_event';
+
+	/** Background action that has one signed invoice e-mailed to its buyer. */
+	const EMAIL_HOOK = 'acfatura_invoice_email';
+
+	/** How often a background action is tried again when the service cannot be reached. */
+	const TRIES = 4;
+
+	/**
+	 * Whether WooCommerce's Action Scheduler can run the e-mails after the signature.
+	 */
+	public static function can_queue() {
+		return function_exists( 'as_enqueue_async_action' ) && function_exists( 'as_schedule_single_action' );
+	}
+
+	/**
+	 * Queues the e-mails of the invoices just signed, one job per order, so that signing many invoices
+	 * does not have to wait for them.
+	 *
+	 * @param array $answer Service answer to "sign-finish".
+	 */
+	public static function queue_emails( $answer ) {
+		// Also after a refused call: GİB may have turned out to have signed some of the invoices.
+		if ( empty( $answer['emailOrders'] ) || ! is_array( $answer['emailOrders'] ) || ! self::can_queue() ) {
+			return;
+		}
+		foreach ( $answer['emailOrders'] as $order_id ) {
+			as_enqueue_async_action( self::EMAIL_HOOK, array( absint( $order_id ), 1 ), 'ac-fatura' );
+		}
+	}
+
+	/**
+	 * Has the service e-mail one signed invoice. The service sends it once per invoice; when it cannot be
+	 * reached, or is busy with another one, the job is tried again a little later.
+	 *
+	 * @param int $order_id Order id.
+	 * @param int $try      Which try this is.
+	 * @param int $waits    How often it has waited for a signing that was open.
+	 */
+	public static function send_email( $order_id, $try = 1, $waits = 0 ) {
+		$order = ACFatura_Api::registered() ? wc_get_order( $order_id ) : false;
+		if ( ! $order ) {
+			return;
+		}
+		$answer = ACFatura_Api::call(
+			array(
+				'action' => 'email-auto',
+				'order'  => self::payload( $order ),
+			),
+			90
+		);
+		if ( ! empty( $answer['ok'] ) ) {
+			if ( ! empty( $answer['invoices'] ) ) {
+				self::store_statuses( $answer['invoices'] );
+			}
+			return;
+		}
+		// A signing is open (the merchant may leave it so for hours) or another e-mail is being made: waiting is
+		// not a failed try. Given up after about two days.
+		if ( ! empty( $answer['busy'] ) && $waits < 200 && self::can_queue() ) {
+			as_schedule_single_action( time() + 15 * MINUTE_IN_SECONDS, self::EMAIL_HOOK, array( (int) $order_id, (int) $try, $waits + 1 ), 'ac-fatura' );
+			return;
+		}
+		if ( $try < self::TRIES && self::can_queue() ) {
+			as_schedule_single_action( time() + $try * 3 * MINUTE_IN_SECONDS, self::EMAIL_HOOK, array( (int) $order_id, $try + 1, (int) $waits ), 'ac-fatura' );
+		}
+	}
 
 	/**
 	 * Queues the notice for the service instead of sending it here: these hooks run while the
@@ -66,8 +133,9 @@ class ACFatura_Orders {
 	 *
 	 * @param int    $order_id Order id.
 	 * @param string $event    "fulfilled" or "paid".
+	 * @param int    $try      Which try this is.
 	 */
-	public static function send_event( $order_id, $event ) {
+	public static function send_event( $order_id, $event, $try = 1 ) {
 		if ( ! ACFatura_Api::registered() || ! in_array( $event, array( 'fulfilled', 'paid' ), true ) ) {
 			return;
 		}
@@ -86,6 +154,10 @@ class ACFatura_Orders {
 		);
 		if ( ! empty( $answer['invoices'] ) ) {
 			self::store_statuses( $answer['invoices'] );
+		}
+		// Not reached (or not answered): the order would silently miss the queue, so it is told again later.
+		if ( empty( $answer['ok'] ) && $try < self::TRIES && self::can_queue() && ACFatura_Api::registered() ) {
+			as_schedule_single_action( time() + $try * 10 * MINUTE_IN_SECONDS, self::EVENT_HOOK, array( (int) $order_id, (string) $event, $try + 1 ), 'ac-fatura' );
 		}
 	}
 
@@ -189,6 +261,34 @@ class ACFatura_Orders {
 	}
 
 	/**
+	 * Takes an amount off the lines as discount, in proportion to what each costs, to the kuruş.
+	 *
+	 * @param array $lines  Lines as in payload().
+	 * @param float $amount Amount to take off (same tax basis as the lines' prices).
+	 */
+	public static function spread_discount( array $lines, $amount ) {
+		$amount = round( (float) $amount, 2 );
+		$costs  = array();
+		foreach ( $lines as $i => $line ) {
+			$costs[ $i ] = max( 0, $line['unitPrice'] * $line['originalQuantity'] - $line['discount'] );
+		}
+		$sum = array_sum( $costs );
+		if ( $amount <= 0 || $sum <= 0 ) {
+			return $lines;
+		}
+		$amount = min( $amount, round( $sum, 2 ) );
+		arsort( $costs );
+		$left = $amount;
+		// Smallest first: the largest line takes what rounding leaves over.
+		foreach ( array_reverse( array_keys( $costs ) ) as $i ) {
+			$share                  = array_key_first( $costs ) === $i ? $left : min( $left, round( $amount * $costs[ $i ] / $sum, 2 ) );
+			$lines[ $i ]['discount'] = round( $lines[ $i ]['discount'] + $share, 6 );
+			$left                   = round( $left - $share, 2 );
+		}
+		return $lines;
+	}
+
+	/**
 	 * Tax numbers and titles a Turkish checkout plugin may have saved on the order, by the usual
 	 * meta key spellings. Returned under the names the service understands.
 	 *
@@ -271,11 +371,14 @@ class ACFatura_Orders {
 				'vatRate'          => self::rate( $subtotal, $subtotal_tax ),
 			);
 		}
-		// Fees charged on the order (cash on delivery and the like) are invoiced as their own lines.
+		// Fees charged on the order (cash on delivery and the like) are invoiced as their own lines; a
+		// negative fee (a loyalty discount and the like) is a discount on what was sold.
+		$negative = 0.0;
 		foreach ( $order->get_items( 'fee' ) as $fee ) {
 			$total     = (float) $fee->get_total();
 			$total_tax = (float) $fee->get_total_tax();
 			if ( $total <= 0 ) {
+				$negative += abs( $total + ( $incl ? $total_tax : 0 ) );
 				continue;
 			}
 			$lines[] = array(
@@ -287,6 +390,8 @@ class ACFatura_Orders {
 				'vatRate'          => self::rate( $total, $total_tax ),
 			);
 		}
+
+		$lines = self::spread_discount( $lines, $negative );
 
 		$shipping_total = (float) $order->get_shipping_total();
 		$shipping_tax   = (float) $order->get_shipping_tax();

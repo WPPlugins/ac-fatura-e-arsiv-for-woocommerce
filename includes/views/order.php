@@ -75,7 +75,7 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 		<div class="notice notice-warning inline"><p>
 			<?php
 			/* translators: 1: invoice total, 2: order total */
-			echo esc_html( sprintf( __( 'Fatura toplamı (%1$s) sipariş toplamından (%2$s) farklı. İmzalamadan önce siparişi kontrol edin.', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_money( $acfatura_p['total'] ), $acfatura_money( $acfatura_answer['orderTotal'] ) ) );
+			echo esc_html( sprintf( __( 'Fatura toplamı (%1$s) sipariş toplamından (%2$s) farklı. Tutar iadesi ürün seçilmeden yapılmış olabilir. Siparişi kontrol edin; fatura bu tutarla doğruysa aşağıdaki onay kutusunu işaretleyip imzalayabilirsiniz.', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_money( $acfatura_p['total'] ), $acfatura_money( $acfatura_answer['orderTotal'] ) ) );
 			?>
 		</p></div>
 	<?php endif; ?>
@@ -98,8 +98,10 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 			</p>
 			<p>
 				<button type="submit" class="button button-primary"><?php esc_html_e( 'İmzala', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
-				<a class="button" href="<?php echo esc_url( ACFatura_Admin::action_url( 'sign-resend', array( 'back' => 'order', 'order_id' => $acfatura_id ) ) ); ?>"><?php esc_html_e( 'Kodu yeniden gönder', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
-				<a class="button-link acfatura-danger" href="<?php echo esc_url( ACFatura_Admin::action_url( 'sign-abort', array( 'back' => 'order', 'order_id' => $acfatura_id ) ) ); ?>"><?php esc_html_e( 'Vazgeç, taslağı sil', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+				<?php
+				ACFatura_Admin::action_button( 'sign-resend', __( 'Kodu yeniden gönder', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'order', 'order_id' => $acfatura_id ) );
+				ACFatura_Admin::action_button( 'sign-abort', __( 'Vazgeç, taslağı sil', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'order', 'order_id' => $acfatura_id ), 'button-link acfatura-danger', __( 'İmzalamaktan vazgeçilsin mi? GİB\'deki bütün bekleyen taslaklar silinir.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+				?>
 			</p>
 		</form>
 	</div>
@@ -126,11 +128,11 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 			</p>
 		<?php endif; ?>
 		<p>
-			<a class="button button-primary" target="_blank" href="<?php echo esc_url( ACFatura_Admin::action_url( 'document', array( 'order_id' => $acfatura_id, 'format' => 'html', 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'Faturayı görüntüle / yazdır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
-			<a class="button" href="<?php echo esc_url( ACFatura_Admin::action_url( 'document', array( 'order_id' => $acfatura_id, 'format' => 'pdf', 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'PDF indir', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
-			<a class="button" href="<?php echo esc_url( ACFatura_Admin::action_url( 'document', array( 'order_id' => $acfatura_id, 'format' => 'zip', 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'GİB resmî dosyasını indir (ZIP)', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+			<a class="button button-primary" target="_blank" href="<?php echo esc_url( ACFatura_Admin::document_url( array( 'order_id' => $acfatura_id, 'format' => 'html', 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'Faturayı görüntüle / yazdır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+			<a class="button" href="<?php echo esc_url( ACFatura_Admin::document_url( array( 'order_id' => $acfatura_id, 'format' => 'pdf', 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'PDF indir', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+			<a class="button" href="<?php echo esc_url( ACFatura_Admin::document_url( array( 'order_id' => $acfatura_id, 'format' => 'zip', 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'GİB resmî dosyasını indir (ZIP)', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
 			<?php if ( 'cancelled' !== $acfatura_status && ! empty( $state['mailReady'] ) ) : ?>
-				<a class="button" href="<?php echo esc_url( ACFatura_Admin::action_url( 'email', array( 'order_id' => $acfatura_id, 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'Müşteriye e-postayla gönder', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+				<?php ACFatura_Admin::action_button( 'email', __( 'Müşteriye e-postayla gönder', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'order_id' => $acfatura_id, 'back' => 'order' ), 'button', __( 'Fatura müşteriye e-postayla gönderilsin mi?', 'ac-fatura-e-arsiv-for-woocommerce' ) ); ?>
 			<?php endif; ?>
 		</p>
 		<?php if ( 'signed' === $acfatura_status ) : ?>
@@ -142,7 +144,7 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 					<label for="acfatura-reason"><?php esc_html_e( 'İptal nedeni', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label><br>
 					<input type="text" id="acfatura-reason" name="reason" class="regular-text" maxlength="300" required>
 				</p>
-				<p><button type="submit" class="button acfatura-danger"><?php esc_html_e( 'İptal talebi oluştur', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button></p>
+				<p><button type="submit" class="button acfatura-danger" data-acfatura-confirm="<?php esc_attr_e( 'GİB\'e iptal talebi gönderilsin mi? GİB kabul ederse fatura iptal edilir ve bu geri alınamaz.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"><?php esc_html_e( 'İptal talebi oluştur', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button></p>
 			</form>
 		<?php endif; ?>
 	</div>
@@ -158,7 +160,7 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 			echo esc_html( sprintf( __( 'Bu sipariş "fatura gerekmiyor" olarak işaretli: %s', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_reason ) );
 			?>
 		</p>
-		<p><a class="button" href="<?php echo esc_url( ACFatura_Admin::action_url( 'unskip', array( 'order_id' => $acfatura_id, 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'İşareti kaldır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a></p>
+		<p><?php ACFatura_Admin::action_button( 'unskip', __( 'İşareti kaldır', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'order_id' => $acfatura_id, 'back' => 'order' ) ); ?></p>
 	</div>
 <?php endif; ?>
 
@@ -272,6 +274,17 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 					)
 				);
 				?>
+					<?php if ( ! empty( $acfatura_answer['mismatch'] ) && ! empty( $acfatura_answer['consent'] ) ) : ?>
+						<p>
+							<label>
+								<input type="checkbox" name="manual" value="1" required>
+								<?php
+								/* translators: 1: invoice total, 2: order total */
+								echo esc_html( sprintf( __( 'Fatura %1$s, sipariş %2$s.', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_money( $acfatura_p['total'] ), $acfatura_money( $acfatura_answer['orderTotal'] ) ) . ' ' . $acfatura_answer['consent'] );
+								?>
+							</label>
+						</p>
+					<?php endif; ?>
 					<p>
 						<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Faturayı kes ve SMS kodu iste', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
 						<span class="description"><?php esc_html_e( 'GİB\'de taslak oluşturulur ve telefonunuza kod gönderilir; fatura siz kodu girince imzalanır.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
@@ -285,7 +298,7 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 		<p class="description"><?php esc_html_e( 'Siparişin faturasız kalıp kalamayacağına siz karar verirsiniz; sorumluluk size aittir.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 		<?php ACFatura_Admin::form_open( 'skip', 'order', array( 'order_id' => $acfatura_id ) ); ?>
 			<p>
-				<select name="skip_reason">
+				<select name="skip_reason" aria-label="<?php esc_attr_e( 'Fatura gerekmeme nedeni', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>">
 					<?php foreach ( (array) $state['options']['skipReasons'] as $acfatura_key => $acfatura_label ) : ?>
 						<option value="<?php echo esc_attr( $acfatura_key ); ?>"><?php echo esc_html( $acfatura_label ); ?></option>
 					<?php endforeach; ?>
