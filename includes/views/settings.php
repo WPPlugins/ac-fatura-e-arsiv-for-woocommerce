@@ -195,8 +195,8 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 			<tbody>
 				<?php foreach ( $acfatura_carriers as $acfatura_carrier ) : ?>
 					<tr>
-						<td><input type="text" name="carrier_name[]" aria-label="<?php esc_attr_e( 'Firma adı', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" value="<?php echo esc_attr( $acfatura_carrier['name'] ); ?>" class="regular-text" maxlength="100" placeholder="<?php esc_attr_e( 'Örn. Yurtiçi Kargo', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"></td>
-						<td><input type="text" name="carrier_tax_id[]" aria-label="<?php esc_attr_e( 'Vergi numarası', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" value="<?php echo esc_attr( $acfatura_carrier['taxId'] ); ?>" maxlength="11" inputmode="numeric"></td>
+						<td data-label="<?php esc_attr_e( 'Firma adı', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"><input type="text" name="carrier_name[]" aria-label="<?php esc_attr_e( 'Firma adı', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" value="<?php echo esc_attr( $acfatura_carrier['name'] ); ?>" class="regular-text" maxlength="100" placeholder="<?php esc_attr_e( 'Örn. Yurtiçi Kargo', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"></td>
+						<td data-label="<?php esc_attr_e( 'Vergi numarası', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"><input type="text" name="carrier_tax_id[]" aria-label="<?php esc_attr_e( 'Vergi numarası', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" value="<?php echo esc_attr( $acfatura_carrier['taxId'] ); ?>" maxlength="11" inputmode="numeric"></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
@@ -229,14 +229,14 @@ $acfatura_carriers = array_merge( $acfatura_carriers, array_fill( 0, max( 1, 3 -
 		<?php if ( ! empty( $acfatura_preview['ok'] ) ) : ?>
 			<h3><?php esc_html_e( 'Önizleme (örnek bilgilerle, kayıtlı ayarlarınızla)', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h3>
 			<p><strong><?php esc_html_e( 'Konu:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php echo esc_html( $acfatura_preview['subject'] ); ?></p>
-			<iframe class="acfatura-preview" title="<?php esc_attr_e( 'E-posta önizlemesi', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" sandbox="" srcdoc="<?php echo esc_attr( $acfatura_preview['html'] ); ?>"></iframe>
+			<div class="acfatura-fit" data-width="360"><iframe class="acfatura-preview" title="<?php esc_attr_e( 'E-posta önizlemesi', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" sandbox="allow-same-origin" srcdoc="<?php echo esc_attr( $acfatura_preview['html'] ); ?>"></iframe></div>
 		<?php endif; ?>
 
 		<h3><?php esc_html_e( 'E-posta metni ve görünümü', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h3>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th scope="row"><label for="acfatura-subject"><?php esc_html_e( 'Konu', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></th>
-				<td><input type="text" id="acfatura-subject" name="email_subject" value="<?php echo esc_attr( $acfatura_tpl['email']['subject'] ); ?>" class="large-text" maxlength="200"></td>
+				<td><textarea id="acfatura-subject" name="email_subject" rows="1" class="large-text" maxlength="200"><?php echo esc_textarea( $acfatura_tpl['email']['subject'] ); ?></textarea></td>
 			</tr>
 			<tr>
 				<th scope="row"><label for="acfatura-body"><?php esc_html_e( 'Metin', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></label></th>

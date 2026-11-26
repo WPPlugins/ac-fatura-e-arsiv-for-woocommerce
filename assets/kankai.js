@@ -98,15 +98,115 @@
 	var panel = null;
 	var parts = {};
 
+	// Where the robot was dropped: 0..1 of the free width and height, so it fits every screen. Kept in this browser.
+	// It stays under WordPress's admin bar (46px on phones) and inside the window.
+	var SPOT = 'acf-kankai-yer';
+	var spot = null;
+	try {
+		spot = JSON.parse( localStorage.getItem( SPOT ) || 'null' );
+	} catch ( e ) {}
+	if ( ! spot || ! isFinite( spot.x ) || ! isFinite( spot.y ) ) {
+		spot = null;
+	}
+	function within( n, low, high ) {
+		return Math.min( high, Math.max( low, n ) );
+	}
+	function area( bot ) {
+		return {
+			w: Math.max( 0, document.documentElement.clientWidth - bot.offsetWidth - 16 ),
+			h: Math.max( 0, window.innerHeight - bot.offsetHeight - 54 - 16 ),
+		};
+	}
+	function put( left, top ) {
+		root.style.left = left + 'px';
+		root.style.top = top + 'px';
+		root.style.right = 'auto';
+		root.style.bottom = 'auto';
+	}
+	function place() {
+		var bot = root.querySelector( '.kk-bot' );
+		root.classList.toggle( 'kk-left', !! spot && spot.x < 0.5 );
+		if ( ! bot || ! spot ) {
+			root.removeAttribute( 'style' );
+			return;
+		}
+		var a = area( bot );
+		put( 8 + within( spot.x, 0, 1 ) * a.w, 54 + within( spot.y, 0, 1 ) * a.h );
+	}
+	window.addEventListener( 'resize', place );
+	// Press, drag, drop: a press that moves more than 8px moves the robot; a shorter one is a click and opens the chat.
+	function draggable( bot ) {
+		var press = null;
+		// When the last drag ended. A browser may send no click after a drag, so a later click or key is never swallowed.
+		var droppedAt = 0;
+		bot.addEventListener( 'pointerdown', function ( e ) {
+			if ( 0 !== e.button || ! e.isPrimary ) {
+				return;
+			}
+			droppedAt = 0;
+			var r = bot.getBoundingClientRect();
+			press = { id: e.pointerId, px: e.clientX, py: e.clientY, left: r.left, top: r.top, moved: false };
+			bot.setPointerCapture( e.pointerId );
+		} );
+		function move( e ) {
+			if ( ! press || press.id !== e.pointerId ) {
+				return;
+			}
+			var dx = e.clientX - press.px;
+			var dy = e.clientY - press.py;
+			if ( ! press.moved && Math.sqrt( dx * dx + dy * dy ) < 8 ) {
+				return;
+			}
+			press.moved = true;
+			bot.classList.add( 'kk-drag' );
+			var a = area( bot );
+			put( within( press.left + dx, 8, 8 + a.w ), within( press.top + dy, 54, 54 + a.h ) );
+		}
+		bot.addEventListener( 'pointermove', move );
+		function end() {
+			var moved = press && press.moved;
+			press = null;
+			bot.classList.remove( 'kk-drag' );
+			if ( ! moved ) {
+				return;
+			}
+			droppedAt = Date.now();
+			var a = area( bot );
+			var r = bot.getBoundingClientRect();
+			spot = { x: a.w ? within( ( r.left - 8 ) / a.w, 0, 1 ) : 1, y: a.h ? within( ( r.top - 54 ) / a.h, 0, 1 ) : 1 };
+			try {
+				localStorage.setItem( SPOT, JSON.stringify( spot ) );
+			} catch ( e ) {}
+			place();
+		}
+		// The release is a move too: a quick flick may end without one.
+		bot.addEventListener( 'pointerup', function ( e ) {
+			move( e );
+			end();
+		} );
+		bot.addEventListener( 'pointercancel', end );
+		// A long press on a phone would open the browser's image menu and end the drag.
+		bot.addEventListener( 'contextmenu', function ( e ) {
+			e.preventDefault();
+		} );
+		bot.addEventListener( 'click', function () {
+			if ( Date.now() - droppedAt > 400 ) {
+				open();
+			}
+		} );
+	}
+
 	function robot() {
 		root.innerHTML = '';
 		root.appendChild(
-			el( 'button', { type: 'button', class: 'kk-bot', 'aria-label': 'KankAI\'yi aç: fatura yardımcınız', title: 'KankAI: fatura yardımcınız', onclick: open }, [
+			el( 'button', { type: 'button', class: 'kk-bot', 'aria-label': 'KankAI\'yi aç: fatura yardımcınız', title: 'KankAI: fatura yardımcınız. Basılı tutup sürükleyerek taşıyabilirsiniz.' }, [
 				el( 'img', { class: 'kk-media kk-anim', src: cfg.img.idle, alt: '', draggable: 'false' } ),
 				el( 'img', { class: 'kk-media kk-still', src: cfg.img.idleStill, alt: '', draggable: 'false' } ),
 			] )
 		);
 		panel = null;
+		draggable( root.querySelector( '.kk-bot' ) );
+		place();
 	}
 
 	function close() {
@@ -126,6 +226,7 @@
 
 	function open() {
 		root.innerHTML = '';
+		root.removeAttribute( 'style' );
 		parts.head = el( 'img', { src: cfg.img.idleStill, width: '44', height: '44', alt: '' } );
 		parts.top = el( 'div' );
 		parts.lines = el( 'div', { class: 'kk-lines' } );

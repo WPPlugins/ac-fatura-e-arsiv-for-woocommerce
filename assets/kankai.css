@@ -1,13 +1,15 @@
 /* KankAI panel: the same styles as the Shopify app (app/components/kankai.tsx KANKAI_CSS). Scoped to .kk-*. */
-.kk-root{position:fixed;right:16px;bottom:16px;z-index:9995;display:grid;justify-items:end;gap:8px;pointer-events:none;font-family:Inter,-apple-system,BlinkMacSystemFont,'San Francisco','Segoe UI',Roboto,'Helvetica Neue',sans-serif}
+.kk-root{position:fixed;right:16px;bottom:72px;z-index:9995;display:grid;justify-items:end;gap:8px;pointer-events:none;font-family:Inter,-apple-system,BlinkMacSystemFont,'San Francisco','Segoe UI',Roboto,'Helvetica Neue',sans-serif}
 .kk-root>*{pointer-events:auto}
+.kk-root.kk-left:has(.kk-panel){left:16px;right:auto;justify-items:start}
 .kk-root,.kk-root *,.kk-root *::before,.kk-root *::after{box-sizing:border-box}
-.kk-bot{position:relative;width:80px;height:80px;border:none;padding:0;cursor:pointer;background:none;filter:drop-shadow(0 4px 10px rgba(60,40,120,.30));-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
+.kk-bot{position:relative;width:80px;height:80px;border:none;padding:0;cursor:pointer;background:none;filter:drop-shadow(0 4px 10px rgba(60,40,120,.30));-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+.kk-bot.kk-drag{cursor:grabbing;filter:drop-shadow(0 10px 18px rgba(60,40,120,.38))}
 .kk-bot:focus-visible{outline:2px solid #005bd3;outline-offset:2px;border-radius:12px}
 .kk-media{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .kk-still{display:none}
 @media (prefers-reduced-motion:reduce){.kk-anim{display:none}.kk-still{display:block}}
-.kk-panel{width:min(380px,calc(100vw - 32px));max-height:min(calc(100vh - 40px),640px);max-height:min(calc(100dvh - 40px),640px);overflow:auto;background:#fff;border:1px solid #e3e3e3;border-radius:18px;padding:14px;box-shadow:0 12px 36px rgba(0,0,0,.18);color:#202223}
+.kk-panel{width:min(380px,calc(100vw - 32px));max-height:min(calc(100vh - 128px),640px);max-height:min(calc(100dvh - 128px),640px);overflow:auto;background:#fff;border:1px solid #e3e3e3;border-radius:18px;padding:14px;box-shadow:0 12px 36px rgba(0,0,0,.18);color:#202223}
 .kk-panel-head{display:flex;align-items:center;gap:10px;position:sticky;top:-14px;z-index:1;background:#fff;margin:-14px -14px 0;padding:14px;border-radius:18px 18px 0 0;border-bottom:1px solid #f0f0f0}
 .kk-panel-head img{object-fit:contain}
 .kk-panel-head b{display:block;font-size:16px;background:linear-gradient(100deg,#6d7cff 0%,#b26dff 50%,#ff6d9e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -56,6 +58,6 @@
 .kk-code input:focus-visible{outline:2px solid #005bd3;outline-offset:1px}
 body:has(:is(input,textarea,select):focus) .kk-root:not(:has(.kk-panel)){opacity:0;transition:opacity .15s}
 body:has(:is(input,textarea,select):focus) .kk-root:not(:has(.kk-panel))>*{pointer-events:none}
-@media (max-width:720px){.kk-root{bottom:16px;right:8px}.kk-root:has(.kk-panel){left:8px}.kk-bot{width:60px;height:60px}.kk-panel{width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}}
+@media (max-width:720px){.kk-root{bottom:72px;right:8px}.kk-root:has(.kk-panel),.kk-root.kk-left:has(.kk-panel){left:8px;right:8px;bottom:16px}.kk-bot{width:60px;height:60px}.kk-panel{width:100%}}
 /* WordPress keeps its 46px admin bar on top below 782px: the panel stays under it. */
-@media (max-width:782px){.kk-panel{max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px)}}
+@media (max-width:782px){.kk-root:has(.kk-panel){bottom:16px}.kk-panel{max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px)}}

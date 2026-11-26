@@ -46,7 +46,7 @@ class ACFatura_Kankai {
 		wp_enqueue_style( 'acfatura-kankai', plugins_url( 'assets/kankai.css', ACFATURA_FILE ), array(), $ver( 'assets/kankai.css' ) );
 		wp_enqueue_script( 'acfatura-kankai', plugins_url( 'assets/kankai.js', ACFATURA_FILE ), array(), $ver( 'assets/kankai.js' ), true );
 		$img = static function ( $file ) {
-			return plugins_url( 'assets/kankai/' . $file, ACFATURA_FILE );
+			return add_query_arg( 'ver', ACFATURA_VERSION, plugins_url( 'assets/kankai/' . $file, ACFATURA_FILE ) );
 		};
 		wp_localize_script(
 			'acfatura-kankai',

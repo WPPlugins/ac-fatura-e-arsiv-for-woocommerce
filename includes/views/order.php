@@ -220,7 +220,10 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 			<button type="button" class="button" id="acfatura-sheet-print"><?php esc_html_e( 'Yazdır / PDF olarak kaydet', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
 			<a class="button-link" href="<?php echo esc_url( ACFatura_Admin::url( 'settings' ) . '#acfatura-template' ); ?>"><?php esc_html_e( 'Şablonu düzenle', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
 		</p>
-		<iframe id="acfatura-sheet" class="acfatura-sheet" title="<?php esc_attr_e( 'Fatura görünümü', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" sandbox="allow-same-origin allow-modals" srcdoc="<?php echo esc_attr( $acfatura_answer['sheet'] ); ?>"></iframe>
+		<p class="acfatura-fit-toggle" hidden>
+			<button type="button" class="button" data-zoom="<?php esc_attr_e( 'Yakınlaştır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" data-fit="<?php esc_attr_e( 'Ekrana sığdır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"><?php esc_html_e( 'Yakınlaştır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+		</p>
+		<div class="acfatura-fit" data-width="720"><iframe id="acfatura-sheet" class="acfatura-sheet" title="<?php esc_attr_e( 'Fatura görünümü', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>" sandbox="allow-same-origin allow-modals" srcdoc="<?php echo esc_attr( $acfatura_answer['sheet'] ); ?>"></iframe></div>
 	</div>
 <?php endif; ?>
 

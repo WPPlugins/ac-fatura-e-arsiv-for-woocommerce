@@ -65,15 +65,75 @@
 	// Invoice view on the order page: print the sheet shown in the frame.
 	var sheet = document.getElementById( 'acfatura-sheet' );
 	var print = document.getElementById( 'acfatura-sheet-print' );
+	var content = function ( frame ) {
+		try {
+			return frame.contentDocument.body.offsetHeight || 0;
+		} catch ( e ) {
+			return 0;
+		}
+	};
 	if ( sheet ) {
-		var fit = function () {
-			try {
+		var tall = function () {
+			if ( ! sheet.parentNode.classList.contains( 'is-narrow' ) && content( sheet ) ) {
 				sheet.style.height = ( sheet.contentDocument.documentElement.scrollHeight + 4 ) + 'px';
-			} catch ( e ) {}
+			}
 		};
-		sheet.addEventListener( 'load', fit );
-		fit();
+		sheet.addEventListener( 'load', tall );
+		tall();
 	}
+	// On a narrow screen a frame keeps its own width (data-width) and is drawn smaller, so nothing is cut off at the
+	// sides. "Yakınlaştır" (the invoice view) shows it at real size, scrolled sideways. Printing is not touched.
+	Array.prototype.slice.call( document.querySelectorAll( '.acfatura-fit' ) ).forEach( function ( box ) {
+		var frame = box.querySelector( 'iframe' );
+		var width = Number( box.getAttribute( 'data-width' ) );
+		var toggle = box.previousElementSibling && box.previousElementSibling.classList.contains( 'acfatura-fit-toggle' ) ? box.previousElementSibling : null;
+		var zoomed = false;
+		var last = '';
+		var draw = function () {
+			var room = box.clientWidth;
+			var narrow = room > 0 && room < width;
+			box.classList.toggle( 'is-narrow', narrow );
+			box.classList.toggle( 'is-zoomed', narrow && zoomed );
+			if ( toggle ) {
+				toggle.hidden = ! narrow;
+			}
+			if ( ! narrow ) {
+				if ( last ) {
+					last = '';
+					frame.removeAttribute( 'style' );
+					box.style.height = '';
+					if ( tall && frame === sheet ) {
+						tall();
+					}
+				}
+				return;
+			}
+			frame.style.width = width + 'px';
+			var height = content( frame );
+			if ( ! height ) {
+				return;
+			}
+			var scale = zoomed ? 1 : box.clientWidth / width;
+			var now = [ height, scale ].join( ' ' );
+			if ( now === last ) {
+				return;
+			}
+			last = now;
+			frame.style.height = height + 'px';
+			frame.style.transform = zoomed ? 'none' : 'scale(' + scale + ')';
+			box.style.height = zoomed ? '' : Math.ceil( height * scale ) + 2 + 'px';
+		};
+		if ( toggle ) {
+			toggle.querySelector( 'button' ).addEventListener( 'click', function ( event ) {
+				zoomed = ! zoomed;
+				event.currentTarget.textContent = event.currentTarget.getAttribute( zoomed ? 'data-fit' : 'data-zoom' );
+				draw();
+			} );
+		}
+		frame.addEventListener( 'load', draw );
+		window.addEventListener( 'resize', draw );
+		draw();
+	} );
 	if ( sheet && print ) {
 		print.addEventListener( 'click', function () {
 			try {

@@ -2,9 +2,9 @@
 Contributors: alpercengiz
 Tags: e-arsiv, e-fatura, fatura, gib, yapay zeka
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,10 @@ Aynı paketi alırsanız yeni süre, bitiş tarihinin sonuna eklenir. Daha büy�
 5. Paketler ve ödeme
 
 == Changelog ==
+
+= 1.4.3 =
+* Telefon: sipariş sayfasındaki fatura görünümü ve e-posta önizlemesi ekrana sığar, "Yakınlaştır" faturayı gerçek boyutta gösterir; form alanları ve düğmeler büyüdü, kargo firmasının vergi numarası ve e-posta konusu tam görünür.
+* KankAI: robot biraz yukarıda durur ve basılı tutup sürükleyerek istediğiniz yere taşınır; yeri tarayıcınızda hatırlanır. Yeni görünüm (siyah eldiven).
 
 = 1.4.2 =
 * Tutar farkı: fatura toplamı sipariş toplamından farklıysa uyarı gösterilir; tutar doğruysa onay kutusunu işaretleyip imzalayabilirsiniz. Eksi ücret satırları (puan, indirim) iskonto olarak yazılır.

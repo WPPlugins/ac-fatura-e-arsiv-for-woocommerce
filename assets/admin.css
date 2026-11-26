@@ -157,9 +157,20 @@
 	.acfatura-wp a.acfatura-tab { justify-content: center; min-height: 44px; padding: 0 4px; border-color: #e3e3e3; background: #fff; }
 	.acfatura-plan.popular { transform: none; }
 	.acfatura-card { padding: 14px; }
-	
-	.acfatura .button-link { display: inline-block; padding: 10px 2px; white-space: nowrap; }
-	.acfatura-card p > .button { margin: 0 6px 8px 0; }
+
+	/* Fingers: 44 px high buttons and fields, and 16 px text in fields (an iPhone zooms the page into smaller ones). */
+	.acfatura.acfatura-wp .button, .acfatura.acfatura-wp .button-secondary { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+	.acfatura-wp input[type="text"], .acfatura-wp input[type="number"], .acfatura-wp input[type="email"], .acfatura-wp input[type="password"], .acfatura-wp input[type="tel"],
+	.acfatura-wp input[type="url"], .acfatura-wp input[type="search"], .acfatura.acfatura-wp select, .acfatura-wp textarea { min-height: 44px; font-size: 16px; }
+	.acfatura-wp .button-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+	.acfatura-faq summary { min-height: 44px; box-sizing: border-box; }
+	/* Room between neighbours: a button under its list or field, the explanation on its own line. */
+	.acfatura-wp form > p > .button, .acfatura-card p > .button { margin: 0 6px 8px 0; }
+	.acfatura-card p.acfatura-actions > .button { margin: 0; }
+	.acfatura-wp form > p > select { display: block; width: 100%; margin: 0 0 10px; }
+	.acfatura-wp form > p > .description { display: block; }
+	.acfatura-wp form > p > label + br + input { margin-top: 4px; }
+	.acfatura-wp #acfatura-subject { min-height: 84px; }
 	.acfatura-badge { white-space: normal; }
 	.acfatura-preview { height: 420px; }
 	.acfatura-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -171,9 +182,13 @@
 	.acfatura-lines tbody td { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border: 0; text-align: right; }
 	.acfatura-lines tbody td::before { content: attr(data-label); color: #50575e; text-align: left; flex: 0 0 auto; }
 
-	/* Carriers: two inputs that fit the screen instead of a 25em field that widens the page. */
-	.acfatura-carriers { table-layout: fixed; width: 100%; }
-	.acfatura-carriers th:first-child { width: 58%; }
+	/* Carriers: the name and, under it, the tax number, each as wide as the card, so ten digits are seen whole. */
+	.acfatura-carriers, .acfatura-carriers tbody, .acfatura-carriers tr { display: block; width: 100%; box-sizing: border-box; }
+	.acfatura-carriers thead { display: none; }
+	.acfatura-carriers tbody tr { padding: 10px 12px 4px; border-top: 1px solid #ebebeb; }
+	.acfatura-carriers tbody tr:first-child { border-top: 0; }
+	.acfatura-wp .acfatura-carriers tbody td { display: block; padding: 0 0 8px; border: 0; }
+	.acfatura-carriers tbody td::before { content: attr(data-label); display: block; margin: 0 0 4px; color: #616161; font-size: 13px; }
 	.acfatura-carriers input[type="text"] { width: 100%; min-width: 0; box-sizing: border-box; }
 
 	/* Invoice list: one block per order instead of eight squeezed columns. */
@@ -194,12 +209,17 @@
 	.acfatura-invoices td:nth-child(6) { grid-row: 4; }
 	.acfatura-invoices td:nth-child(7) { grid-column: 2 / -1; grid-row: 5; }
 	.acfatura-invoices td:nth-child(8) { grid-column: 2 / -1; grid-row: 6; padding-top: 6px; }
-	.acfatura-invoices td:nth-child(8) .button { min-height: 40px; line-height: 38px; padding: 0 14px; }
 	.acfatura-invoices td[colspan] { grid-column: 1 / -1; padding: 8px; }
 }
 
 /* Invoice view (order page) and its template (Ayarlar), as in the Shopify app. */
 .acfatura-sheet { display: block; width: 100%; max-width: 860px; min-height: 600px; border: 1px solid #e3e3e3; border-radius: 12px; background: #fff; margin-top: 12px; }
+/* A frame drawn smaller where the screen is narrower than it (admin.js). */
+.acfatura-fit.is-narrow { max-width: 100%; margin-top: 12px; overflow: hidden; border: 1px solid #e3e3e3; border-radius: 12px; background: #fff; }
+.acfatura-fit.is-narrow.is-zoomed { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.acfatura-fit.is-narrow > iframe { max-width: none; min-height: 0; margin: 0; border: 0; border-radius: 0; transform-origin: 0 0; }
+.acfatura-wp .acfatura-fit-toggle { margin: 12px 0 0; }
+.acfatura-fit-toggle[hidden] { display: none; }
 .acfatura-field { margin: 0 0 14px; }
 .acfatura-label { display: block; margin: 0 0 4px; font-weight: 500; color: #303030; }
 .acfatura-logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
