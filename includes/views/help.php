@@ -24,7 +24,7 @@ $acfatura_faq = array(
 	),
 	__( 'Kimler kullanabilir? Kontör ya da e-Fatura gerekir mi?', 'ac-fatura-e-arsiv-for-woocommerce' ) => array(
 		__( 'GİB e-Arşiv Portal kullanıcıları kullanabilir. Kontör, entegratör sözleşmesi ya da fatura başına ücret yoktur; yalnızca seçtiğiniz paketin aylık ücreti vardır.', 'ac-fatura-e-arsiv-for-woocommerce' ),
-		__( 'Eklenti e-Fatura kesmez, yalnızca e-Arşiv fatura keser. e-Fatura mükellefleri portaldan e-Arşiv fatura kesemez; durumunuzdan emin değilseniz mali müşavirinize sorun.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+		__( 'e-Fatura gerekmez: faturalar e-Arşiv olarak kesilir. Bireysel müşterilere de şirketlere de kesilir; şirket siparişinde fatura vergi numarası ve unvanla, şirket adına düzenlenir.', 'ac-fatura-e-arsiv-for-woocommerce' ),
 	),
 	__( 'GİB kullanıcı kodu ve şifresini nereden alırım?', 'ac-fatura-e-arsiv-for-woocommerce' ) => array(
 		__( 'e-Arşiv Portal\'a girişte kullandığınız kullanıcı kodu ve şifredir (Dijital Vergi Dairesi / İnteraktif Vergi Dairesi bilgileriniz). Elinizde yoksa vergi dairenizden ya da mali müşavirinizden isteyebilirsiniz.', 'ac-fatura-e-arsiv-for-woocommerce' ),

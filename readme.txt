@@ -4,7 +4,7 @@ Tags: e-arsiv, e-fatura, fatura, gib, yapay zeka
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,7 @@ AC Fatura, WooCommerce siparişlerinizin e-Arşiv faturalarını GİB e-Arşiv P
 
 = Kimler için? =
 
-GİB e-Arşiv Portalı'nı kullanan satıcılar için. **Bu eklenti e-Fatura kesmez**; e-Fatura mükellefleri portaldan e-Arşiv fatura kesemez.
+GİB e-Arşiv Portalı'nı kullanan satıcılar için. Faturalar e-Arşiv olarak kesilir: bireysel müşterilere de şirketlere de (vergi numarası ve unvanla, şirket adına).
 
 Her imza GİB'in SMS kodunu gerektirdiği için faturalar tam otomatik kesilmez. %0 KDV veya "fatura gerekmez" gibi vergi kararları satıcıya aittir.
 
@@ -145,6 +145,11 @@ Aynı paketi alırsanız yeni süre, bitiş tarihinin sonuna eklenir. Daha büy�
 5. Paketler ve ödeme
 
 == Changelog ==
+
+= 1.4.4 =
+* Kurumsal faturada önizlemedeki "Alıcı" satırı artık şirket unvanını gösterir (fatura zaten unvan ve vergi numarasıyla kesiliyordu).
+* Yardım ve tanıtım metni düzeltildi: e-Arşiv fatura şirketlere de vergi numarası ve unvanla, şirket adına kesilir.
+* Paketler: AC Pazaryerleri'nin faturalı paketi sürerken "AC Pazaryerleri paketinize dahil" yazar ve aynı paketi ayrıca satın almanız gerekmez.
 
 = 1.4.3 =
 * Telefon: sipariş sayfasındaki fatura görünümü ve e-posta önizlemesi ekrana sığar, "Yakınlaştır" faturayı gerçek boyutta gösterir; form alanları ve düğmeler büyüdü, kargo firmasının vergi numarası ve e-posta konusu tam görünür.

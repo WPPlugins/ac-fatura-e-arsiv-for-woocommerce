@@ -170,6 +170,10 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 		<strong><?php esc_html_e( 'Alıcı:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong>
 		<?php
 		$acfatura_name = trim( $acfatura_order->get_formatted_billing_full_name() );
+		// A company invoice is issued to the company name, so show that name, not the person's.
+		if ( 'company' === $acfatura_p['recipientKind'] && ! empty( $acfatura_p['recipientName'] ) ) {
+			$acfatura_name = (string) $acfatura_p['recipientName'];
+		}
 		echo esc_html( ( '' !== $acfatura_name ? $acfatura_name : $acfatura_order->get_billing_company() ) . ' · ' . ( isset( $acfatura_kinds[ $acfatura_p['recipientKind'] ] ) ? $acfatura_kinds[ $acfatura_p['recipientKind'] ] : '' ) . ' · ' . $acfatura_p['recipientId'] );
 		?>
 	</p>

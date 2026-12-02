@@ -33,6 +33,9 @@ $acfatura_pick = isset( $_GET['buy'] ) ? sanitize_key( wp_unslash( $_GET['buy'] 
 // Promotion code (same pool as the Shopify app): opens Standart 1000 free for the code's days.
 $acfatura_promo = ! empty( $acfatura_b['promo'] ) && is_array( $acfatura_b['promo'] ) ? $acfatura_b['promo'] : null;
 $acfatura_free  = 'free' === $acfatura_current['key'];
+// AC Pazaryerleri's invoice add-on gives the plan in force; the plans it covers are not sold meanwhile.
+$acfatura_pack   = ! empty( $acfatura_b['pack'] ) && is_array( $acfatura_b['pack'] ) ? $acfatura_b['pack'] : null;
+$acfatura_covers = $acfatura_pack && ! empty( $acfatura_pack['covers'] ) ? (array) $acfatura_pack['covers'] : array();
 ?>
 
 <div class="acfatura-card">
@@ -66,6 +69,26 @@ $acfatura_free  = 'free' === $acfatura_current['key'];
 			</span>
 		<?php endif; ?>
 	</p>
+	<?php if ( $acfatura_pack ) : ?>
+		<div class="acfatura-promo" role="status">
+			<p><strong><?php esc_html_e( 'AC Pazaryerleri paketinize dahil', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong></p>
+			<p>
+				<?php
+				/* translators: %s: date */
+				echo esc_html( sprintf( __( 'AC Pazaryerleri\'deki faturalı paketiniz sürdükçe AC Fatura Standart 1000 sizde: ayda 1.000 fatura ve bütün özellikler. AC Fatura için ayrıca ödeme yapmazsınız. Paketiniz %s tarihine kadar ödenmiş; yenilendikçe bu tarih kendiliğinden uzar.', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_date( $acfatura_pack['until'] ) ) );
+				?>
+			</p>
+			<?php if ( ! empty( $acfatura_pack['own'] ) ) : ?>
+				<p>
+					<?php
+					$acfatura_own = $acfatura_pack['own'];
+					/* translators: 1: plan name, 2: date */
+					echo esc_html( sprintf( __( 'Ayrıca kendi ödediğiniz %1$s paketiniz %2$s tarihine kadar geçerli. Pazaryerleri paketiniz bundan önce biterse kendi paketinizle devam edersiniz.', 'ac-fatura-e-arsiv-for-woocommerce' ), isset( $acfatura_labels[ $acfatura_own['plan'] ] ) ? $acfatura_labels[ $acfatura_own['plan'] ] : $acfatura_own['plan'], $acfatura_date( $acfatura_own['until'] ) ) );
+					?>
+				</p>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
 	<?php if ( $acfatura_promo && empty( $acfatura_current['inGrace'] ) ) : ?>
 		<?php ACFatura_Admin::flash_at( 'promo-redeem' ); ?>
 		<div class="acfatura-promo" role="status">
@@ -119,12 +142,17 @@ $acfatura_founder = ! empty( $acfatura_b['founder'] ) && is_array( $acfatura_b['
 	<?php foreach ( $acfatura_b['plans'] as $acfatura_item ) : ?>
 		<?php
 		$acfatura_is_current = $acfatura_item['key'] === $acfatura_current['key'];
-		$acfatura_is_popular = $acfatura_popular === $acfatura_item['key'] && ! $acfatura_is_current;
+		// Not recommended while the Pazaryerleri add-on makes buying it unnecessary ("Gerekmez").
+		$acfatura_is_popular = $acfatura_popular === $acfatura_item['key'] && ! $acfatura_is_current && ! in_array( $acfatura_item['key'], $acfatura_covers, true );
 		$acfatura_paid       = (int) $acfatura_item['price'] > 0;
 		$acfatura_is_founder = $acfatura_founder && $acfatura_founder['plan'] === $acfatura_item['key'];
+		$acfatura_covered    = in_array( $acfatura_item['key'], $acfatura_covers, true );
+		$acfatura_included   = $acfatura_covered && $acfatura_is_current;
 		?>
 		<div class="acfatura-plan<?php echo $acfatura_is_current ? ' current' : ''; ?><?php echo $acfatura_is_popular || $acfatura_is_founder ? ' popular' : ''; ?>">
-			<?php if ( $acfatura_is_current ) : ?>
+			<?php if ( $acfatura_included ) : ?>
+				<span class="acfatura-pill"><?php esc_html_e( 'Pazaryerleri paketinize dahil', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
+			<?php elseif ( $acfatura_is_current ) : ?>
 				<span class="acfatura-pill"><?php esc_html_e( 'Paketiniz', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
 			<?php elseif ( $acfatura_is_founder ) : ?>
 				<span class="acfatura-pill acfatura-pill-grad"><?php echo esc_html( $acfatura_founder['badge'] ); ?></span>
@@ -158,7 +186,11 @@ $acfatura_founder = ! empty( $acfatura_b['founder'] ) && is_array( $acfatura_b['
 					<?php endforeach; ?>
 				<?php endif; ?>
 			</ul>
-			<?php if ( ! $acfatura_paid || $acfatura_is_current ) : ?>
+			<?php if ( $acfatura_included ) : ?>
+				<span class="button" aria-disabled="true"><?php esc_html_e( 'Pazaryerleri paketinize dahil', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
+			<?php elseif ( $acfatura_covered ) : ?>
+				<span class="button" aria-disabled="true"><?php esc_html_e( 'Gerekmez', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
+			<?php elseif ( ! $acfatura_paid || $acfatura_is_current ) : ?>
 				<span class="button" aria-disabled="true"><?php echo $acfatura_is_current ? esc_html__( 'Paketiniz', 'ac-fatura-e-arsiv-for-woocommerce' ) : esc_html__( 'Ücretsiz paket', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></span>
 			<?php elseif ( $acfatura_can_buy && $acfatura_is_founder ) : ?>
 				<span class="acfatura-plan-buttons">
@@ -258,7 +290,7 @@ $acfatura_founder = ! empty( $acfatura_b['founder'] ) && is_array( $acfatura_b['
 					<td>
 						<select id="acfatura-plan" name="plan">
 							<?php foreach ( $acfatura_b['plans'] as $acfatura_item ) : ?>
-								<?php if ( (int) $acfatura_item['price'] > 0 ) : ?>
+								<?php if ( (int) $acfatura_item['price'] > 0 && ! in_array( $acfatura_item['key'], $acfatura_covers, true ) ) : ?>
 									<option value="<?php echo esc_attr( $acfatura_item['key'] ); ?>" <?php selected( $acfatura_pick, $acfatura_item['key'] ); ?>><?php echo esc_html( $acfatura_item['label'] . ' · ' . $acfatura_tl( $acfatura_item['price'] ) . ' / ' . __( 'ay', 'ac-fatura-e-arsiv-for-woocommerce' ) ); ?></option>
 								<?php endif; ?>
 							<?php endforeach; ?>
