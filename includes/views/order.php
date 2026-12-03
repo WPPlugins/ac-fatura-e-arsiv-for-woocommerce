@@ -127,6 +127,9 @@ $acfatura_can_issue = in_array( $acfatura_status, array( '', 'ready', 'cancelled
 				?>
 			</p>
 		<?php endif; ?>
+		<?php if ( 'cancelled' !== $acfatura_status && ! empty( $acfatura_answer['emailFailed'] ) ) : ?>
+			<div class="notice notice-warning inline"><p><strong><?php esc_html_e( 'Otomatik fatura e-postası gönderilemedi.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Fatura imzalandıktan sonra müşteriye kendiliğinden gönderilecekti, ancak denemeler başarısız oldu. Aşağıdaki düğmeyle elle gönderebilirsiniz.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p></div>
+		<?php endif; ?>
 		<p>
 			<a class="button button-primary" target="_blank" href="<?php echo esc_url( ACFatura_Admin::document_url( array( 'order_id' => $acfatura_id, 'format' => 'html', 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'Faturayı görüntüle / yazdır', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
 			<a class="button" href="<?php echo esc_url( ACFatura_Admin::document_url( array( 'order_id' => $acfatura_id, 'format' => 'pdf', 'back' => 'order' ) ) ); ?>"><?php esc_html_e( 'PDF indir', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>

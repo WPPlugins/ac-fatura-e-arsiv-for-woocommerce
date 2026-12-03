@@ -390,8 +390,15 @@ class ACFatura_Admin {
 			echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__( 'Demo modu', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</strong> ' . esc_html( sprintf( __( 'Bu site demo hesabına bağlı: hiçbir fatura GİB\'e gönderilmez ve SMS gelmez. SMS kodu istendiğinde %s yazın.', 'ac-fatura-e-arsiv-for-woocommerce' ), $state['demo'] ) ) . '</p></div>';
 		}
 		if ( ! empty( $state['broken'] ) ) {
-			echo '<div class="notice notice-error inline"><p><strong>' . esc_html__( 'GİB bağlantısı düştü.', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</strong> ' . esc_html__( 'GİB kayıtlı şifrenizle girişi kabul etmedi; Ayarlar\'dan yeniden bağlanın.', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</p></div>';
+			echo '<div class="notice notice-error inline"><p><strong>' . esc_html__( 'GİB bağlantısı durdu.', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</strong> ' . esc_html( 'settings' === $tab ? __( 'GİB son girişi kabul etmedi. Önce "Yeniden dene"ye basın; olmazsa aşağıdan aynı şifreyle yeniden bağlanın, şifreniz değiştiyse yenisini girin. Bağlantı düzelene kadar fatura kesilemez.', 'ac-fatura-e-arsiv-for-woocommerce' ) : __( 'GİB son girişi kabul etmedi. Önce "Yeniden dene"ye basın; olmazsa Ayarlar\'dan aynı şifreyle yeniden bağlanın, şifreniz değiştiyse yenisini girin. Bağlantı düzelene kadar fatura kesilemez.', 'ac-fatura-e-arsiv-for-woocommerce' ) ) . '</p><p>';
+			// One login with the saved password, asked for by the merchant (the service counts it and keeps the portal lock).
+			self::action_button( 'gib-retry', __( 'Yeniden dene', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'order' === $tab ? 'invoices' : $tab ) );
+			if ( 'settings' !== $tab ) {
+				echo '<a class="button" href="' . esc_url( self::url( 'settings' ) ) . '">' . esc_html__( 'Ayarlar', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a>';
+			}
+			echo '</p></div>';
 		}
+		self::flash_at( 'gib-retry' );
 
 		$view = in_array( $tab, array( 'invoices', 'order', 'settings', 'plan', 'help' ), true ) ? $tab : 'invoices';
 		include ACFATURA_DIR . 'includes/views/' . $view . '.php';
@@ -471,6 +478,7 @@ class ACFatura_Admin {
 				break;
 
 			case 'disconnect':
+			case 'gib-retry':
 			case 'sms-test':
 			case 'phone-confirmed':
 			case 'sign-resend':

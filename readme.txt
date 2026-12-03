@@ -4,7 +4,7 @@ Tags: e-arsiv, e-fatura, fatura, gib, yapay zeka
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,11 @@ Aynı paketi alırsanız yeni süre, bitiş tarihinin sonuna eklenir. Daha büy�
 5. Paketler ve ödeme
 
 == Changelog ==
+
+= 1.4.5 =
+* GİB bağlantısı durduğunda uyarıda "Yeniden dene" düğmesi var: kayıtlı şifrenizle tek bir giriş denenir, başarılı olursa bağlantı hemen düzelir.
+* GİB hesabınızda o sırada başka bir oturum açıksa (örneğin portalı tarayıcınızda açtıysanız) bağlantı artık "durdu" sayılmaz; işlem birkaç dakika sonra kendiliğinden yeniden denenir.
+* Otomatik fatura e-postası gönderilemediyse sipariş sayfasında uyarı gösterilir; faturayı oradan elle gönderebilirsiniz.
 
 = 1.4.4 =
 * Kurumsal faturada önizlemedeki "Alıcı" satırı artık şirket unvanını gösterir (fatura zaten unvan ve vergi numarasıyla kesiliyordu).
