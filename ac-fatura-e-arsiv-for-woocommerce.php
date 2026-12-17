@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       AC Fatura – Yapay Zekâ Destekli e-Arşiv Fatura for WooCommerce
  * Plugin URI:        https://alpercengiz.com/acfatura/
- * Description:       Yapay zekâ destekli WooCommerce e-Arşiv fatura: siparişlerinizi kendi GİB e-Arşiv hesabınızdan SMS doğrulamasıyla faturalayın; KankAI imzaya hazır faturaları dizer. Entegratör ve kontör yok. Ayda 10 fatura ücretsiz.
- * Version:           1.4.5
+ * Description:       For merchants in Türkiye: issue GİB e-Arşiv invoices for your WooCommerce orders from your own GİB e-Arşiv Portal account, signed with GİB's SMS code. KankAI™, the AI assistant, lines up the invoices ready to sign. No integrator, no credits. 10 invoices a month free.
+ * Version:           1.4.6
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -12,6 +12,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ac-fatura-e-arsiv-for-woocommerce
+ * Domain Path:       /languages
  * WC requires at least: 7.1
  * WC tested up to:   11.3
  *
@@ -20,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ACFATURA_VERSION', '1.4.5' );
+define( 'ACFATURA_VERSION', '1.4.6' );
 define( 'ACFATURA_FILE', __FILE__ );
 define( 'ACFATURA_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -32,6 +33,15 @@ define( 'ACFATURA_DIR', plugin_dir_path( __FILE__ ) );
 if ( ! defined( 'ACFATURA_API_URL' ) ) {
 	define( 'ACFATURA_API_URL', 'https://api.faturaservisi.com' );
 }
+
+// The Turkish translation ships inside the plugin until WordPress.org delivers its language pack; a language pack
+// in wp-content/languages/plugins is loaded first when there is one.
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'ac-fatura-e-arsiv-for-woocommerce', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
+);
 
 // Works with WooCommerce's order tables (HPOS): orders are read and written through WC_Order only.
 add_action(
@@ -54,7 +64,7 @@ add_action(
 					if ( ! $screen || 'plugins' !== $screen->id ) {
 						return;
 					}
-					echo '<div class="notice notice-error"><p>' . esc_html__( 'AC Fatura, WooCommerce etkin olmadan çalışmaz.', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</p></div>';
+					echo '<div class="notice notice-error"><p>' . esc_html__( 'AC Fatura does not work without WooCommerce being active.', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</p></div>';
 				}
 			);
 			return;

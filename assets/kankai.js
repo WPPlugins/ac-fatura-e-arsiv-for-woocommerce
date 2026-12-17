@@ -11,10 +11,16 @@
 	}
 	var KEY = 'acf-kankai-chat';
 	var MAX = 500;
-	var CODE_IN_CHAT = 'SMS kodunu buraya yazmayın; ben görmemeliyim. Kodu imza kartındaki "SMS kodu" alanına kendiniz girin.';
-	var NOTE = 'KankAI faturayı kendisi imzalamaz: imza kartını hazırlar, SMS\'i siz istersiniz, kodu karttaki alana siz girersiniz. Müşteri bilgisi görmez, sohbet kaydedilmez. Günde 30 mesaj.';
+	var T = cfg.i18n || {};
+	// Fills %d / %s in a translated text.
+	function fmt( text, value ) {
+		return String( text ).replace( /%[ds]/, String( value ) );
+	}
+	var CODE_IN_CHAT = T.codeInChat;
+	var NOTE = T.note;
+	// Example questions stay in Turkish: KankAI talks to Turkish merchants and answers in Turkish.
 	var EXAMPLES = [ 'Faturaları imzalat', 'Bu ay kaç fatura kestim?', 'Faturası kesilmeyen siparişler hangileri?' ];
-	var LABELS = { '/app': 'Faturalar', '/app/settings': 'Ayarlar', '/app/plans': 'Paketler', '/app/help': 'Yardım' };
+	var LABELS = { '/app': T.invoices, '/app/settings': T.settings, '/app/plans': T.plans, '/app/help': T.help };
 
 	// Same rule as the service's looksLikeCode (app/lib/ai/kankai-rules.ts).
 	function codeLike( s, min ) {
@@ -72,7 +78,7 @@
 				return r.json();
 			} )
 			.catch( function () {
-				return { ok: false, message: 'AC Fatura servisine ulaşılamadı. Biraz sonra yeniden deneyin.', text: 'AC Fatura servisine ulaşılamadı. Biraz sonra yeniden deneyin.' };
+				return { ok: false, message: T.unreachable, text: T.unreachable };
 			} );
 	}
 
@@ -199,7 +205,7 @@
 	function robot() {
 		root.innerHTML = '';
 		root.appendChild(
-			el( 'button', { type: 'button', class: 'kk-bot', 'aria-label': 'KankAI\'yi aç: fatura yardımcınız', title: 'KankAI: fatura yardımcınız. Basılı tutup sürükleyerek taşıyabilirsiniz.' }, [
+			el( 'button', { type: 'button', class: 'kk-bot', 'aria-label': T.openBot, title: T.botTitle }, [
 				el( 'img', { class: 'kk-media kk-anim', src: cfg.img.idle, alt: '', draggable: 'false' } ),
 				el( 'img', { class: 'kk-media kk-still', src: cfg.img.idleStill, alt: '', draggable: 'false' } ),
 			] )
@@ -232,8 +238,8 @@
 		parts.lines = el( 'div', { class: 'kk-lines' } );
 		// Only a new answer is read out, not the whole chat each time it is drawn.
 		parts.live = el( 'p', { class: 'screen-reader-text', 'aria-live': 'polite' } );
-		parts.box = el( 'textarea', { rows: '2', maxlength: String( MAX ), placeholder: 'Faturalarınız hakkında yazın', 'aria-label': 'KankAI\'ye mesaj' } );
-		parts.send = el( 'button', { type: 'submit', text: 'Gönder' } );
+		parts.box = el( 'textarea', { rows: '2', maxlength: String( MAX ), placeholder: T.placeholder, 'aria-label': T.messageLabel } );
+		parts.send = el( 'button', { type: 'submit', text: T.send } );
 		parts.note = el( 'p', { class: 'kk-note' } );
 		parts.box.addEventListener( 'keydown', function ( e ) {
 			if ( 'Enter' === e.key && ! e.shiftKey ) {
@@ -245,8 +251,8 @@
 		panel = el( 'section', { class: 'kk-panel', role: 'dialog', 'aria-label': 'KankAI' }, [
 			el( 'div', { class: 'kk-panel-head' }, [
 				parts.head,
-				el( 'div', {}, [ el( 'b', { text: 'KankAI' } ), el( 'small', { text: 'Fatura yardımcınız' } ) ] ),
-				el( 'button', { type: 'button', class: 'kk-x', 'aria-label': 'Kapat', text: '×', onclick: close } ),
+				el( 'div', {}, [ el( 'b', { text: 'KankAI™' } ), el( 'small', { text: T.assistant } ) ] ),
+				el( 'button', { type: 'button', class: 'kk-x', 'aria-label': T.close, text: '×', onclick: close } ),
 			] ),
 			parts.top,
 			parts.lines,
@@ -267,7 +273,7 @@
 			}
 			if ( ! r.ok || ! r.on ) {
 				parts.top.innerHTML = '';
-				parts.top.appendChild( el( 'p', { class: 'kk-line kk-assistant kk-failed', text: r.message || 'KankAI şu anda kapalı.' } ) );
+				parts.top.appendChild( el( 'p', { class: 'kk-line kk-assistant kk-failed', text: r.message || T.off } ) );
 				return;
 			}
 			left = r.left;
@@ -288,7 +294,7 @@
 		var list = parts.lines;
 		list.innerHTML = '';
 		if ( ! lines.length ) {
-			list.appendChild( el( 'p', { class: 'kk-hello', text: 'Merhaba! Faturalarınızla ilgili sorun ya da imzalatmak istediklerinizi söyleyin.' } ) );
+			list.appendChild( el( 'p', { class: 'kk-hello', text: T.hello } ) );
 			list.appendChild( el( 'div', { class: 'kk-examples' }, EXAMPLES.map( function ( q ) {
 				return el( 'button', { type: 'button', text: q, disabled: busy || 0 === left, onclick: function () {
 					ask( q );
@@ -299,7 +305,7 @@
 			var url = l.link ? pageUrl( l.link ) : null;
 			var box = el( 'div', { class: 'kk-line kk-' + l.role + ( l.failed ? ' kk-failed' : '' ) }, [ el( 'p', { text: l.text } ) ] );
 			if ( url ) {
-				box.appendChild( el( 'a', { href: url, text: ( LABELS[ l.link ] || 'Siparişi aç' ) + ' →' } ) );
+				box.appendChild( el( 'a', { href: url, text: ( LABELS[ l.link ] || T.openOrder ) + ' →' } ) );
 			}
 			( l.cardNodes || [] ).forEach( function ( n ) {
 				box.appendChild( n );
@@ -307,16 +313,16 @@
 			list.appendChild( box );
 		} );
 		if ( busy ) {
-			list.appendChild( el( 'div', { class: 'kk-line kk-assistant kk-typing', text: 'KankAI düşünüyor…' } ) );
+			list.appendChild( el( 'div', { class: 'kk-line kk-assistant kk-typing', text: T.thinking } ) );
 		}
 		parts.head.src = busy ? cfg.img.busy : cfg.img.idleStill;
 		parts.box.disabled = 0 === left;
-		parts.box.placeholder = 0 === left ? 'Bugünkü mesaj hakkınız doldu' : 'Faturalarınız hakkında yazın';
+		parts.box.placeholder = 0 === left ? T.limitReached : T.placeholder;
 		parts.send.disabled = busy || ! parts.box.value.trim() || 0 === left;
 		parts.note.innerHTML = '';
-		parts.note.appendChild( document.createTextNode( NOTE + ( null != left ? ' Bugün kalan: ' + left + '.' : '' ) + ' ' ) );
+		parts.note.appendChild( document.createTextNode( NOTE + ( null != left ? ' ' + fmt( T.leftToday, left ) : '' ) + ' ' ) );
 		if ( lines.length && ! busy ) {
-			parts.note.appendChild( el( 'button', { type: 'button', class: 'kk-clear', text: 'Sohbeti sil', onclick: function () {
+			parts.note.appendChild( el( 'button', { type: 'button', class: 'kk-clear', text: T.clearChat, onclick: function () {
 				lines = [];
 				save();
 				paint();
@@ -356,7 +362,7 @@
 			if ( 'number' === typeof r.left ) {
 				left = r.left;
 			}
-			var line = { role: 'assistant', text: r.text || r.message || 'Şu an cevap veremedim.', link: r.link || null, failed: ! r.ok };
+			var line = { role: 'assistant', text: r.text || r.message || T.noAnswer, link: r.link || null, failed: ! r.ok };
 			if ( r.cards && r.cards.length ) {
 				line.cards = r.cards;
 				line.cardNodes = r.cards.slice( 0, 1 ).map( card );
@@ -374,14 +380,14 @@
 
 	/* The sign card: the orders, then "SMS iste", then the code field. The code goes only to op "sign". */
 	function card( c ) {
-		var node = el( 'section', { class: 'kk-card', 'aria-label': 'İmza kartı' } );
+		var node = el( 'section', { class: 'kk-card', 'aria-label': T.signCard } );
 		var state = { card: c, msg: null, bad: false, skipped: [], done: null, doing: null, all: false };
 		var code = el( 'input', { id: 'kk-code-' + c.id, autocomplete: 'one-time-code', inputmode: 'text', maxlength: '8', spellcheck: 'false' } );
 		code.addEventListener( 'input', function () {
 			code.value = code.value.replace( /\s/g, '' ).slice( 0, 8 );
 			sign.disabled = !! state.doing || ! code.value;
 		} );
-		var sign = el( 'button', { type: 'submit', class: 'kk-apply', text: 'İmzala', disabled: true } );
+		var sign = el( 'button', { type: 'submit', class: 'kk-apply', text: T.sign, disabled: true } );
 
 		function act( op, extra ) {
 			state.doing = op;
@@ -415,21 +421,21 @@
 			var expired = 'ready' === cc.stage && cc.expiresAt && new Date( cc.expiresAt ).getTime() < Date.now();
 			var busyNow = !! state.doing;
 			node.innerHTML = '';
-			node.appendChild( el( 'span', { class: 'kk-card-kind', text: 'code' === cc.stage ? 'SMS kodu bekleniyor' : 'İmza kartı' } ) );
-			node.appendChild( el( 'b', { text: cc.orders.length + ' fatura' + ( cc.sum ? ' · ' + cc.sum : '' ) } ) );
+			node.appendChild( el( 'span', { class: 'kk-card-kind', text: 'code' === cc.stage ? T.waitingCode : T.signCard } ) );
+			node.appendChild( el( 'b', { text: fmt( T.invoiceCount, cc.orders.length ) + ( cc.sum ? ' · ' + cc.sum : '' ) } ) );
 			var shown = state.all ? cc.orders : cc.orders.slice( 0, SHOWN );
 			node.appendChild( el( 'ul', { class: 'kk-orders' }, shown.map( function ( o ) {
 				var url = pageUrl( o.link );
 				return el( 'li', {}, [ url ? el( 'a', { href: url, text: o.name } ) : o.name, el( 'span', { text: o.total } ) ] );
 			} ) ) );
 			if ( cc.orders.length > SHOWN && ! state.all ) {
-				node.appendChild( el( 'button', { type: 'button', class: 'kk-clear', text: ( cc.orders.length - SHOWN ) + ' sipariş daha göster', onclick: function () {
+				node.appendChild( el( 'button', { type: 'button', class: 'kk-clear', text: fmt( T.showMore, cc.orders.length - SHOWN ), onclick: function () {
 					state.all = true;
 					draw();
 				} } ) );
 			}
 			if ( cc.left > 0 && 'ready' === cc.stage ) {
-				node.appendChild( el( 'p', { class: 'kk-card-note', text: cc.left + ' hazır sipariş daha var; bir seferde en fazla bu kadar imzalanır.' } ) );
+				node.appendChild( el( 'p', { class: 'kk-card-note', text: fmt( T.moreReady, cc.left ) } ) );
 			}
 			if ( state.done ) {
 				node.appendChild( el( 'p', { class: 'kk-card-result', role: 'status', text: state.done } ) );
@@ -445,19 +451,19 @@
 			}
 			if ( 'ready' === cc.stage ) {
 				node.appendChild( el( 'div', { class: 'kk-card-actions' }, [
-					el( 'button', { type: 'button', class: 'kk-apply', disabled: busyNow || expired, text: 'sms' === state.doing ? 'İsteniyor…' : 'SMS iste', onclick: function () {
+					el( 'button', { type: 'button', class: 'kk-apply', disabled: busyNow || expired, text: 'sms' === state.doing ? T.requesting : T.requestSms, onclick: function () {
 						act( 'sms', { card: cc.id, ids: cc.orders.map( function ( o ) {
 							return o.id;
 						} ) } );
 					} } ),
-					el( 'button', { type: 'button', disabled: busyNow, text: 'Vazgeç', onclick: function () {
+					el( 'button', { type: 'button', disabled: busyNow, text: T.cancel, onclick: function () {
 						node.remove();
 					} } ),
 				] ) );
-				node.appendChild( el( 'small', { class: 'kk-card-foot', text: expired ? 'Kartın süresi doldu. KankAI\'den yeniden isteyin.' : 'SMS iste\'ye basınca GİB\'de taslaklar oluşur ve telefonunuza kod gelir. Kart 15 dakika geçerlidir.' } ) );
+				node.appendChild( el( 'small', { class: 'kk-card-foot', text: expired ? T.expired : T.cardFoot } ) );
 				return;
 			}
-			sign.textContent = 'sign' === state.doing ? 'İmzalanıyor…' : 'İmzala';
+			sign.textContent = 'sign' === state.doing ? T.signing : T.sign;
 			sign.disabled = busyNow || ! code.value;
 			node.appendChild( el( 'form', { class: 'kk-code', onsubmit: function ( e ) {
 				e.preventDefault();
@@ -465,18 +471,18 @@
 					act( 'sign', { code: code.value } );
 				}
 			} }, [
-				el( 'label', { for: 'kk-code-' + cc.id, text: 'SMS kodu' + ( cc.phoneMasked ? ' (GİB, ' + cc.phoneMasked + ' numarasına gönderdi)' : '' ) } ),
+				el( 'label', { for: 'kk-code-' + cc.id, text: T.smsCode + ( cc.phoneMasked ? ' ' + fmt( T.sentTo, cc.phoneMasked ) : '' ) } ),
 				code,
-				el( 'small', { class: 'kk-card-foot', text: 'Kodu girince faturalar imzalanır ve geri alınamaz. Kodu yalnızca bu alana girin; KankAI kodu görmez.' } ),
+				el( 'small', { class: 'kk-card-foot', text: T.codeFoot } ),
 				el( 'div', { class: 'kk-card-actions' }, [
 					sign,
-					el( 'button', { type: 'button', disabled: busyNow, text: 'resend' === state.doing ? 'Gönderiliyor…' : 'Kodu yeniden gönder', onclick: function () {
+					el( 'button', { type: 'button', disabled: busyNow, text: 'resend' === state.doing ? T.resending : T.resend, onclick: function () {
 						act( 'resend' );
 					} } ),
 				] ),
-				el( 'button', { type: 'button', class: 'kk-clear', disabled: busyNow, text: 'İmzalamaktan vazgeç', onclick: function () {
+				el( 'button', { type: 'button', class: 'kk-clear', disabled: busyNow, text: T.stopSigning, onclick: function () {
 					// eslint-disable-next-line no-alert
-					if ( window.confirm( 'İmzalamaktan vazgeçilsin mi? GİB\'deki taslaklar silinir.' ) ) {
+					if ( window.confirm( T.stopConfirm ) ) {
 						act( 'abort' );
 					}
 				} } ),

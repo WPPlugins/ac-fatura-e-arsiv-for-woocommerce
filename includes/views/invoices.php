@@ -36,20 +36,20 @@ $acfatura_plan    = $state['plan'];
 
 <?php if ( ! $acfatura_ready ) : ?>
 	<div class="acfatura-card acfatura-tone-green">
-		<h2><?php esc_html_e( 'Kurulum', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
-		<p><?php esc_html_e( 'Fatura kesmek şu an kapalı: aşağıdaki adımlar tamamlanınca açılır.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+		<h2><?php esc_html_e( 'Setup', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
+		<p><?php esc_html_e( 'Issuing invoices is off for now: it opens once the steps below are done.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 		<ol class="acfatura-steps">
 			<?php foreach ( $state['setup'] as $acfatura_step ) : ?>
 				<?php if ( ! empty( $acfatura_step['required'] ) ) : ?>
 					<li class="<?php echo ! empty( $acfatura_step['done'] ) ? 'done' : ''; ?>">
 						<strong><?php echo esc_html( $acfatura_step['title'] ); ?></strong>
-						<?php echo ! empty( $acfatura_step['done'] ) ? '<span class="acfatura-badge acfatura-signed">' . esc_html__( 'Tamam', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</span>' : ''; ?>
+						<?php echo ! empty( $acfatura_step['done'] ) ? '<span class="acfatura-badge acfatura-signed">' . esc_html__( 'Done', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</span>' : ''; ?>
 						<br><span class="description"><?php echo esc_html( $acfatura_step['text'] ); ?></span>
 					</li>
 				<?php endif; ?>
 			<?php endforeach; ?>
 		</ol>
-		<p><a class="button button-primary" href="<?php echo esc_url( ACFatura_Admin::url( 'settings' ) ); ?>"><?php esc_html_e( 'Ayarlara git', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a></p>
+		<p><a class="button button-primary" href="<?php echo esc_url( ACFatura_Admin::url( 'settings' ) ); ?>"><?php esc_html_e( 'Go to Settings', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a></p>
 	</div>
 <?php endif; ?>
 
@@ -59,25 +59,25 @@ $acfatura_plan    = $state['plan'];
 		<h2>
 			<?php
 			/* translators: %d: number of invoices */
-			echo esc_html( sprintf( _n( '%d fatura SMS kodu bekliyor', '%d fatura SMS kodu bekliyor', (int) $acfatura_pending['count'], 'ac-fatura-e-arsiv-for-woocommerce' ), (int) $acfatura_pending['count'] ) );
+			echo esc_html( sprintf( _n( '%d invoice is waiting for the SMS code', '%d invoices are waiting for the SMS code', (int) $acfatura_pending['count'], 'ac-fatura-e-arsiv-for-woocommerce' ), (int) $acfatura_pending['count'] ) );
 			?>
 		</h2>
 		<p>
 			<?php
 			/* translators: 1: masked phone number, 2: order numbers */
-			echo esc_html( sprintf( __( 'GİB, %1$s numaralı telefona bir kod gönderdi. Kodu girince %2$s için hazırlanan faturalar imzalanır ve geri alınamaz.', 'ac-fatura-e-arsiv-for-woocommerce' ), (string) $state['phoneMasked'], implode( ', ', (array) $acfatura_pending['orderNames'] ) ) );
+			echo esc_html( sprintf( __( 'GİB sent a code to the phone number %1$s. When you enter the code, the invoices prepared for %2$s are signed and this cannot be undone.', 'ac-fatura-e-arsiv-for-woocommerce' ), (string) $state['phoneMasked'], implode( ', ', (array) $acfatura_pending['orderNames'] ) ) );
 			?>
 		</p>
 		<?php ACFatura_Admin::form_open( 'sign-finish' ); ?>
 			<p>
-				<label for="acfatura-code"><strong><?php esc_html_e( 'SMS kodu', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong></label><br>
+				<label for="acfatura-code"><strong><?php esc_html_e( 'SMS code', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong></label><br>
 				<input type="text" id="acfatura-code" name="code" maxlength="8" autocomplete="one-time-code" required class="regular-text">
 			</p>
 			<p>
-				<button type="submit" class="button button-primary"><?php esc_html_e( 'İmzala', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+				<button type="submit" class="button button-primary"><?php esc_html_e( 'Sign', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
 				<?php
-				ACFatura_Admin::action_button( 'sign-resend', __( 'Kodu yeniden gönder', 'ac-fatura-e-arsiv-for-woocommerce' ) );
-				ACFatura_Admin::action_button( 'sign-abort', __( 'Vazgeç, taslakları sil', 'ac-fatura-e-arsiv-for-woocommerce' ), array(), 'button-link acfatura-danger', __( 'İmzalamaktan vazgeçilsin mi? GİB\'deki taslaklar silinir.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+				ACFatura_Admin::action_button( 'sign-resend', __( 'Resend the code', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+				ACFatura_Admin::action_button( 'sign-abort', __( 'Cancel, delete the drafts', 'ac-fatura-e-arsiv-for-woocommerce' ), array(), 'button-link acfatura-danger', __( 'Stop signing? The drafts at GİB will be deleted.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 				?>
 			</p>
 		</form>
@@ -87,22 +87,22 @@ $acfatura_plan    = $state['plan'];
 <p class="acfatura-usage">
 	<?php
 	/* translators: 1: plan name, 2: invoices used, 3: monthly limit */
-	echo esc_html( sprintf( __( 'Paketiniz %1$s: bu ay %2$d / %3$d fatura.', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_plan['label'], (int) $acfatura_plan['used'], (int) $acfatura_plan['limit'] ) );
+	echo esc_html( sprintf( __( 'Your plan is %1$s: %2$d / %3$d invoices this month.', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_plan['label'], (int) $acfatura_plan['used'], (int) $acfatura_plan['limit'] ) );
 	?>
 	<?php if ( (int) $acfatura_plan['remaining'] <= 3 ) : ?>
-		<a href="<?php echo esc_url( ACFatura_Admin::url( 'plan' ) ); ?>"><?php esc_html_e( 'Paketlere bak', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+		<a href="<?php echo esc_url( ACFatura_Admin::url( 'plan' ) ); ?>"><?php esc_html_e( 'See plans', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
 	<?php endif; ?>
 </p>
 
 <?php ACFatura_Admin::form_open( 'sign-start' ); ?>
 	<?php if ( $acfatura_ready && ! $acfatura_pending ) : ?>
 		<p>
-			<button type="submit" class="button button-primary"><?php esc_html_e( 'Seçilenleri kes ve SMS iste', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
-			<button type="button" class="button" id="acfatura-select-ready"><?php esc_html_e( 'İmzaya hazır olanları seç', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Issue selected and request SMS', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
+			<button type="button" class="button" id="acfatura-select-ready"><?php esc_html_e( 'Select those ready to sign', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button>
 			<span class="description">
 				<?php
 				/* translators: %d: maximum number of invoices in one signing */
-				echo esc_html( sprintf( __( 'Seçtiğiniz siparişlerin faturaları tek SMS koduyla birlikte imzalanır (bir seferde en fazla %d).', 'ac-fatura-e-arsiv-for-woocommerce' ), (int) $state['options']['maxBatch'] ) );
+				echo esc_html( sprintf( __( 'The invoices of the orders you select are signed together with a single SMS code (at most %d at a time).', 'ac-fatura-e-arsiv-for-woocommerce' ), (int) $state['options']['maxBatch'] ) );
 				?>
 			</span>
 		</p>
@@ -111,19 +111,19 @@ $acfatura_plan    = $state['plan'];
 	<table class="widefat striped acfatura-table acfatura-invoices">
 		<thead>
 			<tr>
-				<td class="check-column"><input type="checkbox" id="acfatura-all" aria-label="<?php esc_attr_e( 'Tümünü seç', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"></td>
-				<th><?php esc_html_e( 'Sipariş', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
-				<th><?php esc_html_e( 'Tarih', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
-				<th><?php esc_html_e( 'Müşteri', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
-				<th class="acfatura-num"><?php esc_html_e( 'Toplam', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
-				<th><?php esc_html_e( 'Sipariş durumu', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
-				<th><?php esc_html_e( 'Fatura', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
-				<th><?php esc_html_e( 'İşlem', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
+				<td class="check-column"><input type="checkbox" id="acfatura-all" aria-label="<?php esc_attr_e( 'Select all', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>"></td>
+				<th><?php esc_html_e( 'Order', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
+				<th><?php esc_html_e( 'Date', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
+				<th><?php esc_html_e( 'Customer', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
+				<th class="acfatura-num"><?php esc_html_e( 'Total', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
+				<th><?php esc_html_e( 'Order status', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
+				<th><?php esc_html_e( 'Invoice', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
+				<th><?php esc_html_e( 'Action', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
 			<?php if ( ! $acfatura_orders ) : ?>
-				<tr><td colspan="8"><?php esc_html_e( 'Henüz sipariş yok.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></td></tr>
+				<tr><td colspan="8"><?php esc_html_e( 'No orders yet.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></td></tr>
 			<?php endif; ?>
 			<?php foreach ( $acfatura_orders as $acfatura_order ) : ?>
 				<?php
@@ -138,7 +138,7 @@ $acfatura_plan    = $state['plan'];
 				<tr data-acfatura-href="<?php echo esc_url( $acfatura_view ); ?>">
 					<th class="check-column">
 						<?php if ( $acfatura_selectable ) : ?>
-							<input type="checkbox" name="order_ids[]" value="<?php echo esc_attr( $acfatura_order->get_id() ); ?>" aria-label="<?php /* translators: %s: order number */ echo esc_attr( sprintf( __( '#%s siparişini seç', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_order->get_order_number() ) ); ?>" data-status="<?php echo esc_attr( $acfatura_status ); ?>">
+							<input type="checkbox" name="order_ids[]" value="<?php echo esc_attr( $acfatura_order->get_id() ); ?>" aria-label="<?php /* translators: %s: order number */ echo esc_attr( sprintf( __( 'Select order #%s', 'ac-fatura-e-arsiv-for-woocommerce' ), $acfatura_order->get_order_number() ) ); ?>" data-status="<?php echo esc_attr( $acfatura_status ); ?>">
 						<?php endif; ?>
 					</th>
 					<td><a href="<?php echo esc_url( $acfatura_view ); ?>"><strong>#<?php echo esc_html( $acfatura_order->get_order_number() ); ?></strong></a></td>
@@ -149,9 +149,9 @@ $acfatura_plan    = $state['plan'];
 					<td><?php echo wp_kses_post( ACFatura_Orders::badge( $acfatura_order ) ); ?></td>
 					<td>
 						<a class="button button-small" href="<?php echo esc_url( $acfatura_view ); ?>">
-							<?php echo in_array( $acfatura_status, array( '', 'ready', 'cancelled' ), true ) ? esc_html__( 'Faturayı kes', 'ac-fatura-e-arsiv-for-woocommerce' ) : esc_html__( 'Faturayı aç', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>
+							<?php echo in_array( $acfatura_status, array( '', 'ready', 'cancelled' ), true ) ? esc_html__( 'Issue invoice', 'ac-fatura-e-arsiv-for-woocommerce' ) : esc_html__( 'Open invoice', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>
 						</a>
-						<a class="button button-small" href="<?php echo esc_url( $acfatura_order->get_edit_order_url() ); ?>"><?php esc_html_e( 'Siparişe git', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+						<a class="button button-small" href="<?php echo esc_url( $acfatura_order->get_edit_order_url() ); ?>"><?php esc_html_e( 'Go to order', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
 					</td>
 				</tr>
 			<?php endforeach; ?>

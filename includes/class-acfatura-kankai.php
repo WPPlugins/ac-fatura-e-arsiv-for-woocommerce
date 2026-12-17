@@ -61,6 +61,54 @@ class ACFatura_Kankai {
 					'/app/help'     => ACFatura_Admin::url( 'help' ),
 					'order'         => ACFatura_Admin::url( 'order', array( 'order_id' => '__ID__' ) ),
 				),
+				'i18n'  => array(
+					'codeInChat'   => __( 'Do not type the SMS code here; I must not see it. Enter the code yourself in the "SMS code" field on the signing card.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'note'         => __( 'KankAI does not sign invoices itself: it prepares the signing card, you request the SMS and you enter the code in the field on the card. It sees no customer data and the chat is not saved. 30 messages a day.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'invoices'     => __( 'Invoices', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'settings'     => __( 'Settings', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'plans'        => __( 'Plans', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'help'         => __( 'Help', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'unreachable'  => __( 'The AC Fatura service could not be reached. Try again a little later.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'openBot'      => __( 'Open KankAI: your invoice assistant', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'botTitle'     => __( 'KankAI: your invoice assistant. Press and hold to drag it elsewhere.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'placeholder'  => __( 'Write about your invoices', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'messageLabel' => __( 'Message to KankAI', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'send'         => __( 'Send', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'assistant'    => __( 'Your invoice assistant', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'close'        => __( 'Close', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'off'          => __( 'KankAI is off at the moment.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'hello'        => __( 'Hello! Ask about your invoices or tell me which ones you want to sign.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'openOrder'    => __( 'Open order', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'thinking'     => __( 'KankAI is thinking…', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'limitReached' => __( 'Today\'s messages are used up', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					/* translators: %d: a number */
+					'leftToday'    => __( 'Left today: %d.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'clearChat'    => __( 'Delete chat', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'noAnswer'     => __( 'I could not answer just now.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'signCard'     => __( 'Signing card', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'sign'         => __( 'Sign', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'waitingCode'  => __( 'Waiting for the SMS code', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					/* translators: %d: a number */
+					'invoiceCount' => __( '%d invoices', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					/* translators: %d: a number */
+					'showMore'     => __( 'Show %d more orders', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					/* translators: %d: a number */
+					'moreReady'    => __( '%d more orders are ready; this is the most that can be signed at once.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'requesting'   => __( 'Requesting…', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'requestSms'   => __( 'Request SMS', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'cancel'       => __( 'Cancel', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'expired'      => __( 'The card has expired. Ask KankAI again.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'cardFoot'     => __( 'When you press Request SMS, drafts are created at GİB and a code comes to your phone. The card is valid for 15 minutes.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'signing'      => __( 'Signing…', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'smsCode'      => __( 'SMS code', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					/* translators: %s: masked phone number */
+					'sentTo'       => __( '(GİB sent it to %s)', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'codeFoot'     => __( 'When you enter the code the invoices are signed and this cannot be undone. Enter the code only in this field; KankAI does not see it.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'resending'    => __( 'Sending…', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'resend'       => __( 'Resend the code', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'stopSigning'  => __( 'Stop signing', 'ac-fatura-e-arsiv-for-woocommerce' ),
+					'stopConfirm'  => __( 'Stop signing? The drafts at GİB will be deleted.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+				),
 				'img'   => array(
 					'idle'      => $img( 'F1-anim.webp' ),
 					'idleStill' => $img( 'F1.webp' ),
@@ -123,7 +171,7 @@ class ACFatura_Kankai {
 	public static function ajax() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! current_user_can( ACFatura_Admin::CAP ) ) {
-			wp_send_json( array( 'ok' => false, 'message' => __( 'Bu işlem için yetkiniz yok.', 'ac-fatura-e-arsiv-for-woocommerce' ) ), 403 );
+			wp_send_json( array( 'ok' => false, 'message' => __( 'You are not allowed to do this.', 'ac-fatura-e-arsiv-for-woocommerce' ) ), 403 );
 		}
 		$in = self::input();
 		$op = isset( $in['op'] ) ? sanitize_key( $in['op'] ) : '';
@@ -203,14 +251,14 @@ class ACFatura_Kankai {
 				$answer = ACFatura_Api::call( array( 'action' => 'sign-abort' ), 90 );
 				ACFatura_Orders::queue_emails( $answer );
 				if ( ! empty( $answer['missing'] ) ) {
-					$answer['message'] .= ' ' . __( 'Onay kutusu Faturalar sayfasında, "Vazgeç, taslakları sil"e basınca çıkar.', 'ac-fatura-e-arsiv-for-woocommerce' );
+					$answer['message'] .= ' ' . __( 'The confirmation box appears on the Invoices page when you press "Cancel, delete the drafts".', 'ac-fatura-e-arsiv-for-woocommerce' );
 				}
 				self::keep( $answer );
 				$answer['done'] = ! empty( $answer['ok'] );
 				wp_send_json( $answer );
 				break;
 		}
-		wp_send_json( array( 'ok' => false, 'message' => __( 'Bilinmeyen işlem.', 'ac-fatura-e-arsiv-for-woocommerce' ) ), 400 );
+		wp_send_json( array( 'ok' => false, 'message' => __( 'Unknown action.', 'ac-fatura-e-arsiv-for-woocommerce' ) ), 400 );
 	}
 
 	/**

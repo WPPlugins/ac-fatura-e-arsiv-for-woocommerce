@@ -8,37 +8,37 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="acfatura-card acfatura-hero">
-	<h2><?php esc_html_e( 'Siparişlerinizi kendi GİB e-Arşiv hesabınızdan faturalayın', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
-	<p><?php esc_html_e( 'Entegratör ve kontör yok: faturalar sizin GİB e-Arşiv Portal hesabınızdan, sizin adınıza kesilir ve GİB\'in SMS koduyla imzalanır. Ayda 10 fatura ücretsizdir; bütün özellikler ücretsiz pakette de açıktır.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+	<h2><?php esc_html_e( 'Invoice your orders from your own GİB e-Arşiv account', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
+	<p><?php esc_html_e( 'No integrator and no credits: invoices are issued from your own GİB e-Arşiv Portal account, in your name, and signed with GİB\'s SMS code. 10 invoices a month are free; every feature is open on the free plan too.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 </div>
 
 <div class="acfatura-card">
-	<h2><?php esc_html_e( 'Başlamadan önce: hangi veri nereye gider?', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
-	<p><?php esc_html_e( 'Bu eklenti fatura kesmek için AC Fatura servisini (AC Studio, sunucular Avrupa Birliği\'nde) kullanır. Siz aşağıda onay verene kadar sitenizden hiçbir veri gönderilmez.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+	<h2><?php esc_html_e( 'Before you start: which data goes where?', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></h2>
+	<p><?php esc_html_e( 'To issue invoices this plugin uses the AC Fatura service (AC Studio, servers in the European Union). No data is sent from your site until you give your consent below.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	<ul class="acfatura-list">
-		<li><strong><?php esc_html_e( 'GİB kullanıcı kodunuz ve şifreniz:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'faturayı sizin adınıza GİB e-Arşiv Portal\'da kesebilmek için servise gönderilir ve orada şifrelenerek saklanır. WordPress\'te saklanmaz.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
-		<li><strong><?php esc_html_e( 'Sipariş bilgileri:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'bir faturayı önizlediğinizde, kestiğinizde ya da e-postayla gönderdiğinizde o siparişin numarası ve tarihi, alıcı adı, adresi, telefonu, e-postası, varsa vergi/TC kimlik numarası, ürünleri, tutarları, ödeme ve kargo bilgileri servise gönderilir. Servis bunları fatura için kullanır ve saklamaz; sipariş numarasını, fatura numarasını, ETTN\'yi, tutarı, imza tarihini, durumu ve imzalayan GİB hesabının kodunu tutar.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
-		<li><strong><?php esc_html_e( 'Site adresiniz ve yönetici e-postanız:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'sitenizi tanımak ve paketinizle ilgili bildirimler için kaydedilir.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
-		<li><strong><?php esc_html_e( 'Fatura e-postası:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'müşteriye giden fatura e-postası servis üzerinden (Resend aracılığıyla) gönderilir.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
-		<li><strong><?php esc_html_e( 'Sipariş tamamlanınca ya da ödenince:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'faturanın imza sırasına girmesi için yalnızca sipariş numarası gönderilir.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
-		<li><strong><?php esc_html_e( 'Günde bir kez:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'paketinizin bitişini zamanında haber verebilmek için servisten sitenizin paket bilgisi istenir. AC Fatura ekranlarını açtığınızda da bağlantı, paket ve fatura durumları istenir (listede görünen siparişlerin yalnızca kayıt numarası gider).', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
-		<li><strong><?php esc_html_e( 'KankAI\'ye yazdığınızda:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'mesajınız, son birkaç mesaj ve son 30 siparişinizin numarası, tarihi, durumu ve tutarı gönderilir; alıcının adı, adresi, e-postası, telefonu ve kimlik numarası gönderilmez. Yanıt Google Cloud Vertex AI (Avrupa Birliği) ile üretilir. SMS kodu KankAI\'ye hiç gitmez. KankAI Ayarlar\'dan kapatılabilir.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
-		<li><strong><?php esc_html_e( 'Paket satın aldığınızda ya da Yardım formunu kullandığınızda:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'size keseceğimiz faturanın bilgileri ya da mesajınız ve cevap adresiniz gönderilir. Kartla ödemede ödeme PayTR\'ın güvenli sayfasında yapılır; PayTR\'a bu bilgiler ve IP adresiniz iletilir, kart bilgileriniz bize ulaşmaz.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
-		<li><strong><?php esc_html_e( 'Ayrılmak isterseniz:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Ayarlar\'daki "Bu sitenin bağlantısını kaldır ve verileri sil" ya da eklentiyi silmek, servisteki GİB şifrenizi ve ayarlarınızı siler.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'Your GİB user code and password:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'are sent to the service so that invoices can be issued in your name on the GİB e-Arşiv Portal, and are stored there encrypted. They are not stored in WordPress.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'Order details:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'when you preview, issue or e-mail an invoice, that order\'s number and date, the buyer\'s name, address, phone, e-mail, tax/TR identity number if any, items, amounts, payment and shipping details are sent to the service. The service uses them for the invoice and does not store them; it keeps the order number, invoice number, ETTN, amount, signing date, status and the code of the signing GİB account.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'Your site address and administrator e-mail:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'are recorded to recognise your site and for notices about your plan.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'Invoice e-mail:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'the invoice e-mail to the customer is sent through the service (via Resend).', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'When an order is completed or paid:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'only the order number is sent, so that its invoice joins the signing queue.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'Once a day:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'your site\'s plan details are requested from the service so that you can be told in time when your plan ends. When you open the AC Fatura screens, connection, plan and invoice statuses are requested too (only the ID of the orders shown in the list is sent).', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'When you write to KankAI™:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'your message, the last few messages and the number, date, status and amount of your last 30 orders are sent; the buyer\'s name, address, e-mail, phone and identity number are not. The reply is generated with Google Cloud Vertex AI (European Union). The SMS code never goes to KankAI. KankAI can be turned off in Settings.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'When you buy a plan or use the Help form:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( 'the details for the invoice we issue to you, or your message and reply address, are sent. Card payments are made on PayTR\'s secure page; these details and your IP address are passed to PayTR, and your card details never reach us.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
+		<li><strong><?php esc_html_e( 'If you want to leave:', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></strong> <?php esc_html_e( '"Disconnect this site and delete its data" in Settings, or deleting the plugin, deletes your GİB password and settings on the service.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></li>
 	</ul>
 	<p>
-		<a href="https://alpercengiz.com/acfatura/privacy/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Gizlilik politikası', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a> ·
-		<a href="https://alpercengiz.com/acfatura/terms/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Kullanım koşulları', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a> ·
-		<a href="https://alpercengiz.com/acfatura/dpa/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Veri işleme sözleşmesi', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
+		<a href="https://alpercengiz.com/acfatura/privacy/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy policy', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a> ·
+		<a href="https://alpercengiz.com/acfatura/terms/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms of use', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a> ·
+		<a href="https://alpercengiz.com/acfatura/dpa/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Data processing agreement', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></a>
 	</p>
 	<?php ACFatura_Admin::form_open( 'register', 'settings' ); ?>
 		<p>
 			<label>
 				<input type="checkbox" name="consent" value="1" required>
-				<?php esc_html_e( 'Yukarıdaki verilerin fatura kesmek amacıyla AC Fatura servisine gönderilmesini onaylıyorum.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>
+				<?php esc_html_e( 'I agree that the data above is sent to the AC Fatura service for issuing invoices.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?>
 			</label>
 		</p>
-		<p><button type="submit" class="button button-primary button-hero"><?php esc_html_e( 'Onayla ve bağlan', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button></p>
-		<p class="description"><?php esc_html_e( 'Bağlantı sırasında servis, isteğin gerçekten bu siteden geldiğini doğrulamak için sitenizin REST API\'sine bir kez erişir. Siteniz internetten erişilebilir olmalıdır.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
+		<p><button type="submit" class="button button-primary button-hero"><?php esc_html_e( 'Agree and connect', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></button></p>
+		<p class="description"><?php esc_html_e( 'While connecting, the service accesses your site\'s REST API once to verify that the request really comes from this site. Your site must be reachable from the internet.', 'ac-fatura-e-arsiv-for-woocommerce' ); ?></p>
 	</form>
 </div>

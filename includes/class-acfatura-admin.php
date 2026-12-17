@@ -56,7 +56,7 @@ class ACFatura_Admin {
 	}
 
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Faturalar', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Invoices', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a>' );
 		return $links;
 	}
 
@@ -268,7 +268,7 @@ class ACFatura_Admin {
 				. '<input type="hidden" name="action" value="acfatura"><input type="hidden" name="do" value="sign-abort">'
 				. '<input type="hidden" name="back" value="' . ( $order_id ? 'order' : 'invoices' ) . '">' . ( $order_id ? '<input type="hidden" name="order_id" value="' . esc_attr( $order_id ) . '">' : '' ) . '</form>';
 			echo '<p><label><input type="checkbox" name="missing" value="1" form="' . esc_attr( $id ) . '" required> ' . esc_html( $flash['consent'] ) . '</label></p>';
-			echo '<p><button type="submit" class="button" form="' . esc_attr( $id ) . '">' . esc_html__( 'Yine de vazgeç', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</button></p>';
+			echo '<p><button type="submit" class="button" form="' . esc_attr( $id ) . '">' . esc_html__( 'Cancel anyway', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</button></p>';
 		}
 	}
 
@@ -316,15 +316,15 @@ class ACFatura_Admin {
 		}
 		$date = wp_date( get_option( 'date_format' ), strtotime( $plan['until'] ) );
 		/* translators: 1: plan name, 2: date */
-		$text = $left > 0 ? __( 'AC Fatura: %1$s paketinizin süresi %2$s tarihinde doluyor.', 'ac-fatura-e-arsiv-for-woocommerce' ) : __( 'AC Fatura: %1$s paketinizin süresi %2$s tarihinde doldu; kısa bir ek sürenin ardından Ücretsiz pakete dönülecek.', 'ac-fatura-e-arsiv-for-woocommerce' );
-		echo '<div class="notice notice-warning"><p>' . esc_html( sprintf( $text, $plan['label'], $date ) ) . ' <a href="' . esc_url( self::url( 'plan' ) ) . '">' . esc_html__( 'Paketi yenile', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a></p></div>';
+		$text = $left > 0 ? __( 'AC Fatura: your %1$s plan expires on %2$s.', 'ac-fatura-e-arsiv-for-woocommerce' ) : __( 'AC Fatura: your %1$s plan expired on %2$s; after a short grace period the site will return to the Free plan.', 'ac-fatura-e-arsiv-for-woocommerce' );
+		echo '<div class="notice notice-warning"><p>' . esc_html( sprintf( $text, $plan['label'], $date ) ) . ' <a href="' . esc_url( self::url( 'plan' ) ) . '">' . esc_html__( 'Renew plan', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a></p></div>';
 	}
 
 	// ------------------------------------------------------------------ screens
 
 	public static function page() {
 		if ( ! current_user_can( self::CAP ) ) {
-			wp_die( esc_html__( 'Bu sayfayı görme yetkiniz yok.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+			wp_die( esc_html__( 'You are not allowed to view this page.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only navigation.
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'invoices';
@@ -372,13 +372,13 @@ class ACFatura_Admin {
 		}
 
 		$tabs = array(
-			'invoices' => __( 'Faturalar', 'ac-fatura-e-arsiv-for-woocommerce' ),
-			'settings' => __( 'Ayarlar', 'ac-fatura-e-arsiv-for-woocommerce' ),
-			'plan'     => __( 'Paketler', 'ac-fatura-e-arsiv-for-woocommerce' ),
-			'help'     => __( 'Yardım', 'ac-fatura-e-arsiv-for-woocommerce' ),
+			'invoices' => __( 'Invoices', 'ac-fatura-e-arsiv-for-woocommerce' ),
+			'settings' => __( 'Settings', 'ac-fatura-e-arsiv-for-woocommerce' ),
+			'plan'     => __( 'Plans', 'ac-fatura-e-arsiv-for-woocommerce' ),
+			'help'     => __( 'Help', 'ac-fatura-e-arsiv-for-woocommerce' ),
 		);
 		// The same four sections as the Shopify app's menu, drawn as its pill tabs.
-		echo '<nav class="acfatura-tabs" aria-label="' . esc_attr__( 'AC Fatura bölümleri', 'ac-fatura-e-arsiv-for-woocommerce' ) . '">';
+		echo '<nav class="acfatura-tabs" aria-label="' . esc_attr__( 'AC Fatura sections', 'ac-fatura-e-arsiv-for-woocommerce' ) . '">';
 		foreach ( $tabs as $key => $label ) {
 			$active = $key === $tab || ( 'order' === $tab && 'invoices' === $key );
 			echo '<a class="acfatura-tab" href="' . esc_url( self::url( $key ) ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
@@ -387,14 +387,14 @@ class ACFatura_Admin {
 
 		if ( ! empty( $state['demo'] ) ) {
 			/* translators: %s: the demo SMS code */
-			echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__( 'Demo modu', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</strong> ' . esc_html( sprintf( __( 'Bu site demo hesabına bağlı: hiçbir fatura GİB\'e gönderilmez ve SMS gelmez. SMS kodu istendiğinde %s yazın.', 'ac-fatura-e-arsiv-for-woocommerce' ), $state['demo'] ) ) . '</p></div>';
+			echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__( 'Demo mode', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</strong> ' . esc_html( sprintf( __( 'This site is connected to the demo account: no invoice is sent to GİB and no SMS arrives. When an SMS code is asked for, enter %s.', 'ac-fatura-e-arsiv-for-woocommerce' ), $state['demo'] ) ) . '</p></div>';
 		}
 		if ( ! empty( $state['broken'] ) ) {
-			echo '<div class="notice notice-error inline"><p><strong>' . esc_html__( 'GİB bağlantısı durdu.', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</strong> ' . esc_html( 'settings' === $tab ? __( 'GİB son girişi kabul etmedi. Önce "Yeniden dene"ye basın; olmazsa aşağıdan aynı şifreyle yeniden bağlanın, şifreniz değiştiyse yenisini girin. Bağlantı düzelene kadar fatura kesilemez.', 'ac-fatura-e-arsiv-for-woocommerce' ) : __( 'GİB son girişi kabul etmedi. Önce "Yeniden dene"ye basın; olmazsa Ayarlar\'dan aynı şifreyle yeniden bağlanın, şifreniz değiştiyse yenisini girin. Bağlantı düzelene kadar fatura kesilemez.', 'ac-fatura-e-arsiv-for-woocommerce' ) ) . '</p><p>';
+			echo '<div class="notice notice-error inline"><p><strong>' . esc_html__( 'The GİB connection has stopped.', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</strong> ' . esc_html( 'settings' === $tab ? __( 'GİB did not accept the last login. First press "Retry"; if that does not help, reconnect below with the same password, or enter the new one if your password has changed. No invoice can be issued until the connection works again.', 'ac-fatura-e-arsiv-for-woocommerce' ) : __( 'GİB did not accept the last login. First press "Retry"; if that does not help, reconnect in Settings with the same password, or enter the new one if your password has changed. No invoice can be issued until the connection works again.', 'ac-fatura-e-arsiv-for-woocommerce' ) ) . '</p><p>';
 			// One login with the saved password, asked for by the merchant (the service counts it and keeps the portal lock).
-			self::action_button( 'gib-retry', __( 'Yeniden dene', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'order' === $tab ? 'invoices' : $tab ) );
+			self::action_button( 'gib-retry', __( 'Retry', 'ac-fatura-e-arsiv-for-woocommerce' ), array( 'back' => 'order' === $tab ? 'invoices' : $tab ) );
 			if ( 'settings' !== $tab ) {
-				echo '<a class="button" href="' . esc_url( self::url( 'settings' ) ) . '">' . esc_html__( 'Ayarlar', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a>';
+				echo '<a class="button" href="' . esc_url( self::url( 'settings' ) ) . '">' . esc_html__( 'Settings', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a>';
 			}
 			echo '</p></div>';
 		}
@@ -444,14 +444,14 @@ class ACFatura_Admin {
 
 	public static function handle() {
 		if ( ! current_user_can( self::CAP ) ) {
-			wp_die( esc_html__( 'Bu işlem için yetkiniz yok.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 		}
 		$do = sanitize_key( self::field( 'do' ) );
 		// Each action has its own nonce and is posted; only showing an invoice document is a plain link.
 		check_admin_referer( 'acfatura_' . $do );
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 		if ( 'document' !== $do && 'post' !== $method ) {
-			wp_die( esc_html__( 'Bu işlem bağlantıyla yapılamaz; sayfadaki düğmeyi kullanın.', 'ac-fatura-e-arsiv-for-woocommerce' ), '', array( 'response' => 405 ) );
+			wp_die( esc_html__( 'This cannot be done through a link; use the button on the page.', 'ac-fatura-e-arsiv-for-woocommerce' ), '', array( 'response' => 405 ) );
 		}
 		self::$doing = $do;
 		$back     = sanitize_key( self::field( 'back' ) );
@@ -461,11 +461,11 @@ class ACFatura_Admin {
 		switch ( $do ) {
 			case 'register':
 				if ( '1' !== self::field( 'consent' ) ) {
-					self::flash( false, __( 'Devam etmek için veri aktarımını onaylamanız gerekir.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+					self::flash( false, __( 'To continue you need to approve the data transfer.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 					break;
 				}
 				$answer = ACFatura_Api::register();
-				$note   = ! empty( $answer['notice'] ) ? sanitize_text_field( $answer['notice'] ) : __( 'Siteniz AC Fatura\'ya bağlandı. Şimdi GİB hesabınızı bağlayın.', 'ac-fatura-e-arsiv-for-woocommerce' );
+				$note   = ! empty( $answer['notice'] ) ? sanitize_text_field( $answer['notice'] ) : __( 'Your site is connected to AC Fatura. Now connect your GİB account.', 'ac-fatura-e-arsiv-for-woocommerce' );
 				self::flash( ! empty( $answer['ok'] ), ! empty( $answer['ok'] ) ? $note : ( isset( $answer['message'] ) ? $answer['message'] : '' ) );
 				$redirect = self::url( ! empty( $answer['ok'] ) ? 'settings' : 'invoices' );
 				break;
@@ -561,7 +561,7 @@ class ACFatura_Admin {
 					);
 				}
 				if ( empty( $items ) ) {
-					self::flash( false, __( 'Önce listeden sipariş seçin.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+					self::flash( false, __( 'First select orders from the list.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 					break;
 				}
 				self::flash_answer( ACFatura_Api::call( array( 'action' => 'sign-start', 'items' => $items ), 120 ) );
@@ -672,9 +672,9 @@ class ACFatura_Admin {
 				if ( ! empty( $answer['ok'] ) || ! empty( $answer['otherSite'] ) || ! ACFatura_Api::registered() ) {
 					delete_option( 'acfatura_api_key' );
 					delete_option( 'acfatura_plan' );
-					self::flash( true, ! empty( $answer['ok'] ) || ! empty( $answer['otherSite'] ) ? $answer['message'] : __( 'Bu sitenin AC Fatura bağlantısı kaldırıldı.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+					self::flash( true, ! empty( $answer['ok'] ) || ! empty( $answer['otherSite'] ) ? $answer['message'] : __( 'This site\'s AC Fatura connection has been removed.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 				} else {
-					self::flash( false, __( 'Servise ulaşılamadığı için veriler silinemedi ve bağlantı kaldırılmadı. Biraz sonra yeniden deneyin.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+					self::flash( false, __( 'The service could not be reached, so the data was not deleted and the connection was not removed. Please try again a little later.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 				}
 				break;
 		}
@@ -702,13 +702,13 @@ class ACFatura_Admin {
 	 */
 	private static function send_file( $answer, $format ) {
 		if ( empty( $answer['ok'] ) || empty( $answer['base64'] ) ) {
-			self::flash( false, isset( $answer['message'] ) ? $answer['message'] : __( 'Belge alınamadı.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+			self::flash( false, isset( $answer['message'] ) ? $answer['message'] : __( 'The document could not be retrieved.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 			return;
 		}
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- file content from the service.
 		$bytes = base64_decode( $answer['base64'], true );
 		if ( false === $bytes ) {
-			self::flash( false, __( 'Belge okunamadı.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
+			self::flash( false, __( 'The document could not be read.', 'ac-fatura-e-arsiv-for-woocommerce' ) );
 			return;
 		}
 		$mimes    = array( 'html' => 'text/html; charset=utf-8', 'pdf' => 'application/pdf', 'zip' => 'application/zip' );

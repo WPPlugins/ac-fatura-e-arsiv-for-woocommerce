@@ -51,14 +51,14 @@ class ACFatura_Api {
 		if ( is_wp_error( $response ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( 'AC Fatura servisine ulaşılamadı. Lütfen biraz sonra yeniden deneyin.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+				'message' => __( 'The AC Fatura service could not be reached. Please try again a little later.', 'ac-fatura-e-arsiv-for-woocommerce' ),
 			);
 		}
 		$data = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( ! is_array( $data ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( 'AC Fatura servisi beklenmeyen bir yanıt verdi.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+				'message' => __( 'The AC Fatura service gave an unexpected response.', 'ac-fatura-e-arsiv-for-woocommerce' ),
 			);
 		}
 		// The key is no longer valid (site registered again elsewhere, or removed): ask to connect again.
@@ -79,7 +79,7 @@ class ACFatura_Api {
 		if ( '' === $key ) {
 			return array(
 				'ok'      => false,
-				'message' => __( 'Önce AC Fatura bağlantısını kurun.', 'ac-fatura-e-arsiv-for-woocommerce' ),
+				'message' => __( 'First set up the AC Fatura connection.', 'ac-fatura-e-arsiv-for-woocommerce' ),
 			);
 		}
 		return self::post( '/woo/api', $body, $key, $timeout );

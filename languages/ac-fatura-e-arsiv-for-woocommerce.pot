@@ -1,0 +1,1836 @@
+# Copyright (C) 2026 AC Studio
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AC Fatura 1.4.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ac-fatura-e-arsiv-for-woocommerce\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ac-fatura-e-arsiv-for-woocommerce\n"
+#. Plugin Name of the plugin
+#: ac-fatura-e-arsiv-for-woocommerce.php
+msgid "AC Fatura – Yapay Zekâ Destekli e-Arşiv Fatura for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: ac-fatura-e-arsiv-for-woocommerce.php
+msgid "For merchants in Türkiye: issue GİB e-Arşiv invoices for your WooCommerce orders from your own GİB e-Arşiv Portal account, signed with GİB's SMS code. KankAI™, the AI assistant, lines up the invoices ready to sign. No integrator, no credits. 10 invoices a month free."
+msgstr ""
+
+#: ac-fatura-e-arsiv-for-woocommerce.php:57
+msgid "AC Fatura does not work without WooCommerce being active."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:59 includes/class-acfatura-admin.php:375 includes/class-acfatura-kankai.php
+msgid "Invoices"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:271
+msgid "Cancel anyway"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:319
+#, php-format
+msgid "AC Fatura: your %1$s plan expires on %2$s."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:319
+#, php-format
+msgid "AC Fatura: your %1$s plan expired on %2$s; after a short grace period the site will return to the Free plan."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:320
+msgid "Renew plan"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:327
+msgid "You are not allowed to view this page."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:376 includes/class-acfatura-admin.php:397 includes/class-acfatura-kankai.php
+msgid "Settings"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:377 includes/class-acfatura-kankai.php
+msgid "Plans"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:378 includes/class-acfatura-kankai.php
+msgid "Help"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:381
+msgid "AC Fatura sections"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:390
+msgid "Demo mode"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:390
+#, php-format
+msgid "This site is connected to the demo account: no invoice is sent to GİB and no SMS arrives. When an SMS code is asked for, enter %s."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:393
+msgid "The GİB connection has stopped."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:393
+msgid "GİB did not accept the last login. First press \"Retry\"; if that does not help, reconnect below with the same password, or enter the new one if your password has changed. No invoice can be issued until the connection works again."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:393
+msgid "GİB did not accept the last login. First press \"Retry\"; if that does not help, reconnect in Settings with the same password, or enter the new one if your password has changed. No invoice can be issued until the connection works again."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:395
+msgid "Retry"
+msgstr ""
+
+#: includes/class-acfatura-admin.php:447 includes/class-acfatura-kankai.php:126
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:454
+msgid "This cannot be done through a link; use the button on the page."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:464
+msgid "To continue you need to approve the data transfer."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:468
+msgid "Your site is connected to AC Fatura. Now connect your GİB account."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:564
+msgid "First select orders from the list."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:675
+msgid "This site's AC Fatura connection has been removed."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:677
+msgid "The service could not be reached, so the data was not deleted and the connection was not removed. Please try again a little later."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:705
+msgid "The document could not be retrieved."
+msgstr ""
+
+#: includes/class-acfatura-admin.php:711
+msgid "The document could not be read."
+msgstr ""
+
+#: includes/class-acfatura-api.php:54
+msgid "The AC Fatura service could not be reached. Please try again a little later."
+msgstr ""
+
+#: includes/class-acfatura-api.php:61
+msgid "The AC Fatura service gave an unexpected response."
+msgstr ""
+
+#: includes/class-acfatura-api.php:82
+msgid "First set up the AC Fatura connection."
+msgstr ""
+
+#: includes/class-acfatura-kankai.php:206
+msgid "The confirmation box appears on the Invoices page when you press \"Cancel, delete the drafts\"."
+msgstr ""
+
+#: includes/class-acfatura-kankai.php:213
+msgid "Unknown action."
+msgstr ""
+
+#: includes/class-acfatura-orders.php:169 includes/class-acfatura-orders.php:173 includes/views/invoices.php:120
+msgid "Invoice"
+msgstr ""
+
+#: includes/class-acfatura-orders.php:202
+msgid "Not issued"
+msgstr ""
+
+#: includes/views/consent.php:11
+msgid "Invoice your orders from your own GİB e-Arşiv account"
+msgstr ""
+
+#: includes/views/consent.php:12
+msgid "No integrator and no credits: invoices are issued from your own GİB e-Arşiv Portal account, in your name, and signed with GİB's SMS code. 10 invoices a month are free; every feature is open on the free plan too."
+msgstr ""
+
+#: includes/views/consent.php:16
+msgid "Before you start: which data goes where?"
+msgstr ""
+
+#: includes/views/consent.php:17
+msgid "To issue invoices this plugin uses the AC Fatura service (AC Studio, servers in the European Union). No data is sent from your site until you give your consent below."
+msgstr ""
+
+#: includes/views/consent.php:19
+msgid "Your GİB user code and password:"
+msgstr ""
+
+#: includes/views/consent.php:19
+msgid "are sent to the service so that invoices can be issued in your name on the GİB e-Arşiv Portal, and are stored there encrypted. They are not stored in WordPress."
+msgstr ""
+
+#: includes/views/consent.php:20
+msgid "Order details:"
+msgstr ""
+
+#: includes/views/consent.php:20
+msgid "when you preview, issue or e-mail an invoice, that order's number and date, the buyer's name, address, phone, e-mail, tax/TR identity number if any, items, amounts, payment and shipping details are sent to the service. The service uses them for the invoice and does not store them; it keeps the order number, invoice number, ETTN, amount, signing date, status and the code of the signing GİB account."
+msgstr ""
+
+#: includes/views/consent.php:21
+msgid "Your site address and administrator e-mail:"
+msgstr ""
+
+#: includes/views/consent.php:21
+msgid "are recorded to recognise your site and for notices about your plan."
+msgstr ""
+
+#: includes/views/consent.php:22
+msgid "Invoice e-mail:"
+msgstr ""
+
+#: includes/views/consent.php:22
+msgid "the invoice e-mail to the customer is sent through the service (via Resend)."
+msgstr ""
+
+#: includes/views/consent.php:23
+msgid "When an order is completed or paid:"
+msgstr ""
+
+#: includes/views/consent.php:23
+msgid "only the order number is sent, so that its invoice joins the signing queue."
+msgstr ""
+
+#: includes/views/consent.php:24
+msgid "Once a day:"
+msgstr ""
+
+#: includes/views/consent.php:24
+msgid "your site's plan details are requested from the service so that you can be told in time when your plan ends. When you open the AC Fatura screens, connection, plan and invoice statuses are requested too (only the ID of the orders shown in the list is sent)."
+msgstr ""
+
+#: includes/views/consent.php:25
+msgid "When you write to KankAI™:"
+msgstr ""
+
+#: includes/views/consent.php:25
+msgid "your message, the last few messages and the number, date, status and amount of your last 30 orders are sent; the buyer's name, address, e-mail, phone and identity number are not. The reply is generated with Google Cloud Vertex AI (European Union). The SMS code never goes to KankAI. KankAI can be turned off in Settings."
+msgstr ""
+
+#: includes/views/consent.php:26
+msgid "When you buy a plan or use the Help form:"
+msgstr ""
+
+#: includes/views/consent.php:26
+msgid "the details for the invoice we issue to you, or your message and reply address, are sent. Card payments are made on PayTR's secure page; these details and your IP address are passed to PayTR, and your card details never reach us."
+msgstr ""
+
+#: includes/views/consent.php:27
+msgid "If you want to leave:"
+msgstr ""
+
+#: includes/views/consent.php:27
+msgid "\"Disconnect this site and delete its data\" in Settings, or deleting the plugin, deletes your GİB password and settings on the service."
+msgstr ""
+
+#: includes/views/consent.php:30 includes/views/help.php:171
+msgid "Privacy policy"
+msgstr ""
+
+#: includes/views/consent.php:31 includes/views/help.php:172
+msgid "Terms of use"
+msgstr ""
+
+#: includes/views/consent.php:32 includes/views/help.php:173
+msgid "Data processing agreement"
+msgstr ""
+
+#: includes/views/consent.php:38
+msgid "I agree that the data above is sent to the AC Fatura service for issuing invoices."
+msgstr ""
+
+#: includes/views/consent.php:41
+msgid "Agree and connect"
+msgstr ""
+
+#: includes/views/consent.php:42
+msgid "While connecting, the service accesses your site's REST API once to verify that the request really comes from this site. Your site must be reachable from the internet."
+msgstr ""
+
+#: includes/views/help.php:12
+msgid "Connect your GİB account"
+msgstr ""
+
+#: includes/views/help.php:12
+msgid "User code and password, once"
+msgstr ""
+
+#: includes/views/help.php:13
+msgid "Verify the signing phone"
+msgstr ""
+
+#: includes/views/help.php:13
+msgid "With a test SMS"
+msgstr ""
+
+#: includes/views/help.php:14
+msgid "Add your shipping company"
+msgstr ""
+
+#: includes/views/help.php:14
+msgid "Name and tax number"
+msgstr ""
+
+#: includes/views/help.php:15
+msgid "Complete the order"
+msgstr ""
+
+#: includes/views/help.php:15
+msgid "The invoice joins the signing queue"
+msgstr ""
+
+#: includes/views/help.php:16
+msgid "Sign with the SMS code"
+msgstr ""
+
+#: includes/views/help.php:16
+msgid "Preview, enter the code"
+msgstr ""
+
+#: includes/views/help.php:17
+msgid "The invoice goes to the customer"
+msgstr ""
+
+#: includes/views/help.php:17
+msgid "By e-mail, with the PDF attached"
+msgstr ""
+
+#: includes/views/help.php:21
+msgid "How does the plugin work?"
+msgstr ""
+
+#: includes/views/help.php:22
+msgid "AC Fatura issues your e-Arşiv invoices with your own GİB e-Arşiv Portal account. No private integrator sits in between and no credits are needed. The invoice is created at GİB in your name and also appears in the portal."
+msgstr ""
+
+#: includes/views/help.php:23
+msgid "Order details (buyer, items, discount, VAT, shipping) are read from WooCommerce. The plugin stores none of your customers' data; it keeps only the order number, the invoice number and the status."
+msgstr ""
+
+#: includes/views/help.php:25
+msgid "Who can use it? Are credits or e-Fatura needed?"
+msgstr ""
+
+#: includes/views/help.php:26
+msgid "GİB e-Arşiv Portal users can use it. There are no credits, no integrator contract and no fee per invoice; there is only the monthly fee of the plan you choose."
+msgstr ""
+
+#: includes/views/help.php:27
+msgid "e-Fatura is not needed: invoices are issued as e-Arşiv. They can be issued to individual customers and to companies; for a company order the invoice is made out in the company's name, with its tax number and title."
+msgstr ""
+
+#: includes/views/help.php:29
+msgid "Where do I get my GİB user code and password?"
+msgstr ""
+
+#: includes/views/help.php:30
+msgid "They are the user code and password you use to log in to the e-Arşiv Portal (your Digital Tax Office / Interactive Tax Office details). If you do not have them, you can ask your tax office or your accountant."
+msgstr ""
+
+#: includes/views/help.php:31
+msgid "Your password is stored encrypted on the AC Fatura service and is never shown on any screen. It is deleted at once with \"Disconnect\" or \"Disconnect this site and delete its data\" in Settings. When you delete the plugin in WordPress a delete request also goes to the service; if the site cannot reach the service at that moment nothing is deleted, so we recommend removing it in Settings first."
+msgstr ""
+
+#: includes/views/help.php:33
+msgid "Why is an SMS code needed, and which phone does it go to?"
+msgstr ""
+
+#: includes/views/help.php:34
+msgid "GİB requires every invoice issued from the portal to be signed with an SMS code. The code goes to the mobile phone registered at GİB; the plugin cannot change that number."
+msgstr ""
+
+#: includes/views/help.php:35
+msgid "If the number belongs to your accountant, you will need to get the code from them each time. To register your own number, update your contact details in the Digital Tax Office or apply to your tax office."
+msgstr ""
+
+#: includes/views/help.php:36
+msgid "If the code does not arrive or expires, you can ask for a new one with \"Resend the code\"; the previous code then becomes invalid."
+msgstr ""
+
+#: includes/views/help.php:38
+msgid "When is the invoice issued?"
+msgstr ""
+
+#: includes/views/help.php:39
+msgid "Settings has three options: when the order becomes \"Completed\" (handed to the carrier; recommended), when payment is received, or only when you ask. With the first two the order joins the \"Ready to sign\" queue by itself."
+msgstr ""
+
+#: includes/views/help.php:40
+msgid "Because signing needs an SMS code, invoices are not issued by themselves. On the Invoices page you select the queued ones and sign them together with a single SMS code."
+msgstr ""
+
+#: includes/views/help.php:41
+msgid "If the invoice is issued before shipping, you must also put a dispatch note in the parcel; a printout of an invoice issued together with the shipment replaces the dispatch note."
+msgstr ""
+
+#: includes/views/help.php:43
+msgid "Bulk signing: several invoices with one SMS code"
+msgstr ""
+
+#: includes/views/help.php:44
+msgid "On the Invoices page you press \"Select those ready to sign\" or click individual orders, then press \"Issue selected and request SMS\"; all of them are signed with the single code GİB sends. Up to 20 invoices can be selected at a time. Bulk signing is open on every plan."
+msgstr ""
+
+#: includes/views/help.php:46
+msgid "The customer's TR identity or tax number"
+msgstr ""
+
+#: includes/views/help.php:47
+msgid "The plugin does not add fields to your checkout page. If the order has a valid TR identity or tax number saved by an invoice-fields plugin, that number goes on the invoice; otherwise the final-consumer number 11111111111 is used. You can also enter the number by hand on the invoice page."
+msgstr ""
+
+#: includes/views/help.php:49
+msgid "VAT rates"
+msgstr ""
+
+#: includes/views/help.php:50
+msgid "Each line is invoiced at the tax rate WooCommerce calculated for that order. If your site has no taxes set up, the rate in Settings is used and prices are treated as VAT-inclusive. 0% should only be chosen if you have a legal exception or exemption; its legal basis is written in the invoice note."
+msgstr ""
+
+#: includes/views/help.php:52
+msgid "Internet sale details and shipping"
+msgstr ""
+
+#: includes/views/help.php:53
+msgid "An internet sale invoice must show the web address, the payment method and date, the carrier's name and tax number, and the shipping date. The plugin writes these in the invoice note itself."
+msgstr ""
+
+#: includes/views/help.php:54
+msgid "You add the carrier's name and tax number once under Settings → Shipping companies. If the order does not name a shipping company, the first company in the list is used; put the one you work with most at the top."
+msgstr ""
+
+#: includes/views/help.php:56
+msgid "Cancellation and returns"
+msgstr ""
+
+#: includes/views/help.php:57
+msgid "Cancellation is for an invoice issued by mistake or a shipment that never reached the customer. The cancellation request is made within 8 days of the invoice being delivered to the buyer. For an invoice issued to an individual customer the request is settled at once; for a company customer the buyer's approval may be needed."
+msgstr ""
+
+#: includes/views/help.php:58
+msgid "A product return does not cancel the invoice. You process the return on the order page in WooCommerce; the plugin shows the status as \"Refunded\". An individual customer signs the return section on the invoice printout and sends it back with the product; a company customer issues a return invoice to you."
+msgstr ""
+
+#: includes/views/help.php:60
+msgid "How does the invoice reach the customer?"
+msgstr ""
+
+#: includes/views/help.php:61
+msgid "When the invoice is signed, an e-mail goes to the customer automatically; you can turn this off in Settings and resend it from the order page. The e-mail goes out with your store's name, your logo and your own text; the GİB invoice is attached as a PDF. If the customer replies, the reply arrives at your store's WooCommerce e-mail address."
+msgstr ""
+
+#: includes/views/help.php:63
+msgid "Foreign-currency orders"
+msgstr ""
+
+#: includes/views/help.php:64
+msgid "For orders in a currency other than TRY, invoice amounts stay in that currency and the TRY exchange rate is written on the invoice. The plugin fetches the Central Bank's daily buying rate; you can change it on the invoice page."
+msgstr ""
+
+#: includes/views/help.php:66
+msgid "Orders that need no invoice"
+msgstr ""
+
+#: includes/views/help.php:67
+msgid "For cases such as a test order, an order cancelled before shipping, a sample or a free warranty replacement, you can mark the order as \"No invoice needed\". Whether an order may stay without an invoice is your decision."
+msgstr ""
+
+#: includes/views/help.php:69
+msgid "How do I change the e-mail and invoice look?"
+msgstr ""
+
+#: includes/views/help.php:70
+msgid "Under Settings → E-mail text and look you choose the e-mail design, subject and text. The logo and colour come from Settings → Invoice look template; there you also choose the template, colour, footer note and the sections to show. All of this is open on every plan."
+msgstr ""
+
+#: includes/views/help.php:71
+msgid "GİB's official invoice file does not change; this look is for the page the customer opens and prints."
+msgstr ""
+
+#: includes/views/help.php:73
+msgid "Plans and the monthly invoice limit"
+msgstr ""
+
+#: includes/views/help.php:74
+msgid "The Free plan signs 10 invoices a month; the Standart 100, Standart 1000 and Standart 1000+ plans sign 100, 1,000 and 2,000 invoices a month. Every feature is open on every plan; plans differ only in the number of invoices. The counter resets on the 1st of each month."
+msgstr ""
+
+#: includes/views/help.php:75
+msgid "When the limit is reached no new invoice is signed, but no order is lost: they wait in the \"Ready to sign\" queue. You can buy a bigger plan on the Plans page and continue at once, or wait for the 1st of the month."
+msgstr ""
+
+#: includes/views/help.php:76
+msgid "You buy a plan on the Plans page for the period you choose, by card (PayTR secure payment page) or by bank transfer/EFT; it does not renew by itself. We remind you by e-mail 7 days and 1 day before it ends."
+msgstr ""
+
+#: includes/views/help.php:78
+msgid "Promo code"
+msgstr ""
+
+#: includes/views/help.php:79
+msgid "Enter the code in the \"Have a promo code?\" box on the Plans page. On a site with no paid plan, the code opens the Standart 1000 plan free for 30 days."
+msgstr ""
+
+#: includes/views/help.php:80
+msgid "Nothing is charged when the period ends; if you do not buy a plan within a 3-day grace period, the site returns to the Free plan."
+msgstr ""
+
+#: includes/views/help.php:82
+msgid "What does KankAI™ do?"
+msgstr ""
+
+#: includes/views/help.php:83
+msgid "KankAI is the AI assistant inside the plugin. It explains how to use the plugin and tells you this month's summary, the orders ready to sign and the invoice status of an order."
+msgstr ""
+
+#: includes/views/help.php:84
+msgid "If you say \"Sign the invoices\", it prepares a signing card with the invoices ready to sign. It does not sign the invoice itself: you press \"Request SMS\" on the card and you enter GİB's code in the field on the card. Do not write the SMS code in the chat."
+msgstr ""
+
+#: includes/views/help.php:85
+msgid "KankAI does not see your customers' names, addresses or contact details, and the chat is not saved. It does not make tax or accounting decisions. 30 messages a day are free on every plan; you can turn it off in Settings."
+msgstr ""
+
+#: includes/views/help.php:87
+msgid "Common problems"
+msgstr ""
+
+#: includes/views/help.php:88
+msgid "The GİB connection cannot be set up: make sure the user code and password are the ones you use to log in to the e-Arşiv Portal, and try logging in to the portal yourself once. After repeated wrong attempts GİB may lock the account for a while. If it says \"The GİB portal could not be reached\", the portal is not responding at that moment; try again in a few minutes."
+msgstr ""
+
+#: includes/views/help.php:89
+msgid "The SMS code is wrong or has expired: ask for a new code with \"Resend the code\" and enter only the latest code; earlier codes are invalid."
+msgstr ""
+
+#: includes/views/help.php:90
+msgid "The invoice allowance is used up: orders wait in the \"Ready to sign\" queue. Upgrade your plan on the Plans page or wait for the 1st of the month."
+msgstr ""
+
+#: includes/views/help.php:91
+msgid "The order did not join the queue: depending on the option in Settings, an order joins the queue when it is handed to the carrier or when payment is received. If \"Only when I ask\" is selected, you start the invoice yourself on the order page."
+msgstr ""
+
+#: includes/views/help.php:93
+msgid "My customer says the invoice did not arrive"
+msgstr ""
+
+#: includes/views/help.php:94
+msgid "First check on the order page that the invoice is \"Signed\"; no e-mail goes out for an unsigned invoice. Check the e-mail address on the order and ask the customer to look in their junk (spam) folder."
+msgstr ""
+
+#: includes/views/help.php:95
+msgid "You can resend the invoice e-mail from the order page, or download the invoice PDF and forward it yourself."
+msgstr ""
+
+#: includes/views/help.php:97
+msgid "How do I reach you?"
+msgstr ""
+
+#: includes/views/help.php:98
+msgid "Use the \"Write to us\" form at the bottom of the Help page; we reply to the e-mail address in the form. We usually answer within 1 business day (Monday–Friday)."
+msgstr ""
+
+#: includes/views/help.php:107
+msgid "Invoice your WooCommerce orders from your own GİB e-Arşiv account. Developed by AC Studio."
+msgstr ""
+
+#: includes/views/help.php:112
+msgid "Quick start"
+msgstr ""
+
+#: includes/views/help.php:120 includes/views/invoices.php:52 includes/views/order.php:241
+msgid "Go to Settings"
+msgstr ""
+
+#: includes/views/help.php:121 includes/views/order.php:243
+msgid "Go to Invoices"
+msgstr ""
+
+#: includes/views/help.php:126
+msgid "Frequently asked"
+msgstr ""
+
+#: includes/views/help.php:127
+msgid "Search help"
+msgstr ""
+
+#: includes/views/help.php:128
+msgid "Search help: SMS, cancellation, plan…"
+msgstr ""
+
+#: includes/views/help.php:134
+msgid "No results. You can ask through the \"Write to us\" form below or write to KankAI."
+msgstr ""
+
+#: includes/views/help.php:138
+msgid "Write to us"
+msgstr ""
+
+#: includes/views/help.php:139
+msgid "We usually answer within 1 business day. Please do not share your customers' personal data in your message; the order number is enough."
+msgstr ""
+
+#: includes/views/help.php:143
+msgid "Topic"
+msgstr ""
+
+#: includes/views/help.php:153 includes/views/settings.php:238
+msgid "Subject"
+msgstr ""
+
+#: includes/views/help.php:157
+msgid "Your message"
+msgstr ""
+
+#: includes/views/help.php:161
+msgid "Your reply address"
+msgstr ""
+
+#: includes/views/help.php:165
+msgid "Send message"
+msgstr ""
+
+#: includes/views/help.php:170
+msgid "Support page"
+msgstr ""
+
+#: includes/views/invoices.php:39
+msgid "Setup"
+msgstr ""
+
+#: includes/views/invoices.php:40
+msgid "Issuing invoices is off for now: it opens once the steps below are done."
+msgstr ""
+
+#: includes/views/invoices.php:46 includes/views/settings.php:74
+msgid "Done"
+msgstr ""
+
+#: includes/views/invoices.php:68
+#, php-format
+msgid "GİB sent a code to the phone number %1$s. When you enter the code, the invoices prepared for %2$s are signed and this cannot be undone."
+msgstr ""
+
+#: includes/views/invoices.php:73 includes/views/order.php:96 includes/class-acfatura-kankai.php
+msgid "SMS code"
+msgstr ""
+
+#: includes/views/invoices.php:77 includes/views/order.php:100 includes/class-acfatura-kankai.php
+msgid "Sign"
+msgstr ""
+
+#: includes/views/invoices.php:79 includes/views/order.php:102 includes/class-acfatura-kankai.php
+msgid "Resend the code"
+msgstr ""
+
+#: includes/views/invoices.php:80
+msgid "Cancel, delete the drafts"
+msgstr ""
+
+#: includes/views/invoices.php:80 includes/class-acfatura-kankai.php
+msgid "Stop signing? The drafts at GİB will be deleted."
+msgstr ""
+
+#: includes/views/invoices.php:90
+#, php-format
+msgid "Your plan is %1$s: %2$d / %3$d invoices this month."
+msgstr ""
+
+#: includes/views/invoices.php:93
+msgid "See plans"
+msgstr ""
+
+#: includes/views/invoices.php:100
+msgid "Issue selected and request SMS"
+msgstr ""
+
+#: includes/views/invoices.php:101
+msgid "Select those ready to sign"
+msgstr ""
+
+#: includes/views/invoices.php:105
+#, php-format
+msgid "The invoices of the orders you select are signed together with a single SMS code (at most %d at a time)."
+msgstr ""
+
+#: includes/views/invoices.php:114
+msgid "Select all"
+msgstr ""
+
+#: includes/views/invoices.php:115
+msgid "Order"
+msgstr ""
+
+#: includes/views/invoices.php:116
+msgid "Date"
+msgstr ""
+
+#: includes/views/invoices.php:117
+msgid "Customer"
+msgstr ""
+
+#: includes/views/invoices.php:118
+msgid "Total"
+msgstr ""
+
+#: includes/views/invoices.php:119
+msgid "Order status"
+msgstr ""
+
+#: includes/views/invoices.php:121 includes/views/order.php:239
+msgid "Action"
+msgstr ""
+
+#: includes/views/invoices.php:126
+msgid "No orders yet."
+msgstr ""
+
+#: includes/views/invoices.php:141
+#, php-format
+msgid "Select order #%s"
+msgstr ""
+
+#: includes/views/invoices.php:152
+msgid "Issue invoice"
+msgstr ""
+
+#: includes/views/invoices.php:152
+msgid "Open invoice"
+msgstr ""
+
+#: includes/views/invoices.php:154 includes/views/order.php:57
+msgid "Go to order"
+msgstr ""
+
+#: includes/views/order.php:14
+msgid "Order not found."
+msgstr ""
+
+#: includes/views/order.php:48
+msgid "Individual (final consumer)"
+msgstr ""
+
+#: includes/views/order.php:49
+msgid "Individual (with TR identity number)"
+msgstr ""
+
+#: includes/views/order.php:50
+msgid "Company"
+msgstr ""
+
+#: includes/views/order.php:56
+msgid "Back to invoices"
+msgstr ""
+
+#: includes/views/order.php:62
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: includes/views/order.php:78
+#, php-format
+msgid "The invoice total (%1$s) differs from the order total (%2$s). A refund may have been made without selecting items. Check the order; if the invoice is correct with this amount, tick the confirmation box below and sign."
+msgstr ""
+
+#: includes/views/order.php:87 includes/class-acfatura-kankai.php
+msgid "Waiting for the SMS code"
+msgstr ""
+
+#: includes/views/order.php:91
+#, php-format
+msgid "GİB sent a code to the phone number %s. When you enter the code, the invoice is signed and this cannot be undone; to cancel it you would have to file a separate request."
+msgstr ""
+
+#: includes/views/order.php:103
+msgid "Cancel, delete the draft"
+msgstr ""
+
+#: includes/views/order.php:103
+msgid "Stop signing? All pending drafts at GİB will be deleted."
+msgstr ""
+
+#: includes/views/order.php:115
+#, php-format
+msgid "Invoice %s"
+msgstr ""
+
+#: includes/views/order.php:122
+#, php-format
+msgid "Signed: %s"
+msgstr ""
+
+#: includes/views/order.php:125
+#, php-format
+msgid "E-mailed to the customer: %s"
+msgstr ""
+
+#: includes/views/order.php:131
+msgid "The automatic invoice e-mail could not be sent."
+msgstr ""
+
+#: includes/views/order.php:131
+msgid "It was to be sent to the customer automatically after the invoice was signed, but the attempts failed. You can send it by hand with the button below."
+msgstr ""
+
+#: includes/views/order.php:134
+msgid "View / print invoice"
+msgstr ""
+
+#: includes/views/order.php:135
+msgid "Download PDF"
+msgstr ""
+
+#: includes/views/order.php:136
+msgid "Download GİB's official file (ZIP)"
+msgstr ""
+
+#: includes/views/order.php:138
+msgid "E-mail to the customer"
+msgstr ""
+
+#: includes/views/order.php:138
+msgid "Send the invoice to the customer by e-mail?"
+msgstr ""
+
+#: includes/views/order.php:143
+msgid "Cancel invoice"
+msgstr ""
+
+#: includes/views/order.php:144
+msgid "Cancellation is for an invoice issued by mistake or a shipment that never reached the customer, and is made within 8 days of the invoice being delivered to the buyer. A product return does not cancel the invoice."
+msgstr ""
+
+#: includes/views/order.php:147
+msgid "Reason for cancellation"
+msgstr ""
+
+#: includes/views/order.php:150
+msgid "Send a cancellation request to GİB? If GİB accepts, the invoice is cancelled and this cannot be undone."
+msgstr ""
+
+#: includes/views/order.php:150
+msgid "Create cancellation request"
+msgstr ""
+
+#: includes/views/order.php:163
+#, php-format
+msgid "This order is marked as \"no invoice needed\": %s"
+msgstr ""
+
+#: includes/views/order.php:166
+msgid "Remove the mark"
+msgstr ""
+
+#: includes/views/order.php:171
+msgid "Invoice preview"
+msgstr ""
+
+#: includes/views/order.php:171
+msgid "Current state of the order"
+msgstr ""
+
+#: includes/views/order.php:173
+msgid "Buyer:"
+msgstr ""
+
+#: includes/views/order.php:186 includes/views/order.php:197
+msgid "Goods / service"
+msgstr ""
+
+#: includes/views/order.php:187 includes/views/order.php:198
+msgid "Quantity"
+msgstr ""
+
+#: includes/views/order.php:188 includes/views/order.php:199
+msgid "Unit price"
+msgstr ""
+
+#: includes/views/order.php:189 includes/views/order.php:200
+msgid "Discount"
+msgstr ""
+
+#: includes/views/order.php:190 includes/views/order.php:201
+msgid "VAT"
+msgstr ""
+
+#: includes/views/order.php:191 includes/views/order.php:202
+msgid "Amount (excl. VAT)"
+msgstr ""
+
+#: includes/views/order.php:208
+msgid "Tax base:"
+msgstr ""
+
+#: includes/views/order.php:209
+msgid "Calculated VAT:"
+msgstr ""
+
+#: includes/views/order.php:210
+msgid "Amount payable:"
+msgstr ""
+
+#: includes/views/order.php:212
+msgid "Note:"
+msgstr ""
+
+#: includes/views/order.php:217 includes/views/order.php:233
+msgid "Invoice look"
+msgstr ""
+
+#: includes/views/order.php:220
+msgid "The invoice as prepared with your template in Settings. You can print it, or save it as a PDF from the print window."
+msgstr ""
+
+#: includes/views/order.php:222
+msgid "The invoice has no number yet because it is not signed; this is a preview."
+msgstr ""
+
+#: includes/views/order.php:227
+msgid "Print / save as PDF"
+msgstr ""
+
+#: includes/views/order.php:228
+msgid "Edit template"
+msgstr ""
+
+#: includes/views/order.php:231
+msgid "Zoom in"
+msgstr ""
+
+#: includes/views/order.php:231
+msgid "Fit to screen"
+msgstr ""
+
+#: includes/views/order.php:241
+msgid "To issue invoices, first complete the setup."
+msgstr ""
+
+#: includes/views/order.php:243
+msgid "An invoice is waiting for its SMS code. Sign it or cancel it first."
+msgstr ""
+
+#: includes/views/order.php:250
+msgid "Buyer's TR identity no. / tax no. (optional; if not on the order)"
+msgstr ""
+
+#: includes/views/order.php:258
+#, php-format
+msgid "Exchange rate (TRY per 1 %s)"
+msgstr ""
+
+#: includes/views/order.php:266
+#, php-format
+msgid "CBRT foreign-exchange buying rate, %s"
+msgstr ""
+
+#: includes/views/order.php:272
+msgid "Update preview"
+msgstr ""
+
+#: includes/views/order.php:293
+#, php-format
+msgid "Invoice %1$s, order %2$s."
+msgstr ""
+
+#: includes/views/order.php:299
+msgid "Issue invoice and request SMS code"
+msgstr ""
+
+#: includes/views/order.php:300
+msgid "A draft is created at GİB and a code is sent to your phone; the invoice is signed when you enter the code."
+msgstr ""
+
+#: includes/views/order.php:307
+msgid "No invoice is needed for this order"
+msgstr ""
+
+#: includes/views/order.php:308
+msgid "Whether an order may stay without an invoice is your decision, and the responsibility is yours."
+msgstr ""
+
+#: includes/views/order.php:311
+msgid "Reason no invoice is needed"
+msgstr ""
+
+#: includes/views/order.php:316
+msgid "Mark as no invoice needed"
+msgstr ""
+
+#: includes/views/plan.php:42 includes/views/plan.php:156 includes/views/plan.php:194
+msgid "Your plan"
+msgstr ""
+
+#: includes/views/plan.php:47
+#, php-format
+msgid "%1$d / %2$d invoices this month"
+msgstr ""
+
+#: includes/views/plan.php:53
+#, php-format
+msgid "Payment is being checked; open temporarily until %s"
+msgstr ""
+
+#: includes/views/plan.php:63
+#, php-format
+msgid "Your plan has expired; you need to renew it by %s"
+msgstr ""
+
+#: includes/views/plan.php:66
+#, php-format
+msgid "until %s"
+msgstr ""
+
+#: includes/views/plan.php:74
+msgid "Included in your AC Pazaryerleri plan"
+msgstr ""
+
+#: includes/views/plan.php:78
+#, php-format
+msgid "As long as your plan with invoicing in AC Pazaryerleri runs, you have AC Fatura Standart 1000: 1,000 invoices a month and every feature. You do not pay separately for AC Fatura. Your plan is paid until %s; this date moves on by itself as it renews."
+msgstr ""
+
+#: includes/views/plan.php:86
+#, php-format
+msgid "Your own paid %1$s plan is also valid until %2$s. If your Pazaryerleri plan ends before that, you continue with your own plan."
+msgstr ""
+
+#: includes/views/plan.php:98
+#, php-format
+msgid "Your promo code is active: the Standart 1000 plan is free until %s"
+msgstr ""
+
+#: includes/views/plan.php:101
+msgid "You are not charged for this period and nothing is charged automatically afterwards. If you want to continue, you can buy your plan below by card or by bank transfer / EFT before the period ends; if you do not, your site returns to the Free plan after a short grace period."
+msgstr ""
+
+#: includes/views/plan.php:106
+msgid "Have a promo code?"
+msgstr ""
+
+#: includes/views/plan.php:109
+msgid "Apply code"
+msgstr ""
+
+#: includes/views/plan.php:117
+msgid "The counter resets at the start of each month; cancelled invoices count too. Every feature is open on every plan, the Free plan included; plans differ only in the number of invoices a month."
+msgstr ""
+
+#: includes/views/plan.php:123
+msgid "For trying it out"
+msgstr ""
+
+#: includes/views/plan.php:124
+msgid "Stores with regular sales"
+msgstr ""
+
+#: includes/views/plan.php:125
+msgid "Busy stores"
+msgstr ""
+
+#: includes/views/plan.php:126
+msgid "Very busy stores"
+msgstr ""
+
+#: includes/views/plan.php:129
+msgid "Issuing invoices, signing by SMS, cancellation"
+msgstr ""
+
+#: includes/views/plan.php:130
+msgid "Automatic e-mail to the customer once signed (PDF attached)"
+msgstr ""
+
+#: includes/views/plan.php:131
+msgid "E-mail with your logo and design; you can edit the text"
+msgstr ""
+
+#: includes/views/plan.php:132
+msgid "Bulk signing with a single SMS code"
+msgstr ""
+
+#: includes/views/plan.php:154 includes/views/plan.php:190
+msgid "Included in your Pazaryerleri plan"
+msgstr ""
+
+#: includes/views/plan.php:160
+msgid "Recommended"
+msgstr ""
+
+#: includes/views/plan.php:168
+msgid "/ month, VAT included"
+msgstr ""
+
+#: includes/views/plan.php:170
+msgid "free"
+msgstr ""
+
+#: includes/views/plan.php:182
+msgid "Everything in the Free plan"
+msgstr ""
+
+#: includes/views/plan.php:192
+msgid "Not needed"
+msgstr ""
+
+#: includes/views/plan.php:194
+msgid "Free plan"
+msgstr ""
+
+#: includes/views/plan.php:198
+msgid "Choose monthly"
+msgstr ""
+
+#: includes/views/plan.php:201
+msgid "Choose this plan"
+msgstr ""
+
+#: includes/views/plan.php:206
+msgid "For more than 2,000 invoices a month, contact us (Help tab)."
+msgstr ""
+
+#: includes/views/plan.php:212
+msgid "Card payment"
+msgstr ""
+
+#: includes/views/plan.php:214 includes/views/plan.php:237 includes/views/plan.php:289
+msgid "Plan"
+msgstr ""
+
+#: includes/views/plan.php:214 includes/views/plan.php:237 includes/views/plan.php:279 includes/views/plan.php:294 includes/views/plan.php:305
+msgid "month(s)"
+msgstr ""
+
+#: includes/views/plan.php:215 includes/views/plan.php:240
+msgid "Amount"
+msgstr ""
+
+#: includes/views/plan.php:215 includes/views/plan.php:240 includes/views/plan.php:281
+msgid "VAT included"
+msgstr ""
+
+#: includes/views/plan.php:221
+msgid "The last attempt was not completed; no money was taken from your card. You can try again, or cancel the request and pay by bank transfer."
+msgstr ""
+
+#: includes/views/plan.php:223
+msgid "The payment page opens in a new tab. Your card details are entered on PayTR's secure payment page and never reach us. For instalment options, the bank's instalment charge is paid by the buyer. Once the payment is approved your plan opens at once; refresh this page."
+msgstr ""
+
+#: includes/views/plan.php:226
+msgid "Open payment page"
+msgstr ""
+
+#: includes/views/plan.php:228 includes/views/plan.php:256
+msgid "Cancel request"
+msgstr ""
+
+#: includes/views/plan.php:228
+msgid "Cancel the payment request? Do not cancel if you have already paid."
+msgstr ""
+
+#: includes/views/plan.php:235
+msgid "Your payment is being checked"
+msgstr ""
+
+#: includes/views/plan.php:235
+msgid "Bank transfer / EFT details"
+msgstr ""
+
+#: includes/views/plan.php:238
+msgid "Recipient"
+msgstr ""
+
+#: includes/views/plan.php:241
+msgid "Reference"
+msgstr ""
+
+#: includes/views/plan.php:241
+msgid "Write only this code in the transfer reference."
+msgstr ""
+
+#: includes/views/plan.php:245
+msgid "If you have already made the transfer, press \"I have paid\"; if not, do not pay for this request."
+msgstr ""
+
+#: includes/views/plan.php:250
+#, php-format
+msgid "After making the transfer, press the button below. On this GİB account's first notice your plan opens temporarily at once (%d hours); otherwise it opens once your payment is checked (usually 1 business day). Your invoice is sent by e-mail."
+msgstr ""
+
+#: includes/views/plan.php:255
+msgid "I have paid"
+msgstr ""
+
+#: includes/views/plan.php:255
+msgid "You are reporting that you have made the transfer. Continue?"
+msgstr ""
+
+#: includes/views/plan.php:256
+msgid "Cancel the payment request? Do not cancel if you have already made the transfer."
+msgstr ""
+
+#: includes/views/plan.php:260
+msgid "Your notice has reached us. Your payment is usually checked within 1 business day; we will let you know the result by e-mail."
+msgstr ""
+
+#: includes/views/plan.php:265
+msgid "Buying a plan"
+msgstr ""
+
+#: includes/views/plan.php:266
+msgid "Paid plans open very soon. Until then you can use the Free plan with every feature; if you need more invoices, write to us from the Help tab."
+msgstr ""
+
+#: includes/views/plan.php:270
+msgid "Buy or renew a plan (card or bank transfer)"
+msgstr ""
+
+#: includes/views/plan.php:270
+msgid "Buy or renew a plan (card)"
+msgstr ""
+
+#: includes/views/plan.php:270
+msgid "Buy or renew a plan (bank transfer / EFT)"
+msgstr ""
+
+#: includes/views/plan.php:284
+msgid "Choose another plan"
+msgstr ""
+
+#: includes/views/plan.php:301
+msgid "Period"
+msgstr ""
+
+#: includes/views/plan.php:308
+msgid "The amount is the monthly price times the number of months you choose."
+msgstr ""
+
+#: includes/views/plan.php:313
+msgid "Details for the invoice we issue to you"
+msgstr ""
+
+#: includes/views/plan.php:316
+msgid "Full name / company title"
+msgstr ""
+
+#: includes/views/plan.php:320
+msgid "Tax ID / TR identity no."
+msgstr ""
+
+#: includes/views/plan.php:324
+msgid "Tax office"
+msgstr ""
+
+#: includes/views/plan.php:328
+msgid "Address"
+msgstr ""
+
+#: includes/views/plan.php:332
+msgid "E-mail"
+msgstr ""
+
+#: includes/views/plan.php:337
+msgid "Phone"
+msgstr ""
+
+#: includes/views/plan.php:338
+msgid "Required for card payment (PayTR)."
+msgstr ""
+
+#: includes/views/plan.php:344
+msgid "Pay by card"
+msgstr ""
+
+#: includes/views/plan.php:347
+msgid "Show bank transfer details"
+msgstr ""
+
+#: includes/views/plan.php:353
+#, php-format
+msgid "We remind you by e-mail 7 days and 1 day before the period ends. If it is not renewed, your site returns to the Free plan after a %d-day grace period; your data is not deleted."
+msgstr ""
+
+#: includes/views/settings.php:69
+msgid "Setup complete"
+msgstr ""
+
+#: includes/views/settings.php:69
+msgid "Setup status"
+msgstr ""
+
+#: includes/views/settings.php:76
+msgid "Missing"
+msgstr ""
+
+#: includes/views/settings.php:78
+msgid "Optional"
+msgstr ""
+
+#: includes/views/settings.php:87
+msgid "GİB e-Arşiv Portal connection"
+msgstr ""
+
+#: includes/views/settings.php:88
+msgid "Invoices are issued from your GİB account, in your name. The user code and password are the same ones you use to log in to the e-Arşiv Portal (Digital Tax Office). Your password is sent to the AC Fatura service and stored there encrypted; it is not stored in WordPress."
+msgstr ""
+
+#: includes/views/settings.php:92
+msgid "GİB user code"
+msgstr ""
+
+#: includes/views/settings.php:96
+msgid "GİB password"
+msgstr ""
+
+#: includes/views/settings.php:100
+msgid "Saved. Enter it again to change it."
+msgstr ""
+
+#: includes/views/settings.php:106
+msgid "Reconnect"
+msgstr ""
+
+#: includes/views/settings.php:106
+msgid "Connect and verify"
+msgstr ""
+
+#: includes/views/settings.php:108
+msgid "Disconnect"
+msgstr ""
+
+#: includes/views/settings.php:108
+msgid "Remove the GİB connection? Your saved password is deleted from the service; you will need to reconnect to issue invoices."
+msgstr ""
+
+#: includes/views/settings.php:117
+#, php-format
+msgid "Seller on invoices: %1$s · %2$s · %3$s (from your GİB record)."
+msgstr ""
+
+#: includes/views/settings.php:125
+msgid "Signing phone"
+msgstr ""
+
+#: includes/views/settings.php:130
+#, php-format
+msgid "For every invoice signature GİB sends an SMS code to this number: %s"
+msgstr ""
+
+#: includes/views/settings.php:133
+msgid "Verified"
+msgstr ""
+
+#: includes/views/settings.php:135
+msgid "Not verified"
+msgstr ""
+
+#: includes/views/settings.php:140
+msgid "SMS sent. Did it reach your phone?"
+msgstr ""
+
+#: includes/views/settings.php:140
+msgid "This is only a delivery test: you do not need to enter the code here, and the code signs nothing."
+msgstr ""
+
+#: includes/views/settings.php:141
+msgid "Yes, the SMS arrived"
+msgstr ""
+
+#: includes/views/settings.php:144
+msgid "Send a test SMS"
+msgstr ""
+
+#: includes/views/settings.php:145
+msgid "If the number belongs to your accountant, you will need to get the code from them for every signature; to register your own number, update your contact details in the Digital Tax Office."
+msgstr ""
+
+#: includes/views/settings.php:150
+msgid "Invoice rules"
+msgstr ""
+
+#: includes/views/settings.php:151
+msgid "At the moment you choose, the order is queued as \"Ready to sign\". Because signing needs an SMS code, invoices are not issued by themselves; on the Invoices page you select the queued ones and sign them together with a single SMS code."
+msgstr ""
+
+#: includes/views/settings.php:155
+msgid "When should the invoice be prepared?"
+msgstr ""
+
+#: includes/views/settings.php:158
+msgid "When the order becomes \"Completed\" (handed to the carrier; recommended)"
+msgstr ""
+
+#: includes/views/settings.php:159
+msgid "When payment is received"
+msgstr ""
+
+#: includes/views/settings.php:160
+msgid "Only when I ask"
+msgstr ""
+
+#: includes/views/settings.php:162
+msgid "If the invoice is issued before shipping, you must also put a dispatch note in the parcel."
+msgstr ""
+
+#: includes/views/settings.php:166
+msgid "VAT rate for items without calculated tax"
+msgstr ""
+
+#: includes/views/settings.php:173
+msgid "For orders with taxes set up in WooCommerce, each line is calculated at its own rate. If no tax is set up, this rate is used and prices are treated as VAT-inclusive."
+msgstr ""
+
+#: includes/views/settings.php:177
+msgid "Legal basis for sales without VAT"
+msgstr ""
+
+#: includes/views/settings.php:179
+msgid "E.g. Exempt from VAT under VAT Law article 17/4-a."
+msgstr ""
+
+#: includes/views/settings.php:180
+msgid "Required if you choose 0%, and written in the invoice note. 0% is only correct if there is a legal exception or exemption; the decision and the responsibility are yours."
+msgstr ""
+
+#: includes/views/settings.php:184
+msgid "Save rules"
+msgstr ""
+
+#: includes/views/settings.php:186
+msgid "Customer's TR identity number: the plugin does not touch your checkout page and does not ask the customer for a number. If the order has a valid TR identity or tax number, that number goes on the invoice; otherwise the final-consumer number 11111111111 is used."
+msgstr ""
+
+#: includes/views/settings.php:190
+msgid "Shipping companies"
+msgstr ""
+
+#: includes/views/settings.php:191
+msgid "An internet sale invoice must show the name and tax number of the company carrying the shipment. If the order does not name a shipping company, the first company in the list is used; put the one you work with most at the top."
+msgstr ""
+
+#: includes/views/settings.php:194 includes/views/settings.php:198
+msgid "Company name"
+msgstr ""
+
+#: includes/views/settings.php:194 includes/views/settings.php:199
+msgid "Tax number"
+msgstr ""
+
+#: includes/views/settings.php:198
+msgid "E.g. Yurtiçi Kargo"
+msgstr ""
+
+#: includes/views/settings.php:204
+msgid "To delete a company, empty its row. New empty rows are added when you save."
+msgstr ""
+
+#: includes/views/settings.php:205
+msgid "Save shipping companies"
+msgstr ""
+
+#: includes/views/settings.php:210
+msgid "Invoice e-mail to the customer"
+msgstr ""
+
+#: includes/views/settings.php:211
+msgid "The e-mail is sent with your store's name; if the customer replies, the reply arrives at your store's WooCommerce e-mail address. The invoice issued by GİB is attached to the e-mail as a PDF."
+msgstr ""
+
+#: includes/views/settings.php:214
+msgid "E-mail the customer automatically when the invoice is signed"
+msgstr ""
+
+#: includes/views/settings.php:218
+msgid "E-mail design"
+msgstr ""
+
+#: includes/views/settings.php:230
+msgid "Preview (with sample details and your saved settings)"
+msgstr ""
+
+#: includes/views/settings.php:231
+msgid "Subject:"
+msgstr ""
+
+#: includes/views/settings.php:232
+msgid "E-mail preview"
+msgstr ""
+
+#: includes/views/settings.php:235
+msgid "E-mail text and look"
+msgstr ""
+
+#: includes/views/settings.php:242
+msgid "Text"
+msgstr ""
+
+#: includes/views/settings.php:246
+msgid "Fields you can use:"
+msgstr ""
+
+#: includes/views/settings.php:254
+msgid "Footer line"
+msgstr ""
+
+#: includes/views/settings.php:255
+msgid "Show the line \"AC Fatura Servisi ile gönderildi\" (sent with AC Fatura) at the bottom of the e-mail"
+msgstr ""
+
+#: includes/views/settings.php:259
+msgid "The logo and accent colour come from the \"Invoice look template\" section below."
+msgstr ""
+
+#: includes/views/settings.php:260
+msgid "Save e-mail settings"
+msgstr ""
+
+#: includes/views/settings.php:265
+msgid "Invoice look template"
+msgstr ""
+
+#: includes/views/settings.php:266
+msgid "Settings for the invoice look that is printed and saved as PDF. You see the result in the \"Invoice look\" section on any order's page. Seller details come from your GİB record."
+msgstr ""
+
+#: includes/views/settings.php:270
+msgid "Logo"
+msgstr ""
+
+#: includes/views/settings.php:272
+msgid "Your logo"
+msgstr ""
+
+#: includes/views/settings.php:273
+msgid "No logo yet; your store name is shown in the e-mail and on the invoice."
+msgstr ""
+
+#: includes/views/settings.php:274
+msgid "Choose from the media library"
+msgstr ""
+
+#: includes/views/settings.php:275
+msgid "Remove logo"
+msgstr ""
+
+#: includes/views/settings.php:278
+msgid "PNG, JPG or WebP. The logo comes from your site's media library; its address must start with https://. After choosing it, press \"Save templates\"."
+msgstr ""
+
+#: includes/views/settings.php:281
+msgid "Template"
+msgstr ""
+
+#: includes/views/settings.php:289
+msgid "Colour palette"
+msgstr ""
+
+#: includes/views/settings.php:293
+msgid "Anthracite"
+msgstr ""
+
+#: includes/views/settings.php:294
+msgid "Black"
+msgstr ""
+
+#: includes/views/settings.php:295
+msgid "Navy"
+msgstr ""
+
+#: includes/views/settings.php:296
+msgid "Blue"
+msgstr ""
+
+#: includes/views/settings.php:297
+msgid "Turquoise"
+msgstr ""
+
+#: includes/views/settings.php:298
+msgid "Green"
+msgstr ""
+
+#: includes/views/settings.php:299
+msgid "Orange"
+msgstr ""
+
+#: includes/views/settings.php:300
+msgid "Red"
+msgstr ""
+
+#: includes/views/settings.php:301
+msgid "Burgundy"
+msgstr ""
+
+#: includes/views/settings.php:302
+msgid "Purple"
+msgstr ""
+
+#: includes/views/settings.php:303
+msgid "Pink"
+msgstr ""
+
+#: includes/views/settings.php:304
+msgid "Brown"
+msgstr ""
+
+#: includes/views/settings.php:310
+msgid "Custom colour"
+msgstr ""
+
+#: includes/views/settings.php:314
+msgid "Accent colour"
+msgstr ""
+
+#: includes/views/settings.php:316
+msgid "Pick from the palette, set a custom colour or type its code (in the form #1f2937). Used in the e-mail and the invoice look."
+msgstr ""
+
+#: includes/views/settings.php:319
+msgid "Footer note"
+msgstr ""
+
+#: includes/views/settings.php:322
+msgid "Print the return section (the customer fills it in and signs it for a return)"
+msgstr ""
+
+#: includes/views/settings.php:323
+msgid "Print the invoice note"
+msgstr ""
+
+#: includes/views/settings.php:325
+msgid "Save templates"
+msgstr ""
+
+#: includes/views/settings.php:326
+msgid "Back to the default look"
+msgstr ""
+
+#: includes/views/settings.php:333
+msgid "KankAI™ assistant"
+msgstr ""
+
+#: includes/views/settings.php:334
+msgid "KankAI is your invoice assistant at the bottom right: you can ask about your invoices and ask for a signing card for the invoices ready to sign. It does not sign the invoice itself; you request the SMS from the card and you enter the code in the field on the card. The code never goes to KankAI. It is free on every plan, 30 messages a day."
+msgstr ""
+
+#: includes/views/settings.php:335
+msgid "Replies are generated with Google Cloud Vertex AI (EU). With each message the number, date, status and amount of your last 30 orders are sent; no customer data is sent and the chat is not saved."
+msgstr ""
+
+#: includes/views/settings.php:337
+msgid "Show KankAI"
+msgstr ""
+
+#: includes/views/settings.php:338
+msgid "Save"
+msgstr ""
+
+#: includes/views/settings.php:344
+msgid "Site connection"
+msgstr ""
+
+#: includes/views/settings.php:348
+#, php-format
+msgid "This site is connected to AC Fatura as %s."
+msgstr ""
+
+#: includes/views/settings.php:351
+msgid "Disconnect this site and delete its data"
+msgstr ""
+
+#: includes/views/settings.php:351
+msgid "Disconnect the site? Your GİB password, settings, templates, signing queue and unpaid requests are deleted from the service. Invoices already issued stay at GİB. This cannot be undone."
+msgstr ""
+
+#: includes/views/settings.php:352
+msgid "Your GİB user code and password, company details, settings and unpaid plan requests on the service are deleted. So that the same order is not invoiced twice if you reconnect the site, only the number, invoice number, ETTN, amount and status of orders that were invoiced or marked \"not needed\" are kept, and the record of the plans you paid for is kept for the invoice we issued to you. No customer data is kept. Your paid plan period continues where it left off when you reconnect."
+msgstr ""
+
+#: includes/views/invoices.php:62
+#, php-format
+msgid "%d invoice is waiting for the SMS code"
+msgid_plural "%d invoices are waiting for the SMS code"
+msgstr[0] ""
+msgstr[1] ""
+
+#. KankAI panel: codeInChat
+#: includes/class-acfatura-kankai.php
+msgid "Do not type the SMS code here; I must not see it. Enter the code yourself in the \"SMS code\" field on the signing card."
+msgstr ""
+
+#. KankAI panel: note
+#: includes/class-acfatura-kankai.php
+msgid "KankAI does not sign invoices itself: it prepares the signing card, you request the SMS and you enter the code in the field on the card. It sees no customer data and the chat is not saved. 30 messages a day."
+msgstr ""
+
+#. KankAI panel: unreachable
+#: includes/class-acfatura-kankai.php
+msgid "The AC Fatura service could not be reached. Try again a little later."
+msgstr ""
+
+#. KankAI panel: openBot
+#: includes/class-acfatura-kankai.php
+msgid "Open KankAI: your invoice assistant"
+msgstr ""
+
+#. KankAI panel: botTitle
+#: includes/class-acfatura-kankai.php
+msgid "KankAI: your invoice assistant. Press and hold to drag it elsewhere."
+msgstr ""
+
+#. KankAI panel: placeholder
+#: includes/class-acfatura-kankai.php
+msgid "Write about your invoices"
+msgstr ""
+
+#. KankAI panel: messageLabel
+#: includes/class-acfatura-kankai.php
+msgid "Message to KankAI"
+msgstr ""
+
+#. KankAI panel: send
+#: includes/class-acfatura-kankai.php
+msgid "Send"
+msgstr ""
+
+#. KankAI panel: assistant
+#: includes/class-acfatura-kankai.php
+msgid "Your invoice assistant"
+msgstr ""
+
+#. KankAI panel: close
+#: includes/class-acfatura-kankai.php
+msgid "Close"
+msgstr ""
+
+#. KankAI panel: off
+#: includes/class-acfatura-kankai.php
+msgid "KankAI is off at the moment."
+msgstr ""
+
+#. KankAI panel: hello
+#: includes/class-acfatura-kankai.php
+msgid "Hello! Ask about your invoices or tell me which ones you want to sign."
+msgstr ""
+
+#. KankAI panel: openOrder
+#: includes/class-acfatura-kankai.php
+msgid "Open order"
+msgstr ""
+
+#. KankAI panel: thinking
+#: includes/class-acfatura-kankai.php
+msgid "KankAI is thinking…"
+msgstr ""
+
+#. KankAI panel: limitReached
+#: includes/class-acfatura-kankai.php
+msgid "Today's messages are used up"
+msgstr ""
+
+#. KankAI panel: leftToday
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "Left today: %d."
+msgstr ""
+
+#. KankAI panel: clearChat
+#: includes/class-acfatura-kankai.php
+msgid "Delete chat"
+msgstr ""
+
+#. KankAI panel: noAnswer
+#: includes/class-acfatura-kankai.php
+msgid "I could not answer just now."
+msgstr ""
+
+#. KankAI panel: signCard
+#: includes/class-acfatura-kankai.php
+msgid "Signing card"
+msgstr ""
+
+#. KankAI panel: invoiceCount
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "%d invoices"
+msgstr ""
+
+#. KankAI panel: showMore
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "Show %d more orders"
+msgstr ""
+
+#. KankAI panel: moreReady
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "%d more orders are ready; this is the most that can be signed at once."
+msgstr ""
+
+#. KankAI panel: requesting
+#: includes/class-acfatura-kankai.php
+msgid "Requesting…"
+msgstr ""
+
+#. KankAI panel: requestSms
+#: includes/class-acfatura-kankai.php
+msgid "Request SMS"
+msgstr ""
+
+#. KankAI panel: cancel
+#: includes/class-acfatura-kankai.php
+msgid "Cancel"
+msgstr ""
+
+#. KankAI panel: expired
+#: includes/class-acfatura-kankai.php
+msgid "The card has expired. Ask KankAI again."
+msgstr ""
+
+#. KankAI panel: cardFoot
+#: includes/class-acfatura-kankai.php
+msgid "When you press Request SMS, drafts are created at GİB and a code comes to your phone. The card is valid for 15 minutes."
+msgstr ""
+
+#. KankAI panel: signing
+#: includes/class-acfatura-kankai.php
+msgid "Signing…"
+msgstr ""
+
+#. KankAI panel: sentTo
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "(GİB sent it to %s)"
+msgstr ""
+
+#. KankAI panel: codeFoot
+#: includes/class-acfatura-kankai.php
+msgid "When you enter the code the invoices are signed and this cannot be undone. Enter the code only in this field; KankAI does not see it."
+msgstr ""
+
+#. KankAI panel: resending
+#: includes/class-acfatura-kankai.php
+msgid "Sending…"
+msgstr ""
+
+#. KankAI panel: stopSigning
+#: includes/class-acfatura-kankai.php
+msgid "Stop signing"
+msgstr ""

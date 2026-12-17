@@ -166,11 +166,11 @@ class ACFatura_Orders {
 		foreach ( $columns as $key => $label ) {
 			$out[ $key ] = $label;
 			if ( 'order_status' === $key ) {
-				$out['acfatura'] = __( 'Fatura', 'ac-fatura-e-arsiv-for-woocommerce' );
+				$out['acfatura'] = __( 'Invoice', 'ac-fatura-e-arsiv-for-woocommerce' );
 			}
 		}
 		if ( ! isset( $out['acfatura'] ) ) {
-			$out['acfatura'] = __( 'Fatura', 'ac-fatura-e-arsiv-for-woocommerce' );
+			$out['acfatura'] = __( 'Invoice', 'ac-fatura-e-arsiv-for-woocommerce' );
 		}
 		return $out;
 	}
@@ -199,7 +199,7 @@ class ACFatura_Orders {
 		$number = (string) $order->get_meta( '_acfatura_number' );
 		$url    = ACFatura_Admin::url( 'order', array( 'order_id' => $order->get_id() ) );
 		if ( '' === $status ) {
-			return '<a href="' . esc_url( $url ) . '" class="acfatura-badge acfatura-none">' . esc_html__( 'Kesilmedi', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a>';
+			return '<a href="' . esc_url( $url ) . '" class="acfatura-badge acfatura-none">' . esc_html__( 'Not issued', 'ac-fatura-e-arsiv-for-woocommerce' ) . '</a>';
 		}
 		$text = $label . ( '' !== $number && in_array( $status, array( 'signed', 'cancelled', 'returned', 'partially_returned' ), true ) ? ' · ' . $number : '' );
 		return '<a href="' . esc_url( $url ) . '" class="acfatura-badge acfatura-' . esc_attr( $status ) . '">' . esc_html( $text ) . '</a>';

@@ -4,200 +4,203 @@ Tags: e-arsiv, e-fatura, fatura, gib, yapay zeka
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Yapay zekâ destekli WooCommerce e-Arşiv fatura: KankAI'ye "faturaları imzalat" deyin, siparişleriniz kendi GİB hesabınızdan faturalansın. Kontör yok.
+For sellers in Türkiye: AI-assisted e-Arşiv invoices for WooCommerce from your own GİB account, signed with GİB's SMS code. No credits.
 
 == Description ==
 
-**Sağ alttaki KankAI'ye yazın, imzaya hazır faturaları dizsin; siz yalnızca SMS kodunu girin.** KankAI, WooCommerce fatura eklentisi AC Fatura'nın yapay zekâ yardımcısıdır: "faturaları imzalat" dediğinizde imza kartını hazırlar, aylık özetinizi ve faturası kesilmeyen siparişleri gösterir. Faturayı kendisi imzalamaz; kod sizde kalır.
+**Write to KankAI™ at the bottom right and it lines up the invoices ready to sign; you only enter the SMS code.** KankAI is the AI assistant of AC Fatura, the WooCommerce invoice plugin: when you say "faturaları imzalat" (sign the invoices) it prepares the signing card, and it shows your monthly summary and the orders without an invoice. It does not sign the invoice itself; the code stays with you.
 
-**Bir WooCommerce siparişini saniyeler içinde faturalayın: alıcı, ürünler, kargo ve KDV siparişten gelir, GİB'in gönderdiği SMS koduyla onaylarsınız, müşteriniz PDF'i e-postayla alır. Her pakette bütün özellikler.**
+**Invoice a WooCommerce order in seconds: the buyer, items, shipping and VAT come from the order, you approve with the SMS code GİB sends, and your customer receives the PDF by e-mail. Every feature on every plan.**
 
-AC Fatura, WooCommerce siparişlerinizin e-Arşiv faturalarını GİB e-Arşiv Portalı'ndaki kendi hesabınızdan, kendi adınıza keser. Arada özel entegratör yoktur, kontör satın almazsınız. Fatura GİB'de oluşur ve portalınızda da görünür.
+AC Fatura issues the e-Arşiv invoices of your WooCommerce orders from your own account on the GİB e-Arşiv Portal of Türkiye's Revenue Administration, in your name. No private integrator sits in between and you do not buy credits ("kontör"). The invoice is created at GİB and also appears in your portal.
 
-= Nasıl çalışır? =
+= How does it work? =
 
-1. GİB e-Arşiv Portalı kullanıcı kodunuzu ve şifrenizi bir kez girersiniz.
-2. Sipariş tamamlanınca (isterseniz ödeme alınınca) faturası imza sırasına girer. Alıcı, ürünler, kargo ve KDV siparişten doldurulur.
-3. Faturayı önizler, GİB'in telefonunuza gönderdiği SMS koduyla imzalarsınız. Birden fazla fatura tek kodla birlikte imzalanabilir.
-4. GİB'in kestiği fatura, PDF ekiyle müşterinize e-postayla gider.
+1. You enter your GİB e-Arşiv Portal user code and password once.
+2. When an order is completed (or, if you prefer, paid), its invoice joins the signing queue. The buyer, items, shipping and VAT are filled in from the order.
+3. You preview the invoice and sign it with the SMS code GİB sends to your phone. Several invoices can be signed together with one code.
+4. The invoice issued by GİB goes to your customer by e-mail, with the PDF attached.
 
-= Özellikler =
+= Features =
 
-* Entegratör sözleşmesi ve kontör yok; kendi GİB hesabınızı kullanırsınız
-* Fatura önizleme; tutar siparişle uyuşmazsa uyarı
-* Tek SMS koduyla toplu imza (bir seferde 20 faturaya kadar)
-* Müşteriye PDF ekli fatura e-postası; logo, renk, tasarım ve metin sizin
-* İptal talebi; GİB'in resmi fatura dosyasını (ZIP) ve PDF'ini indirme
-* İnternet satışı bilgileri (ödeme şekli, kargo firması ve vergi numarası, gönderim tarihi) fatura notuna yazılır
-* Ürün satırı başına KDV oranı; döviz siparişlerinde TCMB kuru
-* WooCommerce sipariş listesinde fatura durumu sütunu
-* KankAI fatura yardımcısı: "faturaları imzalat" deyin, imzaya hazır faturaları karta dizsin; SMS kodunu karttaki alana siz girersiniz. Aylık özet, faturası kesilmeyen siparişler ve tek siparişin durumu. Her pakette ücretsiz, Ayarlar'dan kapatılabilir.
-* WooCommerce Yüksek Performanslı Sipariş Depolama (HPOS) uyumlu
+* No integrator contract and no credits; you use your own GİB account
+* Invoice preview; a warning if the amount does not match the order
+* Bulk signing with a single SMS code (up to 20 invoices at a time)
+* Invoice e-mail to the customer with the PDF attached; your logo, colour, design and text
+* Cancellation request; download GİB's official invoice file (ZIP) and its PDF
+* Internet sale details (payment method, shipping company and its tax number, shipping date) are written in the invoice note
+* VAT rate per product line; Central Bank of the Republic of Türkiye exchange rate for foreign-currency orders
+* Invoice status column in the WooCommerce order list
+* KankAI invoice assistant: say "faturaları imzalat" (sign the invoices) and it lines up the invoices ready to sign on a card; you enter the SMS code in the field on the card yourself. Monthly summary, orders without an invoice and the status of a single order. Free on every plan, can be turned off in Settings.
+* Compatible with WooCommerce High-Performance Order Storage (HPOS)
 
-= Kimler için? =
+= Who is it for? =
 
-GİB e-Arşiv Portalı'nı kullanan satıcılar için. Faturalar e-Arşiv olarak kesilir: bireysel müşterilere de şirketlere de (vergi numarası ve unvanla, şirket adına).
+For sellers who use the GİB e-Arşiv Portal. Invoices are issued as e-Arşiv: to individual customers and to companies (in the company's name, with its tax number and title).
 
-Her imza GİB'in SMS kodunu gerektirdiği için faturalar tam otomatik kesilmez. %0 KDV veya "fatura gerekmez" gibi vergi kararları satıcıya aittir.
+Because every signature needs GİB's SMS code, invoices are not issued fully automatically. Tax decisions such as 0% VAT or "no invoice needed" are the seller's.
 
-= Fiyatlar =
+= Prices =
 
-Eklenti ücretsizdir ve bütün özellikler her pakette vardır. AC Fatura hizmetinin paketleri yalnızca aylık fatura sayısında ayrılır (fiyatlara KDV dahildir):
+The plugin is free and every feature is on every plan. The AC Fatura service's plans differ only in the number of invoices a month (prices include VAT):
 
-* Ücretsiz: ayda 10 faturaya kadar
-* Standart 100: ayda 100 faturaya kadar, aylık 399 TL
-* Standart 1000: ayda 1.000 faturaya kadar, aylık 599 TL
-* Standart 1000+: ayda 2.000 faturaya kadar, aylık 999 TL
+* Free: up to 10 invoices a month
+* Standart 100: up to 100 invoices a month, 399 TRY a month
+* Standart 1000: up to 1,000 invoices a month, 599 TRY a month
+* Standart 1000+: up to 2,000 invoices a month, 999 TRY a month
 
-Fatura başına ücret yoktur.
+There is no fee per invoice.
 
-= English =
+= For sellers in Türkiye =
 
-AC Fatura is an AI-assisted WooCommerce invoice plugin for Türkiye: it issues the e-Arşiv invoices of your WooCommerce orders through your own account on the GİB e-Arşiv Portal (the Turkish Revenue Administration's free invoicing portal), in your name. No private integrator sits in between and you do not buy credits ("kontör"). Every invoice is signed with the SMS code GİB sends to your phone; several invoices can be signed with one code. The customer receives the invoice PDF by e-mail. KankAI, the built-in invoice assistant, answers questions about your invoices and lines up the ready ones on a signing card; you request the SMS code and type it in yourself. The plugin's screens are in Turkish, because it serves sellers who invoice under Turkish tax rules. It does not issue e-Fatura. The plugin is free; the AC Fatura service has a free plan (10 invoices a month) and paid plans that differ only in the number of invoices.
+AC Fatura is made for sellers in Türkiye who issue e-Arşiv invoices under Turkish tax rules. It works with the GİB e-Arşiv Portal of the Turkish Revenue Administration (Gelir İdaresi Başkanlığı), so you need a GİB e-Arşiv Portal account. On a site set to Turkish the plugin's screens are in Turkish. It does not issue e-Fatura.
 
 == External services ==
 
-Bu eklenti, GİB'de e-Arşiv fatura kesmek için **AC Fatura hizmetini** (`https://api.faturaservisi.com` adresindeki dış API) kullanır. Hizmeti eklentinin yazarı Alper Cengiz (AC Studio, Berlin, Almanya) sağlar; sunucular Avrupa Birliği'ndedir. Eklenti hizmet olmadan çalışmaz. Eklentiyi kurmak tek başına veri göndermez: veri, bir yönetici eklentinin ilk ekranındaki onay kutusunu işaretleyip "Onayla ve bağlan"a bastıktan sonra gönderilir.
+This plugin uses the **AC Fatura service** (an external API at `https://api.faturaservisi.com`) to issue e-Arşiv invoices at GİB. The service is provided by the plugin's author Alper Cengiz (AC Studio, Berlin, Germany); its servers are in the European Union. The plugin does not work without the service. Installing the plugin sends no data by itself: data is sent only after an administrator ticks the consent box on the plugin's first screen and presses "Agree and connect".
 
-Hizmete ne zaman ne gönderilir:
+What is sent to the service, and when:
 
-* **Site bağlanırken:** site adresiniz ve yönetici e-posta adresi. İsteğin gerçekten sitenizden geldiğini doğrulamak için hizmet, sitenizin REST API'sindeki `ac-fatura/v1/verify` yolunu bir kez okur.
-* **GİB hesabı bağlanırken:** GİB e-Arşiv Portalı kullanıcı kodunuz ve şifreniz. Hizmet bunları sizin adınıza GİB'de fatura kesebilmek için şifreli saklar; WordPress veritabanında tutulmaz. Ayarlardaki "Bağlantıyı kaldır" şifreyi hizmetten siler.
-* **Eklenti ekranları açılınca ve günde bir kez:** sitenin bağlantı, paket ve fatura durumları sorulur; listede görünen siparişlerin yalnızca kayıt numarası gider. Sipariş bilgisi gitmez.
-* **Fatura önizlenirken, kesilirken veya e-postayla gönderilirken:** o siparişin numarası ve tarihi, alıcının adı, adresi, telefonu ve e-posta adresi, varsa T.C. kimlik / vergi numarası, ürün satırları, tutarlar, ödeme ve kargo bilgileri. Hizmet bunları GİB'e iletir ve saklamaz; sipariş numarasını, fatura numarasını, ETTN'yi, tutarı, imza tarihini, durumu ve imzalayan GİB hesabının kodunu tutar.
-* **Sipariş tamamlanınca veya ödeme alınınca:** yalnızca sipariş numarası (imza sırasına almak için).
-* **Paket satın alınırken:** size keseceğimiz faturanın bilgileri (ad/unvan, vergi numarası, adres, e-posta; kartla ödemede telefon).
-* **Yardım formu gönderilirken:** mesajınız ve cevap adresiniz.
-* **Site bağlantısı kaldırılınca ya da eklenti silinince:** hizmetten verilerin silinmesi istenir. GİB kullanıcı kodu ve şifresi, firma bilgileri, ayarlar, şablonlar, imza sırası, KankAI sayaçları ve ödenmemiş paket talepleri silinir. Yeniden bağlanınca aynı siparişe ikinci fatura kesilmesin diye faturası kesilmiş ya da "gerekmiyor" işaretli siparişlerin numarası, fatura numarası, ETTN'si, tutarı ve durumu; ödenen paketlerin kaydı da kestiğimiz fatura için tutulur. Müşteri bilgisi tutulmaz. Eklenti silinirken hizmete ulaşılamazsa istek gitmez; bu yüzden önce Ayarlar'dan kaldırın.
-* **KankAI'ye mesaj yazıldığında:** mesajınız, son birkaç mesaj ve son 30 siparişinizin numarası, tarihi, durumu ve tutarı. Alıcının adı, adresi, e-postası, telefonu ve kimlik / vergi numarası gönderilmez. SMS kodu KankAI'ye hiç gönderilmez; yalnızca imza adımına gider. Sohbet saklanmaz. KankAI Ayarlar'dan kapatılabilir.
+* **When the site is connected:** your site address and the administrator e-mail address. To verify that the request really comes from your site, the service reads the `ac-fatura/v1/verify` route of your site's REST API once.
+* **When the GİB account is connected:** your GİB e-Arşiv Portal user code and password. The service stores them encrypted so that it can issue invoices at GİB in your name; they are not kept in the WordPress database. "Disconnect" in Settings deletes the password from the service.
+* **When the plugin's screens are opened and once a day:** the site's connection, plan and invoice statuses are requested; only the ID of the orders shown in the list is sent. No order details are sent.
+* **When an invoice is previewed, issued or e-mailed:** that order's number and date, the buyer's name, address, phone and e-mail address, the TR identity / tax number if any, the product lines, amounts, payment and shipping details. The service passes them on to GİB and does not store them; it keeps the order number, invoice number, ETTN, amount, signing date, status and the code of the signing GİB account.
+* **When an order is completed or payment is received:** only the order number (to put it in the signing queue).
+* **When a plan is bought:** the details for the invoice we issue to you (name/title, tax number, address, e-mail; for a card payment, phone).
+* **When the help form is sent:** your message and reply address.
+* **When the site is disconnected or the plugin is deleted:** the service is asked to delete the data. The GİB user code and password, company details, settings, templates, signing queue, KankAI counters and unpaid plan requests are deleted. So that the same order is not invoiced twice after reconnecting, the number, invoice number, ETTN, amount and status of orders that were invoiced or marked "not needed" are kept, and the record of paid plans is kept for the invoice we issued. No customer data is kept. If the service cannot be reached while the plugin is being deleted, the request is not sent; so disconnect in Settings first.
+* **When a message is written to KankAI:** your message, the last few messages and the number, date, status and amount of your last 30 orders. The buyer's name, address, e-mail, phone and identity / tax number are not sent. The SMS code is never sent to KankAI; it goes only to the signing step. The chat is not stored. KankAI can be turned off in Settings.
 
-Faturayı kesmek için hizmet, hesabınızla **GİB e-Arşiv Portalı**na (earsivportal.efatura.gov.tr; T.C. Gelir İdaresi Başkanlığı) bağlanır ve fatura e-postasını **Resend** (resend.com) üzerinden gönderir. Döviz siparişlerinde kur **T.C. Merkez Bankası**ndan (tcmb.gov.tr) okunur. KankAI'nin yanıtları **Google Cloud Vertex AI** (Gemini, Avrupa Birliği uç noktası; cloud.google.com/vertex-ai) ile üretilir; Google bu veriyi model eğitmek için kullanmaz. Paket kartla alınırsa ödeme, hizmetin ödeme sayfasında **PayTR**'ın (paytr.com; PayTR Ödeme ve Elektronik Para Kuruluşu A.Ş.) güvenli ödeme formunda yapılır; kart bilgileri ne eklentiye ne hizmete ulaşır. PayTR'a paketin adı, tutarı, fatura bilgilerinizden ad, adres, e-posta ve telefon ile ödeme yapılan IP adresi iletilir.
+To issue the invoice the service connects with your account to the **GİB e-Arşiv Portal** (earsivportal.efatura.gov.tr; Revenue Administration of the Republic of Türkiye) and sends the invoice e-mail through **Resend** (resend.com). For foreign-currency orders the exchange rate is read from the **Central Bank of the Republic of Türkiye** (tcmb.gov.tr). KankAI's replies are generated with **Google Cloud Vertex AI** (Gemini, European Union endpoint; cloud.google.com/vertex-ai); Google does not use this data to train models. If a plan is bought by card, payment is made on the service's payment page in the secure payment form of **PayTR** (paytr.com; PayTR Ödeme ve Elektronik Para Kuruluşu A.Ş.); card details reach neither the plugin nor the service. PayTR receives the plan name, the amount, the name, address, e-mail and phone from your billing details, and the IP address the payment is made from.
 
-**English:** This plugin relies on the AC Fatura service, an external API at `https://api.faturaservisi.com`, provided by the plugin's author Alper Cengiz (AC Studio), Berlin, Germany, with servers in the European Union. Nothing is sent until an administrator ticks the consent box and presses "Onayla ve bağlan" (Agree and connect). It sends: the site address and administrator e-mail when connecting (and reads the site's `ac-fatura/v1/verify` REST route once to verify the request); the GİB portal user code and password when connecting the GİB account (stored encrypted by the service, not in WordPress; "Bağlantıyı kaldır" deletes it); the order's number, date, buyer name, address, phone, e-mail, national ID / tax number if present, line items, amounts, payment and shipping details when previewing, issuing or e-mailing an invoice (passed on to GİB, not stored; the order number, invoice number, ETTN, total, signing date, status and the code of the signing GİB account are kept); only the order number when an order is completed or paid; when the plugin's screens are opened and once a day, a request for the site's connection, plan and invoice statuses (with the ids of the listed orders only); when the site is disconnected or the plugin is deleted, a request to delete the site's data (the GİB user code and password, company data, settings, templates, queue, KankAI counters and unpaid purchases are deleted; which orders already have an invoice, and paid purchases, are kept, without buyer data); billing details (and, for a card payment, a phone number) when buying a plan; your message and reply address when using the help form; when you write to KankAI, your message, the last few messages and the number, date, status and total of your 30 most recent orders (no buyer name, address, e-mail, phone or ID number; the SMS code is never sent to KankAI; the chat is not stored). The service connects to the GİB e-Arşiv Portal (earsivportal.efatura.gov.tr), sends invoice e-mails through Resend (resend.com) and reads exchange rates from the Central Bank of the Republic of Türkiye (tcmb.gov.tr). KankAI's answers are generated with Google Cloud Vertex AI (Gemini, European Union endpoint). A plan paid by card is paid on the service's payment page in the secure form of PayTR (paytr.com); card details reach neither the plugin nor the service, and PayTR receives the plan name, the amount, your name, address, e-mail and phone, and the IP address the payment is made from.
 
-* Hizmet / Service: [Kullanım koşulları / Terms of use](https://alpercengiz.com/acfatura/terms/) · [Gizlilik politikası / Privacy policy](https://alpercengiz.com/acfatura/privacy/) · [Veri işleme sözleşmesi / Data processing agreement](https://alpercengiz.com/acfatura/dpa/)
-* GİB: [e-Arşiv Portalı](https://earsivportal.efatura.gov.tr/) · [gib.gov.tr](https://www.gib.gov.tr/)
+* Service: [Terms of use](https://alpercengiz.com/acfatura/terms/) · [Privacy policy](https://alpercengiz.com/acfatura/privacy/) · [Data processing agreement](https://alpercengiz.com/acfatura/dpa/)
+* GİB: [e-Arşiv Portal](https://earsivportal.efatura.gov.tr/) · [gib.gov.tr](https://www.gib.gov.tr/)
 * Resend: [Terms](https://resend.com/legal/terms-of-service) · [Privacy](https://resend.com/legal/privacy-policy)
 * Google Cloud Vertex AI: [Terms](https://cloud.google.com/terms) · [Privacy](https://cloud.google.com/terms/cloud-privacy-notice)
-* PayTR: [Gizlilik / Privacy](https://www.paytr.com/gizlilik-politikasi) · [KVKK](https://www.paytr.com/kisisel-verilerin-korunmasi)
+* PayTR: [Privacy](https://www.paytr.com/gizlilik-politikasi) · [KVKK](https://www.paytr.com/kisisel-verilerin-korunmasi)
 
 == Installation ==
 
-1. Eklentiyi kurun ve etkinleştirin (WooCommerce gerekir).
-2. WooCommerce → AC Fatura'yı açın, veri aktarımını onaylayın ve "Onayla ve bağlan"a basın.
-3. Ayarlar sekmesinde GİB kullanıcı kodunuzu ve şifrenizi girin, imza telefonunu doğrulayın ve kargo firmanızı tanımlayın.
-4. Siparişlerinizi Faturalar sekmesinden faturalayın.
+1. Install and activate the plugin (WooCommerce is required).
+2. Open WooCommerce → AC Fatura, approve the data transfer and press "Agree and connect".
+3. In the Settings tab, enter your GİB user code and password, verify the signing phone and add your shipping company.
+4. Invoice your orders from the Invoices tab.
 
-Sitenizin internetten erişilebilir olması ve REST API'sinin kapatılmamış olması gerekir.
+Your site must be reachable from the internet and its REST API must not be turned off.
 
 == Frequently Asked Questions ==
 
-= e-Fatura keser mi? =
+= Does it issue e-Fatura? =
 
-Hayır. Yalnızca GİB e-Arşiv Portalı üzerinden e-Arşiv fatura keser.
+No. It issues only e-Arşiv invoices, through the GİB e-Arşiv Portal.
 
-= Kontör veya entegratör sözleşmesi gerekir mi? =
+= Are credits or an integrator contract needed? =
 
-Hayır. Faturalar kendi GİB e-Arşiv Portalı hesabınızdan kesilir.
+No. Invoices are issued from your own GİB e-Arşiv Portal account.
 
-= Faturalar otomatik kesilir mi? =
+= Are invoices issued automatically? =
 
-Sipariş imza sırasına otomatik girer; imzalamak için GİB'in SMS kodunu girersiniz. Birden fazla fatura tek kodla imzalanabilir.
+The order joins the signing queue automatically; to sign, you enter GİB's SMS code. Several invoices can be signed with one code.
 
-= Müşteriden T.C. kimlik numarası ister mi? =
+= Does it ask the customer for a TR identity number? =
 
-Hayır, ödeme sayfanıza alan eklemez. Siparişte bir fatura alanı eklentisinin kaydettiği geçerli bir numara varsa o kullanılır; yoksa nihai tüketici numarası (11111111111) yazılır.
+No, it adds no field to your checkout page. If the order has a valid number saved by an invoice-fields plugin, that number is used; otherwise the final-consumer number (11111111111) is used.
 
-= GİB şifrem nerede tutulur? =
+= Where is my GİB password kept? =
 
-AC Fatura hizmetinde, şifreli olarak. WordPress'te tutulmaz ve hiçbir ekranda gösterilmez.
+On the AC Fatura service, encrypted. It is not kept in WordPress and is never shown on any screen.
 
-= Müşteri verisi saklanır mı? =
+= Is customer data stored? =
 
-Hayır. Sipariş bilgileri fatura kesilirken hizmete gönderilir ve saklanmaz; hizmet sipariş numarasını, fatura numarasını, ETTN'yi, tutarı, imza tarihini ve durumu tutar. Müşterinin adı, adresi, e-postası ve kimlik / vergi numarası tutulmaz.
+No. Order details are sent to the service when an invoice is issued and are not stored; the service keeps the order number, invoice number, ETTN, amount, signing date and status. The customer's name, address, e-mail and identity / tax number are not kept.
 
-= KankAI nedir, faturayı kendisi imzalar mı? =
+= What is KankAI, and does it sign invoices itself? =
 
-KankAI, eklentinin içindeki fatura yardımcısıdır. Faturalarınızı sorabilir, "faturaları imzalat" diyerek imza kartı isteyebilirsiniz. Faturayı kendisi imzalamaz: SMS kodunu karttan siz istersiniz ve kodu karttaki alana kendiniz girersiniz. Kod KankAI'ye gitmez. Vergi, muhasebe ya da hukuk tavsiyesi vermez. Her pakette ücretsizdir (günde 30 mesaj) ve Ayarlar'dan kapatılabilir.
+KankAI is the invoice assistant inside the plugin. You can ask about your invoices, and ask for a signing card by saying "faturaları imzalat" (sign the invoices). It does not sign the invoice itself: you request the SMS code from the card and enter the code in the field on the card yourself. The code never goes to KankAI. It gives no tax, accounting or legal advice. It is free on every plan (30 messages a day) and can be turned off in Settings.
 
-= Nasıl ödeme yaparım? =
+= How do I pay? =
 
-Paketler sekmesinden bir paket seçin. **Kartla öde** derseniz PayTR güvenli ödeme sayfası yeni sekmede açılır; tek çekim ya da taksit seçebilirsiniz (taksitte bankanın vade farkı alıcıya aittir) ve paket ödeme onaylanınca hemen açılır. **Havale** ile öderseniz banka bilgileri ve size özel bir referans kodu gösterilir; "Ödemeyi yaptım"a bastığınızda GİB hesabınızın ilk bildirimiyse paket hemen geçici olarak açılır ve ödemeniz kontrol edilince kalıcı olur; diğer bildirimlerde kontrol edilince açılır (genellikle 1 iş günü).
+Choose a plan in the Plans tab. With **Pay by card** the PayTR secure payment page opens in a new tab; you can choose a single payment or instalments (for instalments, the bank's instalment charge is paid by the buyer), and the plan opens as soon as the payment is approved. If you pay by **bank transfer**, the bank details and a reference code just for you are shown; when you press "I have paid", the plan opens temporarily at once if it is your GİB account's first notice, and becomes permanent once your payment is checked; on later notices it opens once checked (usually 1 business day).
 
-= Paketim sürerken başka bir pakete geçersem ne olur? =
+= What happens if I switch to another plan while mine is running? =
 
-Aynı paketi alırsanız yeni süre, bitiş tarihinin sonuna eklenir. Daha büyük bir paket hemen başlar; önceki ödemenizin kullanmadığınız süresinin karşılığı yeni pakete gün olarak eklenir. Daha küçük bir paket, şimdiki paketiniz bitince kendiliğinden başlar; başladığı ay fatura sayacı o günden sıfırdan sayılır, sonraki aylarda her ayın başında sıfırlanır. Promosyon koduyla ücretsiz açılan sürenin yeni pakete aktarılacak bir karşılığı yoktur.
+If you buy the same plan, the new period is added to the end of your current one. A bigger plan starts at once; the unused part of your previous payment is added to the new plan as days. A smaller plan starts by itself when your current plan ends; in the month it starts, the invoice counter counts from zero from that day, and in later months it resets at the start of each month. A period opened free with a promo code has no value to carry over to a new plan.
 
-= Promosyon kodum var, nasıl kullanırım? =
+= I have a promo code; how do I use it? =
 
-Ücretli paketi olmayan sitede Paketler sekmesindeki "Promosyon kodunuz var mı?" kutusuna kodu yazıp "Kodu uygula"ya basın. Standart 1000 paketi 30 gün ücretsiz açılır. Kart ya da ödeme bilgisi istenmez, süre bitince ücret çekilmez; devam etmek isterseniz paketi kartla ya da havaleyle alırsınız. Her kod bir kez, her site tek kod kullanabilir.
+On a site with no paid plan, type the code in the "Have a promo code?" box in the Plans tab and press "Apply code". The Standart 1000 plan opens free for 30 days. No card or payment details are asked for and nothing is charged when the period ends; if you want to continue, you buy the plan by card or bank transfer. Each code can be used once, and each site can use one code.
 
 == Screenshots ==
 
-1. KankAI yapay zekâ fatura yardımcısı: "faturaları imzalat" deyin, imza kartı hazır; SMS kodu karttaki alana girilir
-2. Fatura listesi: siparişler, fatura durumları ve toplu imza
-3. Fatura önizlemesi: alıcı, satırlar, KDV ve internet satışı notu siparişten gelir
-4. Ayarlar: GİB bağlantısı, fatura kuralları ve e-posta
-5. Paketler ve ödeme
+1. KankAI, the AI invoice assistant: say "faturaları imzalat" (sign the invoices) and the signing card is ready; the SMS code is entered in the field on the card
+2. Invoice list: orders, invoice statuses and bulk signing
+3. Invoice preview: buyer, lines, VAT and the internet sale note come from the order
+4. Settings: GİB connection, invoice rules and e-mail
+5. Plans and payment
 
 == Changelog ==
 
+= 1.4.6 =
+* Ready for translation on WordPress.org: the plugin's texts are now written in English as source texts, and the Turkish translation is included in the plugin. Sites set to Turkish see the same Turkish screens as before.
+* The readme and the plugin description now say that the plugin is for sellers in Türkiye.
+
 = 1.4.5 =
-* GİB bağlantısı durduğunda uyarıda "Yeniden dene" düğmesi var: kayıtlı şifrenizle tek bir giriş denenir, başarılı olursa bağlantı hemen düzelir.
-* GİB hesabınızda o sırada başka bir oturum açıksa (örneğin portalı tarayıcınızda açtıysanız) bağlantı artık "durdu" sayılmaz; işlem birkaç dakika sonra kendiliğinden yeniden denenir.
-* Otomatik fatura e-postası gönderilemediyse sipariş sayfasında uyarı gösterilir; faturayı oradan elle gönderebilirsiniz.
+* When the GİB connection stops, the warning has a "Retry" button: a single login is tried with your saved password, and if it works the connection is fixed at once.
+* If another session is open on your GİB account at that moment (for example, you opened the portal in your browser), the connection is no longer treated as "stopped"; the action is retried by itself a few minutes later.
+* If the automatic invoice e-mail could not be sent, the order page shows a warning; you can send the invoice by hand from there.
 
 = 1.4.4 =
-* Kurumsal faturada önizlemedeki "Alıcı" satırı artık şirket unvanını gösterir (fatura zaten unvan ve vergi numarasıyla kesiliyordu).
-* Yardım ve tanıtım metni düzeltildi: e-Arşiv fatura şirketlere de vergi numarası ve unvanla, şirket adına kesilir.
-* Paketler: AC Pazaryerleri'nin faturalı paketi sürerken "AC Pazaryerleri paketinize dahil" yazar ve aynı paketi ayrıca satın almanız gerekmez.
+* For a company invoice, the "Buyer" line in the preview now shows the company title (the invoice was already issued with the title and tax number).
+* Help and description text corrected: e-Arşiv invoices are also issued to companies, in the company's name, with the tax number and title.
+* Plans: while AC Pazaryerleri's plan with invoicing runs, "Included in your AC Pazaryerleri plan" is shown and you do not need to buy the same plan separately.
 
 = 1.4.3 =
-* Telefon: sipariş sayfasındaki fatura görünümü ve e-posta önizlemesi ekrana sığar, "Yakınlaştır" faturayı gerçek boyutta gösterir; form alanları ve düğmeler büyüdü, kargo firmasının vergi numarası ve e-posta konusu tam görünür.
-* KankAI: robot biraz yukarıda durur ve basılı tutup sürükleyerek istediğiniz yere taşınır; yeri tarayıcınızda hatırlanır. Yeni görünüm (siyah eldiven).
+* Phone: the invoice look on the order page and the e-mail preview fit the screen, and "Zoom in" shows the invoice at real size; form fields and buttons are bigger, and the shipping company's tax number and the e-mail subject are shown in full.
+* KankAI: the robot sits a little higher and can be moved anywhere by pressing and dragging; its place is remembered in your browser. New look (black gloves).
 
 = 1.4.2 =
-* Tutar farkı: fatura toplamı sipariş toplamından farklıysa uyarı gösterilir; tutar doğruysa onay kutusunu işaretleyip imzalayabilirsiniz. Eksi ücret satırları (puan, indirim) iskonto olarak yazılır.
-* Toplu imza daha hızlı: müşteri e-postaları imzadan sonra arka planda, sipariş başına ayrı gönderilir; ulaşılamayan hizmet yeniden denenir.
-* "Bu sitenin bağlantısını kaldır ve verileri sil" ve eklentiyi silmek, hizmetteki GİB şifresini ve ayarları da siler. Yeniden bağlanan sitede GİB hesabı, önceki bağlantı kanıtlanamazsa yeniden girilir.
-* Paketler: paketiniz sürerken başka bir paket almanın ne yapacağı satın almadan önce yazılır. Büyük pakete geçince ödediğiniz sürenin kalanı gün olarak eklenir; küçük paket, şimdiki paketiniz bitince başlar.
-* İmza: GİB listesinde görünmeyen bir taslaktan vazgeçmek için e-Arşiv Portal'da baktığınızı onaylamanız istenir; aynı siparişe ikinci fatura kesilmez.
-* Güvenlik ve kullanım: işlemler yalnızca düğmeyle ve ayrı doğrulamayla çalışır, geri alınamaz işlemlerde onay sorulur; ekran okuyucu etiketleri eklendi; ekranlar hizmete tek istekle açılır.
+* Amount difference: if the invoice total differs from the order total, a warning is shown; if the amount is right, tick the confirmation box and sign. Negative fee lines (points, discounts) are written as discounts.
+* Faster bulk signing: customer e-mails are sent in the background after signing, one per order; an unreachable service is retried.
+* "Disconnect this site and delete its data" and deleting the plugin also delete the GİB password and settings on the service. On a reconnected site, the GİB account is entered again if the earlier connection cannot be proven.
+* Plans: what buying another plan while yours is running will do is shown before you buy. Moving to a bigger plan adds the rest of your paid period as days; a smaller plan starts when your current plan ends.
+* Signing: to cancel a draft that does not appear in GİB's list, you are asked to confirm that you have checked the e-Arşiv Portal; the same order is not invoiced twice.
+* Security and usability: actions run only from a button and with a separate check, and irreversible actions ask for confirmation; screen-reader labels added; the screens open with a single request to the service.
 
 = 1.4.1 =
-* Yardım: arama kutusu ve tek açılır soru listesi; paketler ve aylık sınır, promosyon kodu, toplu imza, KankAI, sık karşılaşılan sorunlar ve "müşterim faturanın gelmediğini söylüyor" konuları eklendi.
-* KankAI: yazı kutusu sohbet uzayınca da panelin altında kalır; soru cümlesi ("kesebilir miyim?") imza kartı açmaz.
+* Help: search box and a single expandable question list; topics added on plans and the monthly limit, promo codes, bulk signing, KankAI, common problems and "my customer says the invoice did not arrive".
+* KankAI: the text box stays at the bottom of the panel even when the chat gets long; a question ("can I issue it?") no longer opens a signing card.
 
 = 1.4.0 =
-* Paketler: **Kartla öde** (PayTR güvenli ödeme sayfası, tek çekim ya da taksit). Paket ödeme onaylanınca hemen açılır. Havale seçeneği aynen duruyor.
-* İlk ekrandaki onay metni, servise giden bütün verileri sayar: sipariş tamamlanınca giden sipariş numarası, günlük paket kontrolü, KankAI, paket satın alma ve Yardım formu.
-* Paket bitiş uyarısı yalnızca AC Fatura sayfasında görünür.
+* Plans: **Pay by card** (PayTR secure payment page, single payment or instalments). The plan opens as soon as the payment is approved. Bank transfer is still available.
+* The consent text on the first screen lists all data sent to the service: the order number sent when an order is completed, the daily plan check, KankAI, buying a plan and the Help form.
+* The plan expiry warning appears only on the AC Fatura page.
 
 = 1.3.2 =
-* Ödeme ve tamamlanma anında AC Fatura'ya giden bildirim artık WooCommerce'in arka plan işleriyle (Action Scheduler) gönderiliyor: müşterinin ödeme sayfası AC Fatura'yı beklemez.
+* The notice sent to AC Fatura when an order is paid or completed now goes through WooCommerce's background jobs (Action Scheduler): the customer's checkout page does not wait for AC Fatura.
 
 = 1.3.1 =
-* Paketler: promosyon kodu kutusu. AC Studio'nun verdiği kodla Standart 1000 paketi 30 gün ücretsiz açılır; süre bitince kendiliğinden ücret çekilmez.
-* Paket süresi dolunca "Paketiniz doldu; ... tarihine kadar yenilemeniz gerekli" bilgisi.
+* Plans: promo code box. A code from AC Studio opens the Standart 1000 plan free for 30 days; nothing is charged automatically when the period ends.
+* When the plan expires, the notice "Your plan has expired; you need to renew it by ..." is shown.
 
 = 1.3.0 =
-* KankAI fatura yardımcısı: sağ alttaki robotla sohbet; aylık özet, imzaya hazır siparişler, faturası kesilmeyen siparişler ve tek siparişin durumu.
-* "Faturaları imzalat" denince imza kartı: SMS kartta istenir, kod karttaki alana girilir. Kod KankAI'ye gitmez.
-* Ayarlar'da KankAI'yi gösterme / kapatma seçeneği.
+* KankAI invoice assistant: chat with the robot at the bottom right; monthly summary, orders ready to sign, orders without an invoice and the status of a single order.
+* Saying "faturaları imzalat" (sign the invoices) opens a signing card: the SMS is requested on the card and the code is entered in the field on the card. The code never goes to KankAI.
+* Option in Settings to show or turn off KankAI.
 
 = 1.2.0 =
-* Ayarlar'a "Fatura görünümü şablonu" bölümü: logo (ortam kütüphanesinden), 4 şablon, renk paleti, alt not, iade bölümü ve fatura notu seçenekleri.
-* Sipariş sayfasında logolu, şablonlu "Fatura görünümü": yazdırma ve PDF olarak kaydetme.
-* Paketler: ilk 10 firmaya özel kurucu teklifi (Standart 1000+, yıllık) ve "entegratör yok, kontör yok" satırı.
+* "Invoice look template" section in Settings: logo (from the media library), 4 templates, colour palette, footer note, return section and invoice note options.
+* "Invoice look" with your logo and template on the order page: print or save as PDF.
+* Plans: founder offer for the first 10 companies (Standart 1000+, yearly) and a "no integrator, no credits" line.
 
 = 1.1.0 =
-* Ekranlar Shopify uygulamasıyla aynı görünüme getirildi: hap sekmeler, renkli bölüm kartları, Polaris düğme, alan ve tablolar.
-* Paketler sayfasında Shopify uygulamasındaki gibi paket kartları ve "Bu paketi seç" düğmesi.
-* Havale ekranındaki paket açılış metni düzeltildi.
+* The screens now look the same as the Shopify app: pill tabs, coloured section cards, Polaris buttons, fields and tables.
+* Plan cards and a "Choose this plan" button on the Plans page, as in the Shopify app.
+* The plan opening text on the bank transfer screen corrected.
 
 = 1.0.0 =
-* İlk sürüm.
+* First release.

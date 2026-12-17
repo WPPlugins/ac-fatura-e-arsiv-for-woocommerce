@@ -1,0 +1,1838 @@
+# Copyright (C) 2026 AC Studio
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AC Fatura 1.4.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ac-fatura-e-arsiv-for-woocommerce\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr_TR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: ac-fatura-e-arsiv-for-woocommerce\n"
+#. Plugin Name of the plugin
+#: ac-fatura-e-arsiv-for-woocommerce.php
+msgid "AC Fatura – Yapay Zekâ Destekli e-Arşiv Fatura for WooCommerce"
+msgstr "AC Fatura – Yapay Zekâ Destekli e-Arşiv Fatura for WooCommerce"
+
+#. Description of the plugin
+#: ac-fatura-e-arsiv-for-woocommerce.php
+msgid "For merchants in Türkiye: issue GİB e-Arşiv invoices for your WooCommerce orders from your own GİB e-Arşiv Portal account, signed with GİB's SMS code. KankAI™, the AI assistant, lines up the invoices ready to sign. No integrator, no credits. 10 invoices a month free."
+msgstr "Türkiye'deki satıcılar için: WooCommerce siparişlerinizin GİB e-Arşiv faturasını kendi GİB e-Arşiv Portal hesabınızdan, GİB'in SMS koduyla imzalayarak kesin. Yapay zekâ yardımcısı KankAI™ imzaya hazır faturaları dizer. Entegratör ve kontör yok. Ayda 10 fatura ücretsiz."
+
+#: ac-fatura-e-arsiv-for-woocommerce.php:57
+msgid "AC Fatura does not work without WooCommerce being active."
+msgstr "AC Fatura, WooCommerce etkin olmadan çalışmaz."
+
+#: includes/class-acfatura-admin.php:59 includes/class-acfatura-admin.php:375 includes/class-acfatura-kankai.php
+msgid "Invoices"
+msgstr "Faturalar"
+
+#: includes/class-acfatura-admin.php:271
+msgid "Cancel anyway"
+msgstr "Yine de vazgeç"
+
+#: includes/class-acfatura-admin.php:319
+#, php-format
+msgid "AC Fatura: your %1$s plan expires on %2$s."
+msgstr "AC Fatura: %1$s paketinizin süresi %2$s tarihinde doluyor."
+
+#: includes/class-acfatura-admin.php:319
+#, php-format
+msgid "AC Fatura: your %1$s plan expired on %2$s; after a short grace period the site will return to the Free plan."
+msgstr "AC Fatura: %1$s paketinizin süresi %2$s tarihinde doldu; kısa bir ek sürenin ardından Ücretsiz pakete dönülecek."
+
+#: includes/class-acfatura-admin.php:320
+msgid "Renew plan"
+msgstr "Paketi yenile"
+
+#: includes/class-acfatura-admin.php:327
+msgid "You are not allowed to view this page."
+msgstr "Bu sayfayı görme yetkiniz yok."
+
+#: includes/class-acfatura-admin.php:376 includes/class-acfatura-admin.php:397 includes/class-acfatura-kankai.php
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: includes/class-acfatura-admin.php:377 includes/class-acfatura-kankai.php
+msgid "Plans"
+msgstr "Paketler"
+
+#: includes/class-acfatura-admin.php:378 includes/class-acfatura-kankai.php
+msgid "Help"
+msgstr "Yardım"
+
+#: includes/class-acfatura-admin.php:381
+msgid "AC Fatura sections"
+msgstr "AC Fatura bölümleri"
+
+#: includes/class-acfatura-admin.php:390
+msgid "Demo mode"
+msgstr "Demo modu"
+
+#: includes/class-acfatura-admin.php:390
+#, php-format
+msgid "This site is connected to the demo account: no invoice is sent to GİB and no SMS arrives. When an SMS code is asked for, enter %s."
+msgstr "Bu site demo hesabına bağlı: hiçbir fatura GİB'e gönderilmez ve SMS gelmez. SMS kodu istendiğinde %s yazın."
+
+#: includes/class-acfatura-admin.php:393
+msgid "The GİB connection has stopped."
+msgstr "GİB bağlantısı durdu."
+
+#: includes/class-acfatura-admin.php:393
+msgid "GİB did not accept the last login. First press \"Retry\"; if that does not help, reconnect below with the same password, or enter the new one if your password has changed. No invoice can be issued until the connection works again."
+msgstr "GİB son girişi kabul etmedi. Önce \"Yeniden dene\"ye basın; olmazsa aşağıdan aynı şifreyle yeniden bağlanın, şifreniz değiştiyse yenisini girin. Bağlantı düzelene kadar fatura kesilemez."
+
+#: includes/class-acfatura-admin.php:393
+msgid "GİB did not accept the last login. First press \"Retry\"; if that does not help, reconnect in Settings with the same password, or enter the new one if your password has changed. No invoice can be issued until the connection works again."
+msgstr "GİB son girişi kabul etmedi. Önce \"Yeniden dene\"ye basın; olmazsa Ayarlar'dan aynı şifreyle yeniden bağlanın, şifreniz değiştiyse yenisini girin. Bağlantı düzelene kadar fatura kesilemez."
+
+#: includes/class-acfatura-admin.php:395
+msgid "Retry"
+msgstr "Yeniden dene"
+
+#: includes/class-acfatura-admin.php:447 includes/class-acfatura-kankai.php:126
+msgid "You are not allowed to do this."
+msgstr "Bu işlem için yetkiniz yok."
+
+#: includes/class-acfatura-admin.php:454
+msgid "This cannot be done through a link; use the button on the page."
+msgstr "Bu işlem bağlantıyla yapılamaz; sayfadaki düğmeyi kullanın."
+
+#: includes/class-acfatura-admin.php:464
+msgid "To continue you need to approve the data transfer."
+msgstr "Devam etmek için veri aktarımını onaylamanız gerekir."
+
+#: includes/class-acfatura-admin.php:468
+msgid "Your site is connected to AC Fatura. Now connect your GİB account."
+msgstr "Siteniz AC Fatura'ya bağlandı. Şimdi GİB hesabınızı bağlayın."
+
+#: includes/class-acfatura-admin.php:564
+msgid "First select orders from the list."
+msgstr "Önce listeden sipariş seçin."
+
+#: includes/class-acfatura-admin.php:675
+msgid "This site's AC Fatura connection has been removed."
+msgstr "Bu sitenin AC Fatura bağlantısı kaldırıldı."
+
+#: includes/class-acfatura-admin.php:677
+msgid "The service could not be reached, so the data was not deleted and the connection was not removed. Please try again a little later."
+msgstr "Servise ulaşılamadığı için veriler silinemedi ve bağlantı kaldırılmadı. Biraz sonra yeniden deneyin."
+
+#: includes/class-acfatura-admin.php:705
+msgid "The document could not be retrieved."
+msgstr "Belge alınamadı."
+
+#: includes/class-acfatura-admin.php:711
+msgid "The document could not be read."
+msgstr "Belge okunamadı."
+
+#: includes/class-acfatura-api.php:54
+msgid "The AC Fatura service could not be reached. Please try again a little later."
+msgstr "AC Fatura servisine ulaşılamadı. Lütfen biraz sonra yeniden deneyin."
+
+#: includes/class-acfatura-api.php:61
+msgid "The AC Fatura service gave an unexpected response."
+msgstr "AC Fatura servisi beklenmeyen bir yanıt verdi."
+
+#: includes/class-acfatura-api.php:82
+msgid "First set up the AC Fatura connection."
+msgstr "Önce AC Fatura bağlantısını kurun."
+
+#: includes/class-acfatura-kankai.php:206
+msgid "The confirmation box appears on the Invoices page when you press \"Cancel, delete the drafts\"."
+msgstr "Onay kutusu Faturalar sayfasında, \"Vazgeç, taslakları sil\"e basınca çıkar."
+
+#: includes/class-acfatura-kankai.php:213
+msgid "Unknown action."
+msgstr "Bilinmeyen işlem."
+
+#: includes/class-acfatura-orders.php:169 includes/class-acfatura-orders.php:173 includes/views/invoices.php:120
+msgid "Invoice"
+msgstr "Fatura"
+
+#: includes/class-acfatura-orders.php:202
+msgid "Not issued"
+msgstr "Kesilmedi"
+
+#: includes/views/consent.php:11
+msgid "Invoice your orders from your own GİB e-Arşiv account"
+msgstr "Siparişlerinizi kendi GİB e-Arşiv hesabınızdan faturalayın"
+
+#: includes/views/consent.php:12
+msgid "No integrator and no credits: invoices are issued from your own GİB e-Arşiv Portal account, in your name, and signed with GİB's SMS code. 10 invoices a month are free; every feature is open on the free plan too."
+msgstr "Entegratör ve kontör yok: faturalar sizin GİB e-Arşiv Portal hesabınızdan, sizin adınıza kesilir ve GİB'in SMS koduyla imzalanır. Ayda 10 fatura ücretsizdir; bütün özellikler ücretsiz pakette de açıktır."
+
+#: includes/views/consent.php:16
+msgid "Before you start: which data goes where?"
+msgstr "Başlamadan önce: hangi veri nereye gider?"
+
+#: includes/views/consent.php:17
+msgid "To issue invoices this plugin uses the AC Fatura service (AC Studio, servers in the European Union). No data is sent from your site until you give your consent below."
+msgstr "Bu eklenti fatura kesmek için AC Fatura servisini (AC Studio, sunucular Avrupa Birliği'nde) kullanır. Siz aşağıda onay verene kadar sitenizden hiçbir veri gönderilmez."
+
+#: includes/views/consent.php:19
+msgid "Your GİB user code and password:"
+msgstr "GİB kullanıcı kodunuz ve şifreniz:"
+
+#: includes/views/consent.php:19
+msgid "are sent to the service so that invoices can be issued in your name on the GİB e-Arşiv Portal, and are stored there encrypted. They are not stored in WordPress."
+msgstr "faturayı sizin adınıza GİB e-Arşiv Portal'da kesebilmek için servise gönderilir ve orada şifrelenerek saklanır. WordPress'te saklanmaz."
+
+#: includes/views/consent.php:20
+msgid "Order details:"
+msgstr "Sipariş bilgileri:"
+
+#: includes/views/consent.php:20
+msgid "when you preview, issue or e-mail an invoice, that order's number and date, the buyer's name, address, phone, e-mail, tax/TR identity number if any, items, amounts, payment and shipping details are sent to the service. The service uses them for the invoice and does not store them; it keeps the order number, invoice number, ETTN, amount, signing date, status and the code of the signing GİB account."
+msgstr "bir faturayı önizlediğinizde, kestiğinizde ya da e-postayla gönderdiğinizde o siparişin numarası ve tarihi, alıcı adı, adresi, telefonu, e-postası, varsa vergi/TC kimlik numarası, ürünleri, tutarları, ödeme ve kargo bilgileri servise gönderilir. Servis bunları fatura için kullanır ve saklamaz; sipariş numarasını, fatura numarasını, ETTN'yi, tutarı, imza tarihini, durumu ve imzalayan GİB hesabının kodunu tutar."
+
+#: includes/views/consent.php:21
+msgid "Your site address and administrator e-mail:"
+msgstr "Site adresiniz ve yönetici e-postanız:"
+
+#: includes/views/consent.php:21
+msgid "are recorded to recognise your site and for notices about your plan."
+msgstr "sitenizi tanımak ve paketinizle ilgili bildirimler için kaydedilir."
+
+#: includes/views/consent.php:22
+msgid "Invoice e-mail:"
+msgstr "Fatura e-postası:"
+
+#: includes/views/consent.php:22
+msgid "the invoice e-mail to the customer is sent through the service (via Resend)."
+msgstr "müşteriye giden fatura e-postası servis üzerinden (Resend aracılığıyla) gönderilir."
+
+#: includes/views/consent.php:23
+msgid "When an order is completed or paid:"
+msgstr "Sipariş tamamlanınca ya da ödenince:"
+
+#: includes/views/consent.php:23
+msgid "only the order number is sent, so that its invoice joins the signing queue."
+msgstr "faturanın imza sırasına girmesi için yalnızca sipariş numarası gönderilir."
+
+#: includes/views/consent.php:24
+msgid "Once a day:"
+msgstr "Günde bir kez:"
+
+#: includes/views/consent.php:24
+msgid "your site's plan details are requested from the service so that you can be told in time when your plan ends. When you open the AC Fatura screens, connection, plan and invoice statuses are requested too (only the ID of the orders shown in the list is sent)."
+msgstr "paketinizin bitişini zamanında haber verebilmek için servisten sitenizin paket bilgisi istenir. AC Fatura ekranlarını açtığınızda da bağlantı, paket ve fatura durumları istenir (listede görünen siparişlerin yalnızca kayıt numarası gider)."
+
+#: includes/views/consent.php:25
+msgid "When you write to KankAI™:"
+msgstr "KankAI™'ye yazdığınızda:"
+
+#: includes/views/consent.php:25
+msgid "your message, the last few messages and the number, date, status and amount of your last 30 orders are sent; the buyer's name, address, e-mail, phone and identity number are not. The reply is generated with Google Cloud Vertex AI (European Union). The SMS code never goes to KankAI. KankAI can be turned off in Settings."
+msgstr "mesajınız, son birkaç mesaj ve son 30 siparişinizin numarası, tarihi, durumu ve tutarı gönderilir; alıcının adı, adresi, e-postası, telefonu ve kimlik numarası gönderilmez. Yanıt Google Cloud Vertex AI (Avrupa Birliği) ile üretilir. SMS kodu KankAI'ye hiç gitmez. KankAI Ayarlar'dan kapatılabilir."
+
+#: includes/views/consent.php:26
+msgid "When you buy a plan or use the Help form:"
+msgstr "Paket satın aldığınızda ya da Yardım formunu kullandığınızda:"
+
+#: includes/views/consent.php:26
+msgid "the details for the invoice we issue to you, or your message and reply address, are sent. Card payments are made on PayTR's secure page; these details and your IP address are passed to PayTR, and your card details never reach us."
+msgstr "size keseceğimiz faturanın bilgileri ya da mesajınız ve cevap adresiniz gönderilir. Kartla ödemede ödeme PayTR'ın güvenli sayfasında yapılır; PayTR'a bu bilgiler ve IP adresiniz iletilir, kart bilgileriniz bize ulaşmaz."
+
+#: includes/views/consent.php:27
+msgid "If you want to leave:"
+msgstr "Ayrılmak isterseniz:"
+
+#: includes/views/consent.php:27
+msgid "\"Disconnect this site and delete its data\" in Settings, or deleting the plugin, deletes your GİB password and settings on the service."
+msgstr "Ayarlar'daki \"Bu sitenin bağlantısını kaldır ve verileri sil\" ya da eklentiyi silmek, servisteki GİB şifrenizi ve ayarlarınızı siler."
+
+#: includes/views/consent.php:30 includes/views/help.php:171
+msgid "Privacy policy"
+msgstr "Gizlilik politikası"
+
+#: includes/views/consent.php:31 includes/views/help.php:172
+msgid "Terms of use"
+msgstr "Kullanım koşulları"
+
+#: includes/views/consent.php:32 includes/views/help.php:173
+msgid "Data processing agreement"
+msgstr "Veri işleme sözleşmesi"
+
+#: includes/views/consent.php:38
+msgid "I agree that the data above is sent to the AC Fatura service for issuing invoices."
+msgstr "Yukarıdaki verilerin fatura kesmek amacıyla AC Fatura servisine gönderilmesini onaylıyorum."
+
+#: includes/views/consent.php:41
+msgid "Agree and connect"
+msgstr "Onayla ve bağlan"
+
+#: includes/views/consent.php:42
+msgid "While connecting, the service accesses your site's REST API once to verify that the request really comes from this site. Your site must be reachable from the internet."
+msgstr "Bağlantı sırasında servis, isteğin gerçekten bu siteden geldiğini doğrulamak için sitenizin REST API'sine bir kez erişir. Siteniz internetten erişilebilir olmalıdır."
+
+#: includes/views/help.php:12
+msgid "Connect your GİB account"
+msgstr "GİB hesabınızı bağlayın"
+
+#: includes/views/help.php:12
+msgid "User code and password, once"
+msgstr "Kullanıcı kodu ve şifre, bir kez"
+
+#: includes/views/help.php:13
+msgid "Verify the signing phone"
+msgstr "İmza telefonunu doğrulayın"
+
+#: includes/views/help.php:13
+msgid "With a test SMS"
+msgstr "Deneme SMS'i ile"
+
+#: includes/views/help.php:14
+msgid "Add your shipping company"
+msgstr "Kargo firmanızı tanımlayın"
+
+#: includes/views/help.php:14
+msgid "Name and tax number"
+msgstr "Adı ve vergi numarası"
+
+#: includes/views/help.php:15
+msgid "Complete the order"
+msgstr "Siparişi tamamlayın"
+
+#: includes/views/help.php:15
+msgid "The invoice joins the signing queue"
+msgstr "Fatura imza sırasına girer"
+
+#: includes/views/help.php:16
+msgid "Sign with the SMS code"
+msgstr "SMS koduyla imzalayın"
+
+#: includes/views/help.php:16
+msgid "Preview, enter the code"
+msgstr "Önizleyin, kodu girin"
+
+#: includes/views/help.php:17
+msgid "The invoice goes to the customer"
+msgstr "Fatura müşteriye gider"
+
+#: includes/views/help.php:17
+msgid "By e-mail, with the PDF attached"
+msgstr "E-postayla, PDF ekli"
+
+#: includes/views/help.php:21
+msgid "How does the plugin work?"
+msgstr "Eklenti nasıl çalışır?"
+
+#: includes/views/help.php:22
+msgid "AC Fatura issues your e-Arşiv invoices with your own GİB e-Arşiv Portal account. No private integrator sits in between and no credits are needed. The invoice is created at GİB in your name and also appears in the portal."
+msgstr "AC Fatura, e-Arşiv faturalarınızı kendi GİB e-Arşiv Portal hesabınızla keser. Araya özel entegratör girmez, kontör gerekmez. Fatura GİB'de sizin adınıza oluşur ve portalda da görünür."
+
+#: includes/views/help.php:23
+msgid "Order details (buyer, items, discount, VAT, shipping) are read from WooCommerce. The plugin stores none of your customers' data; it keeps only the order number, the invoice number and the status."
+msgstr "Sipariş bilgileri (alıcı, ürünler, iskonto, KDV, kargo) WooCommerce'ten okunur. Eklenti müşterilerinize ait hiçbir bilgiyi saklamaz; yalnızca sipariş numarasını, fatura numarasını ve durumunu tutar."
+
+#: includes/views/help.php:25
+msgid "Who can use it? Are credits or e-Fatura needed?"
+msgstr "Kimler kullanabilir? Kontör ya da e-Fatura gerekir mi?"
+
+#: includes/views/help.php:26
+msgid "GİB e-Arşiv Portal users can use it. There are no credits, no integrator contract and no fee per invoice; there is only the monthly fee of the plan you choose."
+msgstr "GİB e-Arşiv Portal kullanıcıları kullanabilir. Kontör, entegratör sözleşmesi ya da fatura başına ücret yoktur; yalnızca seçtiğiniz paketin aylık ücreti vardır."
+
+#: includes/views/help.php:27
+msgid "e-Fatura is not needed: invoices are issued as e-Arşiv. They can be issued to individual customers and to companies; for a company order the invoice is made out in the company's name, with its tax number and title."
+msgstr "e-Fatura gerekmez: faturalar e-Arşiv olarak kesilir. Bireysel müşterilere de şirketlere de kesilir; şirket siparişinde fatura vergi numarası ve unvanla, şirket adına düzenlenir."
+
+#: includes/views/help.php:29
+msgid "Where do I get my GİB user code and password?"
+msgstr "GİB kullanıcı kodu ve şifresini nereden alırım?"
+
+#: includes/views/help.php:30
+msgid "They are the user code and password you use to log in to the e-Arşiv Portal (your Digital Tax Office / Interactive Tax Office details). If you do not have them, you can ask your tax office or your accountant."
+msgstr "e-Arşiv Portal'a girişte kullandığınız kullanıcı kodu ve şifredir (Dijital Vergi Dairesi / İnteraktif Vergi Dairesi bilgileriniz). Elinizde yoksa vergi dairenizden ya da mali müşavirinizden isteyebilirsiniz."
+
+#: includes/views/help.php:31
+msgid "Your password is stored encrypted on the AC Fatura service and is never shown on any screen. It is deleted at once with \"Disconnect\" or \"Disconnect this site and delete its data\" in Settings. When you delete the plugin in WordPress a delete request also goes to the service; if the site cannot reach the service at that moment nothing is deleted, so we recommend removing it in Settings first."
+msgstr "Şifreniz AC Fatura servisinde şifrelenerek saklanır ve hiçbir ekranda gösterilmez. Ayarlar'daki \"Bağlantıyı kaldır\" ya da \"Bu sitenin bağlantısını kaldır ve verileri sil\" ile hemen silinir. Eklentiyi WordPress'ten sildiğinizde de servise silme isteği gider; site o sırada servise ulaşamazsa silinmez, bu yüzden önce Ayarlar'dan kaldırmanızı öneririz."
+
+#: includes/views/help.php:33
+msgid "Why is an SMS code needed, and which phone does it go to?"
+msgstr "SMS kodu neden gerekiyor, hangi telefona geliyor?"
+
+#: includes/views/help.php:34
+msgid "GİB requires every invoice issued from the portal to be signed with an SMS code. The code goes to the mobile phone registered at GİB; the plugin cannot change that number."
+msgstr "GİB, portaldan kesilen her faturanın SMS koduyla imzalanmasını ister. Kod, GİB'de kayıtlı cep telefonuna gelir; eklenti bu numarayı değiştiremez."
+
+#: includes/views/help.php:35
+msgid "If the number belongs to your accountant, you will need to get the code from them each time. To register your own number, update your contact details in the Digital Tax Office or apply to your tax office."
+msgstr "Numara mali müşavirinize aitse kodu her seferinde ondan almanız gerekir. Kendi numaranızı tanımlatmak için Dijital Vergi Dairesi'nde iletişim bilgilerinizi güncelleyin ya da vergi dairenize başvurun."
+
+#: includes/views/help.php:36
+msgid "If the code does not arrive or expires, you can ask for a new one with \"Resend the code\"; the previous code then becomes invalid."
+msgstr "Kod gelmezse ya da süresi dolarsa \"Kodu yeniden gönder\" ile yenisini isteyebilirsiniz; önceki kod geçersiz olur."
+
+#: includes/views/help.php:38
+msgid "When is the invoice issued?"
+msgstr "Fatura ne zaman kesilir?"
+
+#: includes/views/help.php:39
+msgid "Settings has three options: when the order becomes \"Completed\" (handed to the carrier; recommended), when payment is received, or only when you ask. With the first two the order joins the \"Ready to sign\" queue by itself."
+msgstr "Ayarlar'da üç seçenek var: sipariş \"Tamamlandı\" olunca (kargoya verilince; önerilen), ödeme alınınca ya da yalnızca siz istediğinizde. İlk ikisinde sipariş kendiliğinden \"İmzaya hazır\" sırasına girer."
+
+#: includes/views/help.php:40
+msgid "Because signing needs an SMS code, invoices are not issued by themselves. On the Invoices page you select the queued ones and sign them together with a single SMS code."
+msgstr "İmza SMS kodu gerektirdiği için fatura kendiliğinden kesilmez. Faturalar sayfasında sıradakileri seçip tek SMS koduyla birlikte imzalarsınız."
+
+#: includes/views/help.php:41
+msgid "If the invoice is issued before shipping, you must also put a dispatch note in the parcel; a printout of an invoice issued together with the shipment replaces the dispatch note."
+msgstr "Fatura kargodan önce kesilirse koliye ayrıca sevk irsaliyesi koymanız gerekir; kargoyla birlikte kesilen faturanın çıktısı irsaliye yerine geçer."
+
+#: includes/views/help.php:43
+msgid "Bulk signing: several invoices with one SMS code"
+msgstr "Toplu imza: birden çok fatura tek SMS koduyla"
+
+#: includes/views/help.php:44
+msgid "On the Invoices page you press \"Select those ready to sign\" or click individual orders, then press \"Issue selected and request SMS\"; all of them are signed with the single code GİB sends. Up to 20 invoices can be selected at a time. Bulk signing is open on every plan."
+msgstr "Faturalar sayfasında \"İmzaya hazır olanları seç\"e ya da tek tek siparişlere tıklayıp \"Seçilenleri kes ve SMS iste\"ye basarsınız; GİB'in gönderdiği tek kodla hepsi imzalanır. Bir seferde en fazla 20 fatura seçilebilir. Toplu imza her pakette açıktır."
+
+#: includes/views/help.php:46
+msgid "The customer's TR identity or tax number"
+msgstr "Müşterinin TC kimlik ya da vergi numarası"
+
+#: includes/views/help.php:47
+msgid "The plugin does not add fields to your checkout page. If the order has a valid TR identity or tax number saved by an invoice-fields plugin, that number goes on the invoice; otherwise the final-consumer number 11111111111 is used. You can also enter the number by hand on the invoice page."
+msgstr "Eklenti ödeme sayfanıza alan eklemez. Siparişte bir fatura alanı eklentisinin kaydettiği geçerli TC kimlik ya da vergi numarası varsa faturaya o yazılır; yoksa nihai tüketici numarası 11111111111 yazılır. Fatura sayfasında numarayı elle de girebilirsiniz."
+
+#: includes/views/help.php:49
+msgid "VAT rates"
+msgstr "KDV oranları"
+
+#: includes/views/help.php:50
+msgid "Each line is invoiced at the tax rate WooCommerce calculated for that order. If your site has no taxes set up, the rate in Settings is used and prices are treated as VAT-inclusive. 0% should only be chosen if you have a legal exception or exemption; its legal basis is written in the invoice note."
+msgstr "Her kalem, WooCommerce'in o siparişte hesapladığı vergi oranıyla faturalanır. Sitenizde vergi tanımlı değilse Ayarlar'daki oran kullanılır ve fiyat KDV dahil sayılır. %0 yalnızca kanuni bir istisna ya da muafiyetiniz varsa seçilmelidir; dayanağı fatura notuna yazılır."
+
+#: includes/views/help.php:52
+msgid "Internet sale details and shipping"
+msgstr "İnternet satışı bilgileri ve kargo"
+
+#: includes/views/help.php:53
+msgid "An internet sale invoice must show the web address, the payment method and date, the carrier's name and tax number, and the shipping date. The plugin writes these in the invoice note itself."
+msgstr "İnternet satışı faturasında web adresi, ödeme şekli ve tarihi, taşıyıcının adı ve vergi numarası ile gönderim tarihi bulunmalıdır. Eklenti bunları fatura notuna kendisi yazar."
+
+#: includes/views/help.php:54
+msgid "You add the carrier's name and tax number once under Settings → Shipping companies. If the order does not name a shipping company, the first company in the list is used; put the one you work with most at the top."
+msgstr "Taşıyıcının adını ve vergi numarasını Ayarlar → Kargo firmaları bölümünde bir kez tanımlarsınız. Siparişte kargo firması yazmıyorsa listedeki ilk firma kullanılır; en çok çalıştığınız firmayı en üste yazın."
+
+#: includes/views/help.php:56
+msgid "Cancellation and returns"
+msgstr "İptal ve iade"
+
+#: includes/views/help.php:57
+msgid "Cancellation is for an invoice issued by mistake or a shipment that never reached the customer. The cancellation request is made within 8 days of the invoice being delivered to the buyer. For an invoice issued to an individual customer the request is settled at once; for a company customer the buyer's approval may be needed."
+msgstr "İptal, hatalı kesilen fatura ya da müşteriye hiç ulaşmayan gönderi içindir. İptal talebi faturanın alıcıya iletilmesinden itibaren 8 gün içinde verilir. Bireysel müşteriye kesilen faturada talep hemen sonuçlanır; şirket müşteride alıcının onayı gerekebilir."
+
+#: includes/views/help.php:58
+msgid "A product return does not cancel the invoice. You process the return on the order page in WooCommerce; the plugin shows the status as \"Refunded\". An individual customer signs the return section on the invoice printout and sends it back with the product; a company customer issues a return invoice to you."
+msgstr "Ürün iadesinde fatura iptal edilmez. İadeyi WooCommerce'teki sipariş sayfasından yaparsınız; eklenti durumu \"İade edildi\" olarak gösterir. Bireysel müşteri fatura çıktısındaki iade bölümünü imzalayıp ürünle birlikte gönderir, şirket müşteri size iade faturası keser."
+
+#: includes/views/help.php:60
+msgid "How does the invoice reach the customer?"
+msgstr "Fatura müşteriye nasıl ulaşır?"
+
+#: includes/views/help.php:61
+msgid "When the invoice is signed, an e-mail goes to the customer automatically; you can turn this off in Settings and resend it from the order page. The e-mail goes out with your store's name, your logo and your own text; the GİB invoice is attached as a PDF. If the customer replies, the reply arrives at your store's WooCommerce e-mail address."
+msgstr "Fatura imzalanınca müşteriye kendiliğinden bir e-posta gider; Ayarlar'dan kapatabilir, sipariş sayfasından yeniden gönderebilirsiniz. E-posta mağazanızın adıyla, logonuzla ve kendi metninizle gider; GİB faturası PDF olarak eklenir. Müşteri yanıtlarsa yanıt mağazanızın WooCommerce e-posta adresine gelir."
+
+#: includes/views/help.php:63
+msgid "Foreign-currency orders"
+msgstr "Dövizli siparişler"
+
+#: includes/views/help.php:64
+msgid "For orders in a currency other than TRY, invoice amounts stay in that currency and the TRY exchange rate is written on the invoice. The plugin fetches the Central Bank's daily buying rate; you can change it on the invoice page."
+msgstr "TL dışındaki siparişlerde fatura tutarları dövizde kalır ve TL kuru faturaya yazılır. Eklenti Merkez Bankası'nın günlük döviz alış kurunu getirir; fatura sayfasında değiştirebilirsiniz."
+
+#: includes/views/help.php:66
+msgid "Orders that need no invoice"
+msgstr "Fatura gerekmeyen siparişler"
+
+#: includes/views/help.php:67
+msgid "For cases such as a test order, an order cancelled before shipping, a sample or a free warranty replacement, you can mark the order as \"No invoice needed\". Whether an order may stay without an invoice is your decision."
+msgstr "Test siparişi, gönderilmeden iptal edilen sipariş, numune ya da garanti kapsamındaki bedelsiz değişim gibi durumlarda siparişi \"Fatura gerekmiyor\" olarak işaretleyebilirsiniz. Siparişin faturasız kalıp kalamayacağına siz karar verirsiniz."
+
+#: includes/views/help.php:69
+msgid "How do I change the e-mail and invoice look?"
+msgstr "E-posta ve fatura görünümünü nasıl değiştiririm?"
+
+#: includes/views/help.php:70
+msgid "Under Settings → E-mail text and look you choose the e-mail design, subject and text. The logo and colour come from Settings → Invoice look template; there you also choose the template, colour, footer note and the sections to show. All of this is open on every plan."
+msgstr "Ayarlar → E-posta metni ve görünümü bölümünde e-posta tasarımını, konuyu ve metni seçersiniz. Logo ve renk Ayarlar → Fatura görünümü şablonu bölümünden gelir; orada şablon, renk, alt not ve görünecek bölümleri de seçersiniz. Bunların hepsi her pakette açıktır."
+
+#: includes/views/help.php:71
+msgid "GİB's official invoice file does not change; this look is for the page the customer opens and prints."
+msgstr "GİB'in resmi fatura dosyası değişmez; bu görünüm müşterinin açtığı ve yazdırdığı sayfa içindir."
+
+#: includes/views/help.php:73
+msgid "Plans and the monthly invoice limit"
+msgstr "Paketler ve aylık fatura sınırı"
+
+#: includes/views/help.php:74
+msgid "The Free plan signs 10 invoices a month; the Standart 100, Standart 1000 and Standart 1000+ plans sign 100, 1,000 and 2,000 invoices a month. Every feature is open on every plan; plans differ only in the number of invoices. The counter resets on the 1st of each month."
+msgstr "Ücretsiz pakette ayda 10 fatura imzalanır; Standart 100, Standart 1000 ve Standart 1000+ paketlerde ayda 100, 1.000 ve 2.000 fatura. Bütün özellikler her pakette açıktır; paketler yalnızca fatura sayısıyla ayrılır. Sayaç her ayın 1'inde sıfırlanır."
+
+#: includes/views/help.php:75
+msgid "When the limit is reached no new invoice is signed, but no order is lost: they wait in the \"Ready to sign\" queue. You can buy a bigger plan on the Plans page and continue at once, or wait for the 1st of the month."
+msgstr "Sınır dolunca yeni imza yapılmaz ama siparişler kaybolmaz: \"İmzaya hazır\" sırasında bekler. Paketler sayfasından daha büyük bir paket alıp hemen devam edebilir ya da ayın 1'ini bekleyebilirsiniz."
+
+#: includes/views/help.php:76
+msgid "You buy a plan on the Plans page for the period you choose, by card (PayTR secure payment page) or by bank transfer/EFT; it does not renew by itself. We remind you by e-mail 7 days and 1 day before it ends."
+msgstr "Paketi Paketler sayfasından seçtiğiniz süre için kartla (PayTR güvenli ödeme sayfası) ya da havale/EFT ile alırsınız; kendiliğinden yenilenmez. Bitişten 7 ve 1 gün önce e-postayla hatırlatırız."
+
+#: includes/views/help.php:78
+msgid "Promo code"
+msgstr "Promosyon kodu"
+
+#: includes/views/help.php:79
+msgid "Enter the code in the \"Have a promo code?\" box on the Plans page. On a site with no paid plan, the code opens the Standart 1000 plan free for 30 days."
+msgstr "Paketler sayfasındaki \"Promosyon kodunuz var mı?\" kutusuna kodu yazın. Kod, ücretli paketi olmayan sitede Standart 1000 paketini 30 gün ücretsiz açar."
+
+#: includes/views/help.php:80
+msgid "Nothing is charged when the period ends; if you do not buy a plan within a 3-day grace period, the site returns to the Free plan."
+msgstr "Süre bitince ücret çekilmez; 3 gün ek süre içinde paket satın almazsanız site Ücretsiz pakete döner."
+
+#: includes/views/help.php:82
+msgid "What does KankAI™ do?"
+msgstr "KankAI™ ne yapar?"
+
+#: includes/views/help.php:83
+msgid "KankAI is the AI assistant inside the plugin. It explains how to use the plugin and tells you this month's summary, the orders ready to sign and the invoice status of an order."
+msgstr "KankAI, eklentinin içindeki yapay zekâ yardımcısıdır. Eklentinin nasıl kullanıldığını anlatır; bu ayın özetini, imzaya hazır siparişleri ve bir siparişin fatura durumunu söyler."
+
+#: includes/views/help.php:84
+msgid "If you say \"Sign the invoices\", it prepares a signing card with the invoices ready to sign. It does not sign the invoice itself: you press \"Request SMS\" on the card and you enter GİB's code in the field on the card. Do not write the SMS code in the chat."
+msgstr "\"Faturaları imzalat\" derseniz imzaya hazır faturalarla bir imza kartı hazırlar. Faturayı kendisi imzalamaz: kartta \"SMS iste\"ye siz basarsınız, GİB'in kodunu karttaki alana siz girersiniz. SMS kodunu sohbete yazmayın."
+
+#: includes/views/help.php:85
+msgid "KankAI does not see your customers' names, addresses or contact details, and the chat is not saved. It does not make tax or accounting decisions. 30 messages a day are free on every plan; you can turn it off in Settings."
+msgstr "KankAI müşterilerinizin adını, adresini ve iletişim bilgilerini görmez, sohbet kaydedilmez. Vergi ve muhasebe kararı vermez. Her pakette günde 30 mesaj ücretsizdir; Ayarlar'dan kapatabilirsiniz."
+
+#: includes/views/help.php:87
+msgid "Common problems"
+msgstr "Sık karşılaşılan sorunlar"
+
+#: includes/views/help.php:88
+msgid "The GİB connection cannot be set up: make sure the user code and password are the ones you use to log in to the e-Arşiv Portal, and try logging in to the portal yourself once. After repeated wrong attempts GİB may lock the account for a while. If it says \"The GİB portal could not be reached\", the portal is not responding at that moment; try again in a few minutes."
+msgstr "GİB bağlantısı kurulamıyor: kullanıcı kodu ve şifrenin e-Arşiv Portal'a girişte kullandığınız bilgiler olduğundan emin olun ve portala bir kez kendiniz girmeyi deneyin. Art arda yanlış denemede GİB hesabı bir süre kilitleyebilir. \"GİB portalına ulaşılamadı\" yazıyorsa portal o an yanıt vermiyordur; birkaç dakika sonra yeniden deneyin."
+
+#: includes/views/help.php:89
+msgid "The SMS code is wrong or has expired: ask for a new code with \"Resend the code\" and enter only the latest code; earlier codes are invalid."
+msgstr "SMS kodu hatalı ya da süresi doldu: \"Kodu yeniden gönder\" ile yeni kod isteyin ve yalnızca en son gelen kodu girin; önceki kodlar geçersizdir."
+
+#: includes/views/help.php:90
+msgid "The invoice allowance is used up: orders wait in the \"Ready to sign\" queue. Upgrade your plan on the Plans page or wait for the 1st of the month."
+msgstr "Fatura hakkı doldu: siparişler \"İmzaya hazır\" sırasında bekler. Paketler sayfasından paketinizi yükseltin ya da ayın 1'ini bekleyin."
+
+#: includes/views/help.php:91
+msgid "The order did not join the queue: depending on the option in Settings, an order joins the queue when it is handed to the carrier or when payment is received. If \"Only when I ask\" is selected, you start the invoice yourself on the order page."
+msgstr "Sipariş sıraya girmedi: Ayarlar'daki seçeneğe göre sipariş kargoya verilince ya da ödeme alınınca sıraya girer. \"Yalnızca ben istediğimde\" seçiliyse sipariş sayfasından faturayı siz başlatırsınız."
+
+#: includes/views/help.php:93
+msgid "My customer says the invoice did not arrive"
+msgstr "Müşterim faturanın gelmediğini söylüyor"
+
+#: includes/views/help.php:94
+msgid "First check on the order page that the invoice is \"Signed\"; no e-mail goes out for an unsigned invoice. Check the e-mail address on the order and ask the customer to look in their junk (spam) folder."
+msgstr "Önce sipariş sayfasında faturanın \"İmzalandı\" olduğuna bakın; imzalanmamış faturanın e-postası gitmez. Siparişteki e-posta adresini kontrol edin ve müşteriden gereksiz (spam) klasörüne bakmasını isteyin."
+
+#: includes/views/help.php:95
+msgid "You can resend the invoice e-mail from the order page, or download the invoice PDF and forward it yourself."
+msgstr "Sipariş sayfasından fatura e-postasını yeniden gönderebilir ya da faturanın PDF'ini alıp kendiniz iletebilirsiniz."
+
+#: includes/views/help.php:97
+msgid "How do I reach you?"
+msgstr "Bize nasıl ulaşırım?"
+
+#: includes/views/help.php:98
+msgid "Use the \"Write to us\" form at the bottom of the Help page; we reply to the e-mail address in the form. We usually answer within 1 business day (Monday–Friday)."
+msgstr "Yardım sayfasının altındaki \"Bize yazın\" formunu kullanın; cevabı formdaki e-posta adresinize yazarız. Genellikle 1 iş günü içinde yanıt veririz (Pazartesi–Cuma)."
+
+#: includes/views/help.php:107
+msgid "Invoice your WooCommerce orders from your own GİB e-Arşiv account. Developed by AC Studio."
+msgstr "WooCommerce siparişlerinizi kendi GİB e-Arşiv hesabınızdan faturalandırın. AC Studio tarafından geliştirildi."
+
+#: includes/views/help.php:112
+msgid "Quick start"
+msgstr "Hızlı başlangıç"
+
+#: includes/views/help.php:120 includes/views/invoices.php:52 includes/views/order.php:241
+msgid "Go to Settings"
+msgstr "Ayarlara git"
+
+#: includes/views/help.php:121 includes/views/order.php:243
+msgid "Go to Invoices"
+msgstr "Faturalara git"
+
+#: includes/views/help.php:126
+msgid "Frequently asked"
+msgstr "Sık sorulanlar"
+
+#: includes/views/help.php:127
+msgid "Search help"
+msgstr "Yardımda ara"
+
+#: includes/views/help.php:128
+msgid "Search help: SMS, cancellation, plan…"
+msgstr "Yardımda ara: SMS, iptal, paket…"
+
+#: includes/views/help.php:134
+msgid "No results. You can ask through the \"Write to us\" form below or write to KankAI."
+msgstr "Sonuç yok. Aşağıdaki \"Bize yazın\" formundan sorabilir ya da KankAI'ye yazabilirsiniz."
+
+#: includes/views/help.php:138
+msgid "Write to us"
+msgstr "Bize yazın"
+
+#: includes/views/help.php:139
+msgid "We usually answer within 1 business day. Please do not share your customers' personal data in your message; the order number is enough."
+msgstr "Genellikle 1 iş günü içinde yanıt veririz. Mesajınızda müşterilerinize ait kişisel bilgi paylaşmayın; sipariş numarası yeterlidir."
+
+#: includes/views/help.php:143
+msgid "Topic"
+msgstr "Konu başlığı"
+
+#: includes/views/help.php:153 includes/views/settings.php:238
+msgid "Subject"
+msgstr "Konu"
+
+#: includes/views/help.php:157
+msgid "Your message"
+msgstr "Mesajınız"
+
+#: includes/views/help.php:161
+msgid "Your reply address"
+msgstr "Yanıt adresiniz"
+
+#: includes/views/help.php:165
+msgid "Send message"
+msgstr "Mesajı gönder"
+
+#: includes/views/help.php:170
+msgid "Support page"
+msgstr "Destek sayfası"
+
+#: includes/views/invoices.php:39
+msgid "Setup"
+msgstr "Kurulum"
+
+#: includes/views/invoices.php:40
+msgid "Issuing invoices is off for now: it opens once the steps below are done."
+msgstr "Fatura kesmek şu an kapalı: aşağıdaki adımlar tamamlanınca açılır."
+
+#: includes/views/invoices.php:46 includes/views/settings.php:74
+msgid "Done"
+msgstr "Tamam"
+
+#: includes/views/invoices.php:68
+#, php-format
+msgid "GİB sent a code to the phone number %1$s. When you enter the code, the invoices prepared for %2$s are signed and this cannot be undone."
+msgstr "GİB, %1$s numaralı telefona bir kod gönderdi. Kodu girince %2$s için hazırlanan faturalar imzalanır ve geri alınamaz."
+
+#: includes/views/invoices.php:73 includes/views/order.php:96 includes/class-acfatura-kankai.php
+msgid "SMS code"
+msgstr "SMS kodu"
+
+#: includes/views/invoices.php:77 includes/views/order.php:100 includes/class-acfatura-kankai.php
+msgid "Sign"
+msgstr "İmzala"
+
+#: includes/views/invoices.php:79 includes/views/order.php:102 includes/class-acfatura-kankai.php
+msgid "Resend the code"
+msgstr "Kodu yeniden gönder"
+
+#: includes/views/invoices.php:80
+msgid "Cancel, delete the drafts"
+msgstr "Vazgeç, taslakları sil"
+
+#: includes/views/invoices.php:80 includes/class-acfatura-kankai.php
+msgid "Stop signing? The drafts at GİB will be deleted."
+msgstr "İmzalamaktan vazgeçilsin mi? GİB'deki taslaklar silinir."
+
+#: includes/views/invoices.php:90
+#, php-format
+msgid "Your plan is %1$s: %2$d / %3$d invoices this month."
+msgstr "Paketiniz %1$s: bu ay %2$d / %3$d fatura."
+
+#: includes/views/invoices.php:93
+msgid "See plans"
+msgstr "Paketlere bak"
+
+#: includes/views/invoices.php:100
+msgid "Issue selected and request SMS"
+msgstr "Seçilenleri kes ve SMS iste"
+
+#: includes/views/invoices.php:101
+msgid "Select those ready to sign"
+msgstr "İmzaya hazır olanları seç"
+
+#: includes/views/invoices.php:105
+#, php-format
+msgid "The invoices of the orders you select are signed together with a single SMS code (at most %d at a time)."
+msgstr "Seçtiğiniz siparişlerin faturaları tek SMS koduyla birlikte imzalanır (bir seferde en fazla %d)."
+
+#: includes/views/invoices.php:114
+msgid "Select all"
+msgstr "Tümünü seç"
+
+#: includes/views/invoices.php:115
+msgid "Order"
+msgstr "Sipariş"
+
+#: includes/views/invoices.php:116
+msgid "Date"
+msgstr "Tarih"
+
+#: includes/views/invoices.php:117
+msgid "Customer"
+msgstr "Müşteri"
+
+#: includes/views/invoices.php:118
+msgid "Total"
+msgstr "Toplam"
+
+#: includes/views/invoices.php:119
+msgid "Order status"
+msgstr "Sipariş durumu"
+
+#: includes/views/invoices.php:121 includes/views/order.php:239
+msgid "Action"
+msgstr "İşlem"
+
+#: includes/views/invoices.php:126
+msgid "No orders yet."
+msgstr "Henüz sipariş yok."
+
+#: includes/views/invoices.php:141
+#, php-format
+msgid "Select order #%s"
+msgstr "#%s siparişini seç"
+
+#: includes/views/invoices.php:152
+msgid "Issue invoice"
+msgstr "Faturayı kes"
+
+#: includes/views/invoices.php:152
+msgid "Open invoice"
+msgstr "Faturayı aç"
+
+#: includes/views/invoices.php:154 includes/views/order.php:57
+msgid "Go to order"
+msgstr "Siparişe git"
+
+#: includes/views/order.php:14
+msgid "Order not found."
+msgstr "Sipariş bulunamadı."
+
+#: includes/views/order.php:48
+msgid "Individual (final consumer)"
+msgstr "Bireysel (nihai tüketici)"
+
+#: includes/views/order.php:49
+msgid "Individual (with TR identity number)"
+msgstr "Bireysel (TC kimlik no ile)"
+
+#: includes/views/order.php:50
+msgid "Company"
+msgstr "Kurumsal"
+
+#: includes/views/order.php:56
+msgid "Back to invoices"
+msgstr "Faturalara dön"
+
+#: includes/views/order.php:62
+#, php-format
+msgid "Order #%s"
+msgstr "Sipariş #%s"
+
+#: includes/views/order.php:78
+#, php-format
+msgid "The invoice total (%1$s) differs from the order total (%2$s). A refund may have been made without selecting items. Check the order; if the invoice is correct with this amount, tick the confirmation box below and sign."
+msgstr "Fatura toplamı (%1$s) sipariş toplamından (%2$s) farklı. Tutar iadesi ürün seçilmeden yapılmış olabilir. Siparişi kontrol edin; fatura bu tutarla doğruysa aşağıdaki onay kutusunu işaretleyip imzalayabilirsiniz."
+
+#: includes/views/order.php:87 includes/class-acfatura-kankai.php
+msgid "Waiting for the SMS code"
+msgstr "SMS kodu bekleniyor"
+
+#: includes/views/order.php:91
+#, php-format
+msgid "GİB sent a code to the phone number %s. When you enter the code, the invoice is signed and this cannot be undone; to cancel it you would have to file a separate request."
+msgstr "GİB, %s numaralı telefona bir kod gönderdi. Kodu girince fatura imzalanır ve geri alınamaz; iptal için ayrıca talep açmanız gerekir."
+
+#: includes/views/order.php:103
+msgid "Cancel, delete the draft"
+msgstr "Vazgeç, taslağı sil"
+
+#: includes/views/order.php:103
+msgid "Stop signing? All pending drafts at GİB will be deleted."
+msgstr "İmzalamaktan vazgeçilsin mi? GİB'deki bütün bekleyen taslaklar silinir."
+
+#: includes/views/order.php:115
+#, php-format
+msgid "Invoice %s"
+msgstr "Fatura %s"
+
+#: includes/views/order.php:122
+#, php-format
+msgid "Signed: %s"
+msgstr "İmzalandı: %s"
+
+#: includes/views/order.php:125
+#, php-format
+msgid "E-mailed to the customer: %s"
+msgstr "Müşteriye e-posta gönderildi: %s"
+
+#: includes/views/order.php:131
+msgid "The automatic invoice e-mail could not be sent."
+msgstr "Otomatik fatura e-postası gönderilemedi."
+
+#: includes/views/order.php:131
+msgid "It was to be sent to the customer automatically after the invoice was signed, but the attempts failed. You can send it by hand with the button below."
+msgstr "Fatura imzalandıktan sonra müşteriye kendiliğinden gönderilecekti, ancak denemeler başarısız oldu. Aşağıdaki düğmeyle elle gönderebilirsiniz."
+
+#: includes/views/order.php:134
+msgid "View / print invoice"
+msgstr "Faturayı görüntüle / yazdır"
+
+#: includes/views/order.php:135
+msgid "Download PDF"
+msgstr "PDF indir"
+
+#: includes/views/order.php:136
+msgid "Download GİB's official file (ZIP)"
+msgstr "GİB resmî dosyasını indir (ZIP)"
+
+#: includes/views/order.php:138
+msgid "E-mail to the customer"
+msgstr "Müşteriye e-postayla gönder"
+
+#: includes/views/order.php:138
+msgid "Send the invoice to the customer by e-mail?"
+msgstr "Fatura müşteriye e-postayla gönderilsin mi?"
+
+#: includes/views/order.php:143
+msgid "Cancel invoice"
+msgstr "Faturayı iptal et"
+
+#: includes/views/order.php:144
+msgid "Cancellation is for an invoice issued by mistake or a shipment that never reached the customer, and is made within 8 days of the invoice being delivered to the buyer. A product return does not cancel the invoice."
+msgstr "İptal, hatalı kesilen fatura ya da müşteriye hiç ulaşmayan gönderi içindir ve faturanın alıcıya iletilmesinden itibaren 8 gün içinde yapılır. Ürün iadesinde fatura iptal edilmez."
+
+#: includes/views/order.php:147
+msgid "Reason for cancellation"
+msgstr "İptal nedeni"
+
+#: includes/views/order.php:150
+msgid "Send a cancellation request to GİB? If GİB accepts, the invoice is cancelled and this cannot be undone."
+msgstr "GİB'e iptal talebi gönderilsin mi? GİB kabul ederse fatura iptal edilir ve bu geri alınamaz."
+
+#: includes/views/order.php:150
+msgid "Create cancellation request"
+msgstr "İptal talebi oluştur"
+
+#: includes/views/order.php:163
+#, php-format
+msgid "This order is marked as \"no invoice needed\": %s"
+msgstr "Bu sipariş \"fatura gerekmiyor\" olarak işaretli: %s"
+
+#: includes/views/order.php:166
+msgid "Remove the mark"
+msgstr "İşareti kaldır"
+
+#: includes/views/order.php:171
+msgid "Invoice preview"
+msgstr "Fatura önizlemesi"
+
+#: includes/views/order.php:171
+msgid "Current state of the order"
+msgstr "Siparişin güncel hali"
+
+#: includes/views/order.php:173
+msgid "Buyer:"
+msgstr "Alıcı:"
+
+#: includes/views/order.php:186 includes/views/order.php:197
+msgid "Goods / service"
+msgstr "Mal / hizmet"
+
+#: includes/views/order.php:187 includes/views/order.php:198
+msgid "Quantity"
+msgstr "Miktar"
+
+#: includes/views/order.php:188 includes/views/order.php:199
+msgid "Unit price"
+msgstr "Birim fiyat"
+
+#: includes/views/order.php:189 includes/views/order.php:200
+msgid "Discount"
+msgstr "İskonto"
+
+#: includes/views/order.php:190 includes/views/order.php:201
+msgid "VAT"
+msgstr "KDV"
+
+#: includes/views/order.php:191 includes/views/order.php:202
+msgid "Amount (excl. VAT)"
+msgstr "Tutar (KDV hariç)"
+
+#: includes/views/order.php:208
+msgid "Tax base:"
+msgstr "Matrah:"
+
+#: includes/views/order.php:209
+msgid "Calculated VAT:"
+msgstr "Hesaplanan KDV:"
+
+#: includes/views/order.php:210
+msgid "Amount payable:"
+msgstr "Ödenecek tutar:"
+
+#: includes/views/order.php:212
+msgid "Note:"
+msgstr "Not:"
+
+#: includes/views/order.php:217 includes/views/order.php:233
+msgid "Invoice look"
+msgstr "Fatura görünümü"
+
+#: includes/views/order.php:220
+msgid "The invoice as prepared with your template in Settings. You can print it, or save it as a PDF from the print window."
+msgstr "Faturanın, Ayarlar'daki şablonunuzla hazırlanmış görünümü. Yazdırabilir ya da yazdırma penceresinden PDF olarak kaydedebilirsiniz."
+
+#: includes/views/order.php:222
+msgid "The invoice has no number yet because it is not signed; this is a preview."
+msgstr "Fatura henüz imzalanmadığı için numarası yok; bu bir önizlemedir."
+
+#: includes/views/order.php:227
+msgid "Print / save as PDF"
+msgstr "Yazdır / PDF olarak kaydet"
+
+#: includes/views/order.php:228
+msgid "Edit template"
+msgstr "Şablonu düzenle"
+
+#: includes/views/order.php:231
+msgid "Zoom in"
+msgstr "Yakınlaştır"
+
+#: includes/views/order.php:231
+msgid "Fit to screen"
+msgstr "Ekrana sığdır"
+
+#: includes/views/order.php:241
+msgid "To issue invoices, first complete the setup."
+msgstr "Fatura kesmek için önce kurulumu tamamlayın."
+
+#: includes/views/order.php:243
+msgid "An invoice is waiting for its SMS code. Sign it or cancel it first."
+msgstr "SMS kodu bekleyen fatura var. Önce onu imzalayın ya da vazgeçin."
+
+#: includes/views/order.php:250
+msgid "Buyer's TR identity no. / tax no. (optional; if not on the order)"
+msgstr "Alıcının TC kimlik no / vergi no (isteğe bağlı; siparişte yoksa)"
+
+#: includes/views/order.php:258
+#, php-format
+msgid "Exchange rate (TRY per 1 %s)"
+msgstr "Döviz kuru (1 %s kaç TL)"
+
+#: includes/views/order.php:266
+#, php-format
+msgid "CBRT foreign-exchange buying rate, %s"
+msgstr "TCMB döviz alış kuru, %s"
+
+#: includes/views/order.php:272
+msgid "Update preview"
+msgstr "Önizlemeyi güncelle"
+
+#: includes/views/order.php:293
+#, php-format
+msgid "Invoice %1$s, order %2$s."
+msgstr "Fatura %1$s, sipariş %2$s."
+
+#: includes/views/order.php:299
+msgid "Issue invoice and request SMS code"
+msgstr "Faturayı kes ve SMS kodu iste"
+
+#: includes/views/order.php:300
+msgid "A draft is created at GİB and a code is sent to your phone; the invoice is signed when you enter the code."
+msgstr "GİB'de taslak oluşturulur ve telefonunuza kod gönderilir; fatura siz kodu girince imzalanır."
+
+#: includes/views/order.php:307
+msgid "No invoice is needed for this order"
+msgstr "Bu sipariş için fatura gerekmiyor"
+
+#: includes/views/order.php:308
+msgid "Whether an order may stay without an invoice is your decision, and the responsibility is yours."
+msgstr "Siparişin faturasız kalıp kalamayacağına siz karar verirsiniz; sorumluluk size aittir."
+
+#: includes/views/order.php:311
+msgid "Reason no invoice is needed"
+msgstr "Fatura gerekmeme nedeni"
+
+#: includes/views/order.php:316
+msgid "Mark as no invoice needed"
+msgstr "Fatura gerekmiyor olarak işaretle"
+
+#: includes/views/plan.php:42 includes/views/plan.php:156 includes/views/plan.php:194
+msgid "Your plan"
+msgstr "Paketiniz"
+
+#: includes/views/plan.php:47
+#, php-format
+msgid "%1$d / %2$d invoices this month"
+msgstr "bu ay %1$d / %2$d fatura"
+
+#: includes/views/plan.php:53
+#, php-format
+msgid "Payment is being checked; open temporarily until %s"
+msgstr "Ödeme kontrol ediliyor; %s tarihine kadar geçici olarak açık"
+
+#: includes/views/plan.php:63
+#, php-format
+msgid "Your plan has expired; you need to renew it by %s"
+msgstr "Paketiniz doldu; %s tarihine kadar yenilemeniz gerekli"
+
+#: includes/views/plan.php:66
+#, php-format
+msgid "until %s"
+msgstr "%s tarihine kadar"
+
+#: includes/views/plan.php:74
+msgid "Included in your AC Pazaryerleri plan"
+msgstr "AC Pazaryerleri paketinize dahil"
+
+#: includes/views/plan.php:78
+#, php-format
+msgid "As long as your plan with invoicing in AC Pazaryerleri runs, you have AC Fatura Standart 1000: 1,000 invoices a month and every feature. You do not pay separately for AC Fatura. Your plan is paid until %s; this date moves on by itself as it renews."
+msgstr "AC Pazaryerleri'deki faturalı paketiniz sürdükçe AC Fatura Standart 1000 sizde: ayda 1.000 fatura ve bütün özellikler. AC Fatura için ayrıca ödeme yapmazsınız. Paketiniz %s tarihine kadar ödenmiş; yenilendikçe bu tarih kendiliğinden uzar."
+
+#: includes/views/plan.php:86
+#, php-format
+msgid "Your own paid %1$s plan is also valid until %2$s. If your Pazaryerleri plan ends before that, you continue with your own plan."
+msgstr "Ayrıca kendi ödediğiniz %1$s paketiniz %2$s tarihine kadar geçerli. Pazaryerleri paketiniz bundan önce biterse kendi paketinizle devam edersiniz."
+
+#: includes/views/plan.php:98
+#, php-format
+msgid "Your promo code is active: the Standart 1000 plan is free until %s"
+msgstr "Promosyon kodunuz tanımlı: Standart 1000 paketi %s tarihine kadar ücretsiz"
+
+#: includes/views/plan.php:101
+msgid "You are not charged for this period and nothing is charged automatically afterwards. If you want to continue, you can buy your plan below by card or by bank transfer / EFT before the period ends; if you do not, your site returns to the Free plan after a short grace period."
+msgstr "Bu süre için sizden ücret alınmaz ve sonra kendiliğinden ücret çekilmez. Devam etmek isterseniz süre bitmeden aşağıdan paketinizi kartla ya da havale / EFT ile alabilirsiniz; almazsanız siteniz kısa bir ek sürenin ardından Ücretsiz pakete döner."
+
+#: includes/views/plan.php:106
+msgid "Have a promo code?"
+msgstr "Promosyon kodunuz var mı?"
+
+#: includes/views/plan.php:109
+msgid "Apply code"
+msgstr "Kodu uygula"
+
+#: includes/views/plan.php:117
+msgid "The counter resets at the start of each month; cancelled invoices count too. Every feature is open on every plan, the Free plan included; plans differ only in the number of invoices a month."
+msgstr "Sayaç her ayın başında sıfırlanır; iptal edilen fatura da sayılır. Bütün özellikler Ücretsiz paket dahil her pakette açıktır; paketler yalnızca aylık fatura adediyle ayrılır."
+
+#: includes/views/plan.php:123
+msgid "For trying it out"
+msgstr "Denemek için"
+
+#: includes/views/plan.php:124
+msgid "Stores with regular sales"
+msgstr "Düzenli satış yapan mağazalar"
+
+#: includes/views/plan.php:125
+msgid "Busy stores"
+msgstr "Yoğun mağazalar"
+
+#: includes/views/plan.php:126
+msgid "Very busy stores"
+msgstr "Çok yoğun mağazalar"
+
+#: includes/views/plan.php:129
+msgid "Issuing invoices, signing by SMS, cancellation"
+msgstr "Fatura kesme, SMS ile imza, iptal"
+
+#: includes/views/plan.php:130
+msgid "Automatic e-mail to the customer once signed (PDF attached)"
+msgstr "İmzalanınca müşteriye otomatik e-posta (PDF ekli)"
+
+#: includes/views/plan.php:131
+msgid "E-mail with your logo and design; you can edit the text"
+msgstr "Logolu, tasarımlı e-posta; metni düzenleyebilirsiniz"
+
+#: includes/views/plan.php:132
+msgid "Bulk signing with a single SMS code"
+msgstr "Tek SMS koduyla toplu imza"
+
+#: includes/views/plan.php:154 includes/views/plan.php:190
+msgid "Included in your Pazaryerleri plan"
+msgstr "Pazaryerleri paketinize dahil"
+
+#: includes/views/plan.php:160
+msgid "Recommended"
+msgstr "Önerilen"
+
+#: includes/views/plan.php:168
+msgid "/ month, VAT included"
+msgstr "/ ay, KDV dahil"
+
+#: includes/views/plan.php:170
+msgid "free"
+msgstr "ücretsiz"
+
+#: includes/views/plan.php:182
+msgid "Everything in the Free plan"
+msgstr "Ücretsiz paketteki her şey"
+
+#: includes/views/plan.php:192
+msgid "Not needed"
+msgstr "Gerekmez"
+
+#: includes/views/plan.php:194
+msgid "Free plan"
+msgstr "Ücretsiz paket"
+
+#: includes/views/plan.php:198
+msgid "Choose monthly"
+msgstr "Aylık seç"
+
+#: includes/views/plan.php:201
+msgid "Choose this plan"
+msgstr "Bu paketi seç"
+
+#: includes/views/plan.php:206
+msgid "For more than 2,000 invoices a month, contact us (Help tab)."
+msgstr "Ayda 2.000 faturadan fazlası için bizimle iletişime geçin (Yardım sekmesi)."
+
+#: includes/views/plan.php:212
+msgid "Card payment"
+msgstr "Kartla ödeme"
+
+#: includes/views/plan.php:214 includes/views/plan.php:237 includes/views/plan.php:289
+msgid "Plan"
+msgstr "Paket"
+
+#: includes/views/plan.php:214 includes/views/plan.php:237 includes/views/plan.php:279 includes/views/plan.php:294 includes/views/plan.php:305
+msgid "month(s)"
+msgstr "ay"
+
+#: includes/views/plan.php:215 includes/views/plan.php:240
+msgid "Amount"
+msgstr "Tutar"
+
+#: includes/views/plan.php:215 includes/views/plan.php:240 includes/views/plan.php:281
+msgid "VAT included"
+msgstr "KDV dahil"
+
+#: includes/views/plan.php:221
+msgid "The last attempt was not completed; no money was taken from your card. You can try again, or cancel the request and pay by bank transfer."
+msgstr "Son deneme tamamlanmadı; kartınızdan para çekilmedi. Yeniden deneyebilir ya da talebi iptal edip havaleyle ödeyebilirsiniz."
+
+#: includes/views/plan.php:223
+msgid "The payment page opens in a new tab. Your card details are entered on PayTR's secure payment page and never reach us. For instalment options, the bank's instalment charge is paid by the buyer. Once the payment is approved your plan opens at once; refresh this page."
+msgstr "Ödeme sayfası yeni sekmede açılır. Kart bilgileriniz PayTR güvenli ödeme sayfasına girilir, bize ulaşmaz. Taksit seçeneklerinde bankanın vade farkı alıcıya aittir. Ödeme onaylanınca paketiniz hemen açılır; bu sayfayı yenileyin."
+
+#: includes/views/plan.php:226
+msgid "Open payment page"
+msgstr "Ödeme sayfasını aç"
+
+#: includes/views/plan.php:228 includes/views/plan.php:256
+msgid "Cancel request"
+msgstr "Talebi iptal et"
+
+#: includes/views/plan.php:228
+msgid "Cancel the payment request? Do not cancel if you have already paid."
+msgstr "Ödeme talebi iptal edilsin mi? Ödemeyi yaptıysanız iptal etmeyin."
+
+#: includes/views/plan.php:235
+msgid "Your payment is being checked"
+msgstr "Ödemeniz kontrol ediliyor"
+
+#: includes/views/plan.php:235
+msgid "Bank transfer / EFT details"
+msgstr "Havale / EFT bilgileri"
+
+#: includes/views/plan.php:238
+msgid "Recipient"
+msgstr "Alıcı"
+
+#: includes/views/plan.php:241
+msgid "Reference"
+msgstr "Açıklama"
+
+#: includes/views/plan.php:241
+msgid "Write only this code in the transfer reference."
+msgstr "Havale açıklamasına yalnızca bu kodu yazın."
+
+#: includes/views/plan.php:245
+msgid "If you have already made the transfer, press \"I have paid\"; if not, do not pay for this request."
+msgstr "Havaleyi daha önce yaptıysanız \"Ödemeyi yaptım\"a basın; yapmadıysanız bu talebe ödeme yapmayın."
+
+#: includes/views/plan.php:250
+#, php-format
+msgid "After making the transfer, press the button below. On this GİB account's first notice your plan opens temporarily at once (%d hours); otherwise it opens once your payment is checked (usually 1 business day). Your invoice is sent by e-mail."
+msgstr "Havaleyi yaptıktan sonra aşağıdaki düğmeye basın. Bu GİB hesabının ilk bildiriminde paketiniz hemen geçici olarak (%d saat) açılır; diğerlerinde ödemeniz kontrol edilince açılır (genellikle 1 iş günü). Faturanız e-postayla gönderilir."
+
+#: includes/views/plan.php:255
+msgid "I have paid"
+msgstr "Ödemeyi yaptım"
+
+#: includes/views/plan.php:255
+msgid "You are reporting that you have made the transfer. Continue?"
+msgstr "Havaleyi yaptığınızı bildiriyorsunuz. Devam edilsin mi?"
+
+#: includes/views/plan.php:256
+msgid "Cancel the payment request? Do not cancel if you have already made the transfer."
+msgstr "Ödeme talebi iptal edilsin mi? Havaleyi yaptıysanız iptal etmeyin."
+
+#: includes/views/plan.php:260
+msgid "Your notice has reached us. Your payment is usually checked within 1 business day; we will let you know the result by e-mail."
+msgstr "Bildiriminiz bize ulaştı. Ödemeniz genellikle 1 iş günü içinde kontrol edilir; sonucu e-postayla bildiririz."
+
+#: includes/views/plan.php:265
+msgid "Buying a plan"
+msgstr "Paket satın alma"
+
+#: includes/views/plan.php:266
+msgid "Paid plans open very soon. Until then you can use the Free plan with every feature; if you need more invoices, write to us from the Help tab."
+msgstr "Ücretli paketler çok yakında açılıyor. O zamana kadar Ücretsiz paketi bütün özellikleriyle kullanabilirsiniz; daha fazla fatura hakkına ihtiyacınız varsa Yardım sekmesinden bize yazın."
+
+#: includes/views/plan.php:270
+msgid "Buy or renew a plan (card or bank transfer)"
+msgstr "Paket satın al ya da yenile (kart ya da havale)"
+
+#: includes/views/plan.php:270
+msgid "Buy or renew a plan (card)"
+msgstr "Paket satın al ya da yenile (kart)"
+
+#: includes/views/plan.php:270
+msgid "Buy or renew a plan (bank transfer / EFT)"
+msgstr "Paket satın al ya da yenile (havale / EFT)"
+
+#: includes/views/plan.php:284
+msgid "Choose another plan"
+msgstr "Başka bir paket seçin"
+
+#: includes/views/plan.php:301
+msgid "Period"
+msgstr "Dönem"
+
+#: includes/views/plan.php:308
+msgid "The amount is the monthly price times the number of months you choose."
+msgstr "Tutar, aylık fiyatın seçtiğiniz ay sayısıyla çarpımıdır."
+
+#: includes/views/plan.php:313
+msgid "Details for the invoice we issue to you"
+msgstr "Size keseceğimiz faturanın bilgileri"
+
+#: includes/views/plan.php:316
+msgid "Full name / company title"
+msgstr "Ad soyad / unvan"
+
+#: includes/views/plan.php:320
+msgid "Tax ID / TR identity no."
+msgstr "VKN / TCKN"
+
+#: includes/views/plan.php:324
+msgid "Tax office"
+msgstr "Vergi dairesi"
+
+#: includes/views/plan.php:328
+msgid "Address"
+msgstr "Adres"
+
+#: includes/views/plan.php:332
+msgid "E-mail"
+msgstr "E-posta"
+
+#: includes/views/plan.php:337
+msgid "Phone"
+msgstr "Telefon"
+
+#: includes/views/plan.php:338
+msgid "Required for card payment (PayTR)."
+msgstr "Kartla ödemede gerekir (PayTR)."
+
+#: includes/views/plan.php:344
+msgid "Pay by card"
+msgstr "Kartla öde"
+
+#: includes/views/plan.php:347
+msgid "Show bank transfer details"
+msgstr "Havale bilgilerini göster"
+
+#: includes/views/plan.php:353
+#, php-format
+msgid "We remind you by e-mail 7 days and 1 day before the period ends. If it is not renewed, your site returns to the Free plan after a %d-day grace period; your data is not deleted."
+msgstr "Süre bitiminden 7 ve 1 gün önce e-postayla hatırlatırız. Yenilenmezse %d günlük ek sürenin ardından siteniz Ücretsiz pakete döner; verileriniz silinmez."
+
+#: includes/views/settings.php:69
+msgid "Setup complete"
+msgstr "Kurulum tamam"
+
+#: includes/views/settings.php:69
+msgid "Setup status"
+msgstr "Kurulum durumu"
+
+#: includes/views/settings.php:76
+msgid "Missing"
+msgstr "Eksik"
+
+#: includes/views/settings.php:78
+msgid "Optional"
+msgstr "İsteğe bağlı"
+
+#: includes/views/settings.php:87
+msgid "GİB e-Arşiv Portal connection"
+msgstr "GİB e-Arşiv Portal bağlantısı"
+
+#: includes/views/settings.php:88
+msgid "Invoices are issued from your GİB account, in your name. The user code and password are the same ones you use to log in to the e-Arşiv Portal (Digital Tax Office). Your password is sent to the AC Fatura service and stored there encrypted; it is not stored in WordPress."
+msgstr "Faturalar sizin GİB hesabınızdan, sizin adınıza kesilir. Kullanıcı kodu ve şifre, e-Arşiv Portal'a (Dijital Vergi Dairesi) girerken kullandıklarınızla aynıdır. Şifreniz AC Fatura servisine gönderilir ve orada şifrelenerek saklanır; WordPress'te saklanmaz."
+
+#: includes/views/settings.php:92
+msgid "GİB user code"
+msgstr "GİB kullanıcı kodu"
+
+#: includes/views/settings.php:96
+msgid "GİB password"
+msgstr "GİB şifresi"
+
+#: includes/views/settings.php:100
+msgid "Saved. Enter it again to change it."
+msgstr "Kayıtlı. Değiştirmek için yeniden girin."
+
+#: includes/views/settings.php:106
+msgid "Reconnect"
+msgstr "Yeniden bağla"
+
+#: includes/views/settings.php:106
+msgid "Connect and verify"
+msgstr "Bağla ve doğrula"
+
+#: includes/views/settings.php:108
+msgid "Disconnect"
+msgstr "Bağlantıyı kaldır"
+
+#: includes/views/settings.php:108
+msgid "Remove the GİB connection? Your saved password is deleted from the service; you will need to reconnect to issue invoices."
+msgstr "GİB bağlantısı kaldırılsın mı? Kayıtlı şifreniz servisten silinir; fatura kesmek için yeniden bağlamanız gerekir."
+
+#: includes/views/settings.php:117
+#, php-format
+msgid "Seller on invoices: %1$s · %2$s · %3$s (from your GİB record)."
+msgstr "Faturalarda satıcı: %1$s · %2$s · %3$s (GİB kaydınızdan)."
+
+#: includes/views/settings.php:125
+msgid "Signing phone"
+msgstr "İmza telefonu"
+
+#: includes/views/settings.php:130
+#, php-format
+msgid "For every invoice signature GİB sends an SMS code to this number: %s"
+msgstr "Her fatura imzasında GİB şu numaraya bir SMS kodu gönderir: %s"
+
+#: includes/views/settings.php:133
+msgid "Verified"
+msgstr "Doğrulandı"
+
+#: includes/views/settings.php:135
+msgid "Not verified"
+msgstr "Doğrulanmadı"
+
+#: includes/views/settings.php:140
+msgid "SMS sent. Did it reach your phone?"
+msgstr "SMS gönderildi. Telefonunuza ulaştı mı?"
+
+#: includes/views/settings.php:140
+msgid "This is only a delivery test: you do not need to enter the code here, and the code signs nothing."
+msgstr "Bu yalnızca bir ulaşma denemesidir: gelen kodu buraya girmeniz gerekmez ve kod hiçbir şeyi imzalamaz."
+
+#: includes/views/settings.php:141
+msgid "Yes, the SMS arrived"
+msgstr "Evet, SMS geldi"
+
+#: includes/views/settings.php:144
+msgid "Send a test SMS"
+msgstr "Deneme SMS'i gönder"
+
+#: includes/views/settings.php:145
+msgid "If the number belongs to your accountant, you will need to get the code from them for every signature; to register your own number, update your contact details in the Digital Tax Office."
+msgstr "Numara mali müşavirinize aitse kodu her imzada ondan almanız gerekir; kendi numaranızı tanımlatmak için Dijital Vergi Dairesi'nde iletişim bilgilerinizi güncelleyin."
+
+#: includes/views/settings.php:150
+msgid "Invoice rules"
+msgstr "Fatura kuralları"
+
+#: includes/views/settings.php:151
+msgid "At the moment you choose, the order is queued as \"Ready to sign\". Because signing needs an SMS code, invoices are not issued by themselves; on the Invoices page you select the queued ones and sign them together with a single SMS code."
+msgstr "Seçtiğiniz anda sipariş \"İmzaya hazır\" olarak sıraya alınır. İmza SMS kodu gerektirdiği için fatura kendiliğinden kesilmez; Faturalar sayfasında sıradakileri seçip tek SMS koduyla birlikte imzalarsınız."
+
+#: includes/views/settings.php:155
+msgid "When should the invoice be prepared?"
+msgstr "Fatura ne zaman hazırlansın?"
+
+#: includes/views/settings.php:158
+msgid "When the order becomes \"Completed\" (handed to the carrier; recommended)"
+msgstr "Sipariş \"Tamamlandı\" olunca (kargoya verilince; önerilen)"
+
+#: includes/views/settings.php:159
+msgid "When payment is received"
+msgstr "Ödeme alınınca"
+
+#: includes/views/settings.php:160
+msgid "Only when I ask"
+msgstr "Yalnızca ben istediğimde"
+
+#: includes/views/settings.php:162
+msgid "If the invoice is issued before shipping, you must also put a dispatch note in the parcel."
+msgstr "Fatura kargodan önce kesilirse koliye ayrıca sevk irsaliyesi koymanız gerekir."
+
+#: includes/views/settings.php:166
+msgid "VAT rate for items without calculated tax"
+msgstr "Vergisi hesaplanmamış ürünler için KDV oranı"
+
+#: includes/views/settings.php:173
+msgid "For orders with taxes set up in WooCommerce, each line is calculated at its own rate. If no tax is set up, this rate is used and prices are treated as VAT-inclusive."
+msgstr "WooCommerce'te vergi tanımlı siparişlerde her kalem kendi oranıyla hesaplanır. Vergi tanımlı değilse bu oran kullanılır ve fiyat KDV dahil sayılır."
+
+#: includes/views/settings.php:177
+msgid "Legal basis for sales without VAT"
+msgstr "KDV'siz satışın dayanağı"
+
+#: includes/views/settings.php:179
+msgid "E.g. Exempt from VAT under VAT Law article 17/4-a."
+msgstr "Örn. KDV Kanunu 17/4-a uyarınca KDV'den istisnadır."
+
+#: includes/views/settings.php:180
+msgid "Required if you choose 0%, and written in the invoice note. 0% is only correct if there is a legal exception or exemption; the decision and the responsibility are yours."
+msgstr "%0 seçerseniz zorunludur ve fatura notuna yazılır. %0 yalnızca kanuni bir istisna ya da muafiyet varsa doğrudur; karar ve sorumluluk size aittir."
+
+#: includes/views/settings.php:184
+msgid "Save rules"
+msgstr "Kuralları kaydet"
+
+#: includes/views/settings.php:186
+msgid "Customer's TR identity number: the plugin does not touch your checkout page and does not ask the customer for a number. If the order has a valid TR identity or tax number, that number goes on the invoice; otherwise the final-consumer number 11111111111 is used."
+msgstr "Müşterinin TC kimlik numarası: eklenti ödeme sayfanıza karışmaz ve müşteriden numara istemez. Siparişte geçerli bir TC kimlik ya da vergi numarası varsa faturaya o yazılır; yoksa nihai tüketici numarası olan 11111111111 yazılır."
+
+#: includes/views/settings.php:190
+msgid "Shipping companies"
+msgstr "Kargo firmaları"
+
+#: includes/views/settings.php:191
+msgid "An internet sale invoice must show the name and tax number of the company carrying the shipment. If the order does not name a shipping company, the first company in the list is used; put the one you work with most at the top."
+msgstr "İnternet satışı faturasında gönderiyi taşıyan firmanın adı ve vergi numarası yer almalıdır. Siparişte kargo firması yazmıyorsa listedeki ilk firma kullanılır; en çok çalıştığınız firmayı en üste yazın."
+
+#: includes/views/settings.php:194 includes/views/settings.php:198
+msgid "Company name"
+msgstr "Firma adı"
+
+#: includes/views/settings.php:194 includes/views/settings.php:199
+msgid "Tax number"
+msgstr "Vergi numarası"
+
+#: includes/views/settings.php:198
+msgid "E.g. Yurtiçi Kargo"
+msgstr "Örn. Yurtiçi Kargo"
+
+#: includes/views/settings.php:204
+msgid "To delete a company, empty its row. New empty rows are added when you save."
+msgstr "Bir firmayı silmek için satırını boşaltın. Kaydedince yeni boş satırlar eklenir."
+
+#: includes/views/settings.php:205
+msgid "Save shipping companies"
+msgstr "Kargo firmalarını kaydet"
+
+#: includes/views/settings.php:210
+msgid "Invoice e-mail to the customer"
+msgstr "Müşteriye giden fatura e-postası"
+
+#: includes/views/settings.php:211
+msgid "The e-mail is sent with your store's name; if the customer replies, the reply arrives at your store's WooCommerce e-mail address. The invoice issued by GİB is attached to the e-mail as a PDF."
+msgstr "E-posta mağazanızın adıyla gönderilir; müşteri yanıtlarsa yanıt mağazanızın WooCommerce e-posta adresine gelir. GİB'in düzenlediği fatura e-postaya PDF olarak eklenir."
+
+#: includes/views/settings.php:214
+msgid "E-mail the customer automatically when the invoice is signed"
+msgstr "Fatura imzalanınca müşteriye kendiliğinden e-posta gönder"
+
+#: includes/views/settings.php:218
+msgid "E-mail design"
+msgstr "E-posta tasarımı"
+
+#: includes/views/settings.php:230
+msgid "Preview (with sample details and your saved settings)"
+msgstr "Önizleme (örnek bilgilerle, kayıtlı ayarlarınızla)"
+
+#: includes/views/settings.php:231
+msgid "Subject:"
+msgstr "Konu:"
+
+#: includes/views/settings.php:232
+msgid "E-mail preview"
+msgstr "E-posta önizlemesi"
+
+#: includes/views/settings.php:235
+msgid "E-mail text and look"
+msgstr "E-posta metni ve görünümü"
+
+#: includes/views/settings.php:242
+msgid "Text"
+msgstr "Metin"
+
+#: includes/views/settings.php:246
+msgid "Fields you can use:"
+msgstr "Kullanabileceğiniz alanlar:"
+
+#: includes/views/settings.php:254
+msgid "Footer line"
+msgstr "Alt satır"
+
+#: includes/views/settings.php:255
+msgid "Show the line \"AC Fatura Servisi ile gönderildi\" (sent with AC Fatura) at the bottom of the e-mail"
+msgstr "E-postanın altında \"AC Fatura Servisi ile gönderildi\" satırını göster"
+
+#: includes/views/settings.php:259
+msgid "The logo and accent colour come from the \"Invoice look template\" section below."
+msgstr "Logo ve vurgu rengi aşağıdaki \"Fatura görünümü şablonu\" bölümünden gelir."
+
+#: includes/views/settings.php:260
+msgid "Save e-mail settings"
+msgstr "E-posta ayarlarını kaydet"
+
+#: includes/views/settings.php:265
+msgid "Invoice look template"
+msgstr "Fatura görünümü şablonu"
+
+#: includes/views/settings.php:266
+msgid "Settings for the invoice look that is printed and saved as PDF. You see the result in the \"Invoice look\" section on any order's page. Seller details come from your GİB record."
+msgstr "Yazdırılan ve PDF olarak kaydedilen fatura görünümünün ayarları. Sonucu herhangi bir siparişin sayfasındaki \"Fatura görünümü\" bölümünde görürsünüz. Satıcı bilgileri GİB kaydınızdan gelir."
+
+#: includes/views/settings.php:270
+msgid "Logo"
+msgstr "Logo"
+
+#: includes/views/settings.php:272
+msgid "Your logo"
+msgstr "Logonuz"
+
+#: includes/views/settings.php:273
+msgid "No logo yet; your store name is shown in the e-mail and on the invoice."
+msgstr "Henüz logo yok; e-postada ve faturada mağaza adınız yazar."
+
+#: includes/views/settings.php:274
+msgid "Choose from the media library"
+msgstr "Ortam kütüphanesinden seç"
+
+#: includes/views/settings.php:275
+msgid "Remove logo"
+msgstr "Logoyu kaldır"
+
+#: includes/views/settings.php:278
+msgid "PNG, JPG or WebP. The logo comes from your site's media library; its address must start with https://. After choosing it, press \"Save templates\"."
+msgstr "PNG, JPG ya da WebP. Logo sitenizin ortam kütüphanesinden gelir; adresi https:// ile başlamalıdır. Seçtikten sonra \"Şablonları kaydet\"e basın."
+
+#: includes/views/settings.php:281
+msgid "Template"
+msgstr "Şablon"
+
+#: includes/views/settings.php:289
+msgid "Colour palette"
+msgstr "Renk paleti"
+
+#: includes/views/settings.php:293
+msgid "Anthracite"
+msgstr "Antrasit"
+
+#: includes/views/settings.php:294
+msgid "Black"
+msgstr "Siyah"
+
+#: includes/views/settings.php:295
+msgid "Navy"
+msgstr "Lacivert"
+
+#: includes/views/settings.php:296
+msgid "Blue"
+msgstr "Mavi"
+
+#: includes/views/settings.php:297
+msgid "Turquoise"
+msgstr "Turkuaz"
+
+#: includes/views/settings.php:298
+msgid "Green"
+msgstr "Yeşil"
+
+#: includes/views/settings.php:299
+msgid "Orange"
+msgstr "Turuncu"
+
+#: includes/views/settings.php:300
+msgid "Red"
+msgstr "Kırmızı"
+
+#: includes/views/settings.php:301
+msgid "Burgundy"
+msgstr "Bordo"
+
+#: includes/views/settings.php:302
+msgid "Purple"
+msgstr "Mor"
+
+#: includes/views/settings.php:303
+msgid "Pink"
+msgstr "Pembe"
+
+#: includes/views/settings.php:304
+msgid "Brown"
+msgstr "Kahve"
+
+#: includes/views/settings.php:310
+msgid "Custom colour"
+msgstr "Özel renk"
+
+#: includes/views/settings.php:314
+msgid "Accent colour"
+msgstr "Vurgu rengi"
+
+#: includes/views/settings.php:316
+msgid "Pick from the palette, set a custom colour or type its code (in the form #1f2937). Used in the e-mail and the invoice look."
+msgstr "Paletten seçin, özel renk belirleyin ya da kodunu yazın (#1f2937 biçiminde). E-postada ve fatura görünümünde kullanılır."
+
+#: includes/views/settings.php:319
+msgid "Footer note"
+msgstr "Alt not"
+
+#: includes/views/settings.php:322
+msgid "Print the return section (the customer fills it in and signs it for a return)"
+msgstr "İade bölümünü yazdır (müşteri iadede doldurup imzalar)"
+
+#: includes/views/settings.php:323
+msgid "Print the invoice note"
+msgstr "Fatura notunu yazdır"
+
+#: includes/views/settings.php:325
+msgid "Save templates"
+msgstr "Şablonları kaydet"
+
+#: includes/views/settings.php:326
+msgid "Back to the default look"
+msgstr "Varsayılan görünüme dön"
+
+#: includes/views/settings.php:333
+msgid "KankAI™ assistant"
+msgstr "KankAI™ asistanı"
+
+#: includes/views/settings.php:334
+msgid "KankAI is your invoice assistant at the bottom right: you can ask about your invoices and ask for a signing card for the invoices ready to sign. It does not sign the invoice itself; you request the SMS from the card and you enter the code in the field on the card. The code never goes to KankAI. It is free on every plan, 30 messages a day."
+msgstr "KankAI, sağ alttaki fatura yardımcınızdır: faturalarınızı sorabilir, imzaya hazır faturalar için imza kartı isteyebilirsiniz. Faturayı kendisi imzalamaz; SMS'i karttan siz istersiniz, kodu karttaki alana siz girersiniz. Kod KankAI'ye gitmez. Her pakette ücretsizdir, günde 30 mesaj."
+
+#: includes/views/settings.php:335
+msgid "Replies are generated with Google Cloud Vertex AI (EU). With each message the number, date, status and amount of your last 30 orders are sent; no customer data is sent and the chat is not saved."
+msgstr "Yanıtlar Google Cloud Vertex AI (AB) ile üretilir. Her mesajla son 30 siparişinizin numarası, tarihi, durumu ve tutarı gider; müşteri bilgisi gitmez, sohbet kaydedilmez."
+
+#: includes/views/settings.php:337
+msgid "Show KankAI"
+msgstr "KankAI'yi göster"
+
+#: includes/views/settings.php:338
+msgid "Save"
+msgstr "Kaydet"
+
+#: includes/views/settings.php:344
+msgid "Site connection"
+msgstr "Site bağlantısı"
+
+#: includes/views/settings.php:348
+#, php-format
+msgid "This site is connected to AC Fatura as %s."
+msgstr "Bu site AC Fatura'ya %s olarak bağlı."
+
+#: includes/views/settings.php:351
+msgid "Disconnect this site and delete its data"
+msgstr "Bu sitenin bağlantısını kaldır ve verileri sil"
+
+#: includes/views/settings.php:351
+msgid "Disconnect the site? Your GİB password, settings, templates, signing queue and unpaid requests are deleted from the service. Invoices already issued stay at GİB. This cannot be undone."
+msgstr "Sitenin bağlantısı kaldırılsın mı? GİB şifreniz, ayarlarınız, şablonlarınız, imza sırası ve ödenmemiş talepler servisten silinir. Kesilmiş faturalarınız GİB'de durur. Bu işlem geri alınamaz."
+
+#: includes/views/settings.php:352
+msgid "Your GİB user code and password, company details, settings and unpaid plan requests on the service are deleted. So that the same order is not invoiced twice if you reconnect the site, only the number, invoice number, ETTN, amount and status of orders that were invoiced or marked \"not needed\" are kept, and the record of the plans you paid for is kept for the invoice we issued to you. No customer data is kept. Your paid plan period continues where it left off when you reconnect."
+msgstr "Servisteki GİB kullanıcı kodunuz ve şifreniz, firma bilgileriniz, ayarlarınız ve ödenmemiş paket talepleriniz silinir. Siteyi yeniden bağlarsanız aynı siparişe ikinci kez fatura kesilmesin diye yalnızca faturası kesilmiş ya da \"gerekmiyor\" işaretli siparişlerin numarası, fatura numarası, ETTN'si, tutarı ve durumu; ödediğiniz paketlerin kaydı da size kestiğimiz fatura için tutulur. Müşteri bilgisi tutulmaz. Ödenmiş paket süreniz, yeniden bağlandığınızda kaldığı yerden sürer."
+
+#: includes/views/invoices.php:62
+#, php-format
+msgid "%d invoice is waiting for the SMS code"
+msgid_plural "%d invoices are waiting for the SMS code"
+msgstr[0] "%d fatura SMS kodu bekliyor"
+msgstr[1] "%d fatura SMS kodu bekliyor"
+
+#. KankAI panel: codeInChat
+#: includes/class-acfatura-kankai.php
+msgid "Do not type the SMS code here; I must not see it. Enter the code yourself in the \"SMS code\" field on the signing card."
+msgstr "SMS kodunu buraya yazmayın; ben görmemeliyim. Kodu imza kartındaki \"SMS kodu\" alanına kendiniz girin."
+
+#. KankAI panel: note
+#: includes/class-acfatura-kankai.php
+msgid "KankAI does not sign invoices itself: it prepares the signing card, you request the SMS and you enter the code in the field on the card. It sees no customer data and the chat is not saved. 30 messages a day."
+msgstr "KankAI faturayı kendisi imzalamaz: imza kartını hazırlar, SMS'i siz istersiniz, kodu karttaki alana siz girersiniz. Müşteri bilgisi görmez, sohbet kaydedilmez. Günde 30 mesaj."
+
+#. KankAI panel: unreachable
+#: includes/class-acfatura-kankai.php
+msgid "The AC Fatura service could not be reached. Try again a little later."
+msgstr "AC Fatura servisine ulaşılamadı. Biraz sonra yeniden deneyin."
+
+#. KankAI panel: openBot
+#: includes/class-acfatura-kankai.php
+msgid "Open KankAI: your invoice assistant"
+msgstr "KankAI'yi aç: fatura yardımcınız"
+
+#. KankAI panel: botTitle
+#: includes/class-acfatura-kankai.php
+msgid "KankAI: your invoice assistant. Press and hold to drag it elsewhere."
+msgstr "KankAI: fatura yardımcınız. Basılı tutup sürükleyerek taşıyabilirsiniz."
+
+#. KankAI panel: placeholder
+#: includes/class-acfatura-kankai.php
+msgid "Write about your invoices"
+msgstr "Faturalarınız hakkında yazın"
+
+#. KankAI panel: messageLabel
+#: includes/class-acfatura-kankai.php
+msgid "Message to KankAI"
+msgstr "KankAI'ye mesaj"
+
+#. KankAI panel: send
+#: includes/class-acfatura-kankai.php
+msgid "Send"
+msgstr "Gönder"
+
+#. KankAI panel: assistant
+#: includes/class-acfatura-kankai.php
+msgid "Your invoice assistant"
+msgstr "Fatura yardımcınız"
+
+#. KankAI panel: close
+#: includes/class-acfatura-kankai.php
+msgid "Close"
+msgstr "Kapat"
+
+#. KankAI panel: off
+#: includes/class-acfatura-kankai.php
+msgid "KankAI is off at the moment."
+msgstr "KankAI şu anda kapalı."
+
+#. KankAI panel: hello
+#: includes/class-acfatura-kankai.php
+msgid "Hello! Ask about your invoices or tell me which ones you want to sign."
+msgstr "Merhaba! Faturalarınızla ilgili sorun ya da imzalatmak istediklerinizi söyleyin."
+
+#. KankAI panel: openOrder
+#: includes/class-acfatura-kankai.php
+msgid "Open order"
+msgstr "Siparişi aç"
+
+#. KankAI panel: thinking
+#: includes/class-acfatura-kankai.php
+msgid "KankAI is thinking…"
+msgstr "KankAI düşünüyor…"
+
+#. KankAI panel: limitReached
+#: includes/class-acfatura-kankai.php
+msgid "Today's messages are used up"
+msgstr "Bugünkü mesaj hakkınız doldu"
+
+#. KankAI panel: leftToday
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "Left today: %d."
+msgstr "Bugün kalan: %d."
+
+#. KankAI panel: clearChat
+#: includes/class-acfatura-kankai.php
+msgid "Delete chat"
+msgstr "Sohbeti sil"
+
+#. KankAI panel: noAnswer
+#: includes/class-acfatura-kankai.php
+msgid "I could not answer just now."
+msgstr "Şu an cevap veremedim."
+
+#. KankAI panel: signCard
+#: includes/class-acfatura-kankai.php
+msgid "Signing card"
+msgstr "İmza kartı"
+
+#. KankAI panel: invoiceCount
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "%d invoices"
+msgstr "%d fatura"
+
+#. KankAI panel: showMore
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "Show %d more orders"
+msgstr "%d sipariş daha göster"
+
+#. KankAI panel: moreReady
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "%d more orders are ready; this is the most that can be signed at once."
+msgstr "%d hazır sipariş daha var; bir seferde en fazla bu kadar imzalanır."
+
+#. KankAI panel: requesting
+#: includes/class-acfatura-kankai.php
+msgid "Requesting…"
+msgstr "İsteniyor…"
+
+#. KankAI panel: requestSms
+#: includes/class-acfatura-kankai.php
+msgid "Request SMS"
+msgstr "SMS iste"
+
+#. KankAI panel: cancel
+#: includes/class-acfatura-kankai.php
+msgid "Cancel"
+msgstr "Vazgeç"
+
+#. KankAI panel: expired
+#: includes/class-acfatura-kankai.php
+msgid "The card has expired. Ask KankAI again."
+msgstr "Kartın süresi doldu. KankAI'den yeniden isteyin."
+
+#. KankAI panel: cardFoot
+#: includes/class-acfatura-kankai.php
+msgid "When you press Request SMS, drafts are created at GİB and a code comes to your phone. The card is valid for 15 minutes."
+msgstr "SMS iste'ye basınca GİB'de taslaklar oluşur ve telefonunuza kod gelir. Kart 15 dakika geçerlidir."
+
+#. KankAI panel: signing
+#: includes/class-acfatura-kankai.php
+msgid "Signing…"
+msgstr "İmzalanıyor…"
+
+#. KankAI panel: sentTo
+#: includes/class-acfatura-kankai.php
+#, php-format
+msgid "(GİB sent it to %s)"
+msgstr "(GİB, %s numarasına gönderdi)"
+
+#. KankAI panel: codeFoot
+#: includes/class-acfatura-kankai.php
+msgid "When you enter the code the invoices are signed and this cannot be undone. Enter the code only in this field; KankAI does not see it."
+msgstr "Kodu girince faturalar imzalanır ve geri alınamaz. Kodu yalnızca bu alana girin; KankAI kodu görmez."
+
+#. KankAI panel: resending
+#: includes/class-acfatura-kankai.php
+msgid "Sending…"
+msgstr "Gönderiliyor…"
+
+#. KankAI panel: stopSigning
+#: includes/class-acfatura-kankai.php
+msgid "Stop signing"
+msgstr "İmzalamaktan vazgeç"
